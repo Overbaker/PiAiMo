@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Task 1.3 Cloud entry point: the Cloud is the H1/H7 provider and the H4 consumer. Its real HTTP
 // receipts, stored events and result admission are checked with the shared conformance rules.
 import test from 'node:test';

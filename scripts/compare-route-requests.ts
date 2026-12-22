@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /**
  * Compare two recorded runs' request fingerprints, prompt bytes, cached/uncached input tokens, device observations
  * and call critical path (task-alignment 7.4 → harness-orchestration 6.5). Reads run metrics from SQLite read-only;

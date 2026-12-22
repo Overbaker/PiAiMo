@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { apiText } from './api.text.js';
 import { eventsText as text } from './events.text.js';
 import { assertResponse, parseJson } from '@aimo/contracts/events';

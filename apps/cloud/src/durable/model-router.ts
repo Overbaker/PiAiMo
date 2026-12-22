@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { InputResponseRequest, ResumeRequest, RunIntent, RunLineage, RunReceipt, TaskActionDecision } from '@aimo/contracts';
 import type { Actor } from '../auth.js';
 import type { ConversationModelPort } from '../conversation-model-port.js';

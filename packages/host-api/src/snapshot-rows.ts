@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { CreatedTargetsDocument, ScopeDocument, SnapshotDocument } from './documents.js';
 import type { SnapshotOperation, SnapshotPage } from './services.js';
 import { mergeObservedTargets, type ObservedTarget } from './targets.js';

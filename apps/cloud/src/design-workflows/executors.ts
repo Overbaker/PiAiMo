@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { CapabilityCatalog, DesignModuleEnvironment, DesignModuleVersion, DesignModuleVersionRef, DiscoveryResult, JsonObject, ParameterProgram, TargetAddress } from '@aimo/contracts';
 import { assertContract, assertSchema, canonicalJson, materializeOperation, programReferences, validateProgram } from '@aimo/contracts';
 import type { Actor } from '../auth.js';

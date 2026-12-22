@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { useEffect, useRef } from 'react';
 import { useReactFlow } from '@xyflow/react';
 import type { Node, Viewport } from '@xyflow/react';

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MAX_ACTIVE_SCENES, registerSceneRenderer, SceneContextBudget, sceneRenderer, SceneSession, visibilityGate, type SceneMount, type SceneRenderer, type SceneRequest, type SceneSink, type SceneState } from '../src/design-canvas/scene-renderer.js';

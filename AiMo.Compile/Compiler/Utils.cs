@@ -1,4 +1,6 @@
-﻿// 文件概述: 脚本编译相关（Utils）
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: 脚本编译相关（Utils）
 // 评价: 编译流程清晰
 // 建议: 可增加缓存与错误汇总
 using AiMo.Compile.CodeScripts;

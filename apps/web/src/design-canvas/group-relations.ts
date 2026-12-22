@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { groupRelationsText } from './group-relations.text.js';
 import type { CanvasTaskArea, DesignGraphRelation } from '@aimo/contracts/web';
 import { canonicalJson } from '@aimo/contracts/web';

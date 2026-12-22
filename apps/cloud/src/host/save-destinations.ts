@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { posix, win32 } from 'node:path';
 import type { DiscoveryResult, TargetAddress } from '@aimo/contracts';
 import { targetWithin } from '../working-set.js';

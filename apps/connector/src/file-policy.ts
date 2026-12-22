@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { managedOutputName, managedOutputPolicy } from './managed-output-policy.js';
 /** Audited bindings into existing file INPUT parameters. Managed GH output uses the separate execution output binding. */
 export interface FileInputPolicy {

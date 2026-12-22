@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { errorMessage } from './error-copy.js';
 import { relationPanelText } from './relation-panel.text.js';
 import { createElement as h, useMemo, useState } from 'react';

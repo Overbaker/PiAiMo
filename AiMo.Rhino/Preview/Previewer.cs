@@ -1,4 +1,6 @@
-﻿// 文件概述: Rhino 预览显示核心（DisplayConduit + overlay）。
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: Rhino 预览显示核心（DisplayConduit + overlay）。
 // 评价: 预览类型覆盖广，显示效果统一。
 // 建议: 可增加线程安全保护与对象上限控制。
 using Rhino;

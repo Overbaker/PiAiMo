@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { storeText as text } from './store.text.js';
 import type { Artifact, ArtifactRef, CanvasVisualAction, CanvasTaskArea, DeviceFileRef, TargetAddress } from '@aimo/contracts/web';
 

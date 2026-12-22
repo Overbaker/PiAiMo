@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { Readable, Writable } from 'node:stream';
 export const RPC_FRAME_LIMIT = 3 * 1024 * 1024;
 export function readFrames(input: Readable, onLine: (line: string) => void, fail: () => void, end: () => void = () => {}): void {

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Task 3.2 (software part): archived GH definition facts from the offline reader sidecar are parsed strictly, keep
 // Data Tree branch paths, report plugin requirements truthfully and never make a source-only module runnable.
 // The sidecar here is a fake executable standing in for `AiMo.Compile.Service --gh-interface`; it is not GH_IO.

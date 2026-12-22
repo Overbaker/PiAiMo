@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { assertContract } from '@aimo/contracts/web';
 import { ANNOTATION_COLOR } from '../src/annotation-color.js';
 import test from 'node:test';

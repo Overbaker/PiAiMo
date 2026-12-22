@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { createHash } from 'node:crypto';
 // Actual subprocess/SQLite recovery fixture, never remote or paid inference.
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';

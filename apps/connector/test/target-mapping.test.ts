@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // 4.4 / H5-bootstrap-selector / H5-resume-handle / H5-router-local-no-host: the three TargetAddress
 // mappings and the stable agentId, over the real v3 client and a local socket Router fixture.
 import { test } from 'node:test';

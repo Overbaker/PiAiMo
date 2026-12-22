@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { requireThat, type Unit, type Vec3 } from './contracts.js';
 import { fingerprint } from './hash.js';
 import { MeshDistance, bounds, diagonal, meshPoints, sampleSurface, triangle, triangleCount, validateMesh, type MeshData } from './mesh.js';

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Administrator-only local report. Deliberately excludes prompts, tool arguments,
 // credentials and transcript bodies; works on old and current run records.
 import { DatabaseSync } from 'node:sqlite';

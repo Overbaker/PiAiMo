@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import React, { Children, isValidElement } from 'react';
 /** Deterministic component event harness, matching annotation-overlay.test's hook fake. */
 export function componentHooks(render: () => React.ReactNode) {

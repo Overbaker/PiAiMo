@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { readableReferenceTitle } from './conversation-inputs.js';
 import { referenceSelectionText } from './reference-selection.text.js';
 import { assertContract, canonicalJson } from '@aimo/contracts/web';

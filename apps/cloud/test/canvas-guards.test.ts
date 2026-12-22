@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // 7.1 guard coverage: each canvas-relevant admission guard is exercised with an accepted and a rejected
 // variant, and every rejection asserts that no run, working-set change or area revision leaked through.
 import test, { type TestContext } from 'node:test';

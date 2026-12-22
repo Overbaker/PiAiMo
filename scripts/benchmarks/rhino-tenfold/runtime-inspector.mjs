@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Fixed, read-only operator fixture. Never exposed as a model tool.
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';

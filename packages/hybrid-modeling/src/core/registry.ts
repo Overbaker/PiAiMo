@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { requireThat, type Capability, type ModelingModule, type ModelingInput, type ModuleContext, type ModuleManifest, type ModuleOutput, type ModuleProfile } from './contracts.js';
 import { snapshot, validateInput, validateManifest, validateAsset, canonical } from './validation.js';
 

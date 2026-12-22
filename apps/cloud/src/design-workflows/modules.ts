@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { readFileSync } from 'node:fs';
 import type { Artifact, ArtifactRef, ParameterProgram } from '@aimo/contracts';
 import { PROGRAM_MEDIA_TYPE, parseJson, validateProgram } from '@aimo/contracts';

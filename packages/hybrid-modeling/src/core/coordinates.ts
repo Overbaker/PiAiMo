@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { requireThat, type CoordinateFrame, type Vec3 } from './contracts.js';
 const metres = { m: 1, cm: 0.01, mm: 0.001 };
 export function validateFrame(frame: CoordinateFrame): void {

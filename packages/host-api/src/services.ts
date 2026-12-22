@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { ObservedTarget } from './targets.js';
 import type { ImageContent, TextContent } from '@earendil-works/pi-ai';
 import type { JsonValue, PairDocument, SnapshotDocument, UnresolvedExecution } from './documents.js';

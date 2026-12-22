@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { BashOperations, EditOperations, ReadOperations, ToolDefinition, WriteOperations } from '@earendil-works/pi-coding-agent';
 import { SANDBOX_PROJECT_ROOT, type ProjectSandbox, type SandboxExecOptions, type SandboxExecResult } from '../sandbox/contract.js';
 

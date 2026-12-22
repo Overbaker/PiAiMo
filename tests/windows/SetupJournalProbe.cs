@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Compile as a net48/x64 test utility. Never shipped as an installation command.
 using System;
 using System.Diagnostics;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /**
  * aimo-run-latency-economy tasks 3.5, 3.6 and 4.7: the run approval mode contract (D12), its freezing at acceptance
  * and YOLO paid generation (D15). The freeze property runs a seeded generator (`random`); a failure names its seed.

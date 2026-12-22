@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /**
  * Parent compaction on a configured fast model (aimo-run-latency-economy D1–D5).
  *

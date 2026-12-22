@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /** Pure quality filter over normalized independent Rhino observations, never model declarations.
  * Trust/provenance of external evidence must be audited outside this function.
  */

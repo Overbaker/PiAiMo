@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { actor, assistant, call, connectedDevice, executionResult, ManagedPiFactory, newTask, serviceAt, waitForAbort } from './round2.js';

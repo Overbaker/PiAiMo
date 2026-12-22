@@ -1,4 +1,6 @@
-﻿// 文件概述: 脚本动作控制（SyncScriptState）
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: 脚本动作控制（SyncScriptState）
 // 评价: 流程清晰
 // 建议: 可增加链路日志
 namespace AiMo.Editor.MainActions.ScriptActions

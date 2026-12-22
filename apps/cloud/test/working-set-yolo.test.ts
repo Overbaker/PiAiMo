@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /**
  * aimo-run-latency-economy tasks 4.3–4.6: proposal-time Rhino output completion (D10), the confirmation text (D11),
  * YOLO acceptance of working-set changes (D14) and ask/yolo equivalence of execution checks. Property tests use a seeded

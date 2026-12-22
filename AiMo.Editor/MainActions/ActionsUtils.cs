@@ -1,4 +1,6 @@
-﻿// 文件概述: 主业务动作（ActionsUtils）
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: 主业务动作（ActionsUtils）
 // 评价: 结构清晰
 // 建议: 可增加异常处理与日志
 using AiMo.Compile;

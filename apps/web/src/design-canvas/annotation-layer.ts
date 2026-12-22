@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { annotationLayerText } from './annotation-layer.text.js';
 import type { Annotation, ArtifactRef, Message, Point2D } from '@aimo/contracts/web';
 

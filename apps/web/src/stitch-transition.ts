@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { stitchTransitionText as text } from './stitch-transition.text.js';
 /** Brief loading overlay shown while a project canvas is prepared. */
 

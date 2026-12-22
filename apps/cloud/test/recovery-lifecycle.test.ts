@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { WebSocket } from 'ws';
 import { assertContract, PROGRAM_MEDIA_TYPE, type ExecutionSubmit, type TargetAddress } from '@aimo/contracts';
 import { CloudHttp } from '../src/http.js';

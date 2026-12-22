@@ -1,4 +1,6 @@
-﻿// 文件概述: 服务端通信封装（Attentions）
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: 服务端通信封装（Attentions）
 // 评价: 职责集中
 // 建议: 可增加超时与重试策略
 namespace AiMo.Editor.Notices

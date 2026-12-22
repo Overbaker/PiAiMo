@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Export the installed release's committed source as a disposable recording fixture.
 // This never changes the active checkout, release, or production data.
 import { spawn } from 'node:child_process';

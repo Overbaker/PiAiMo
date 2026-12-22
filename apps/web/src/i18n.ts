@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /** Interface languages the web app ships; anything else falls back to English. */
 export type Locale = 'zh' | 'en';
 

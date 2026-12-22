@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { transferText as text } from './transfer.text.js';
 import type { Artifact, ArtifactRef, RouteOperation, UploadCompleteResponse, UploadTicket } from '@aimo/contracts/web';
 import { ApiClient, ApiFailure } from '../api.js';

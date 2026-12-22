@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { freezeWorkerConfig } from './worker-models.js';
 import { deliveryPolicy, withDeliveryPolicy } from './delivery-policy.js';
 import { localAgents } from '../local-agent/service.js';

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /** Offline acceptance math. Receipts and human labels must be independently audited. */
 const finite = value => typeof value === 'number' && Number.isFinite(value) && value >= 0;
 const requireValue = (condition, message) => { if (!condition) throw new Error(message); };

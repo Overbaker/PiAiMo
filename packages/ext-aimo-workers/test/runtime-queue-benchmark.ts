@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { guardCommitObserver } from '../../durable-host/src/runtime/projection.js';
 /** Actual Durable scheduler, synthetic zero-latency model: measures runtime/queue overhead only. */
 import assert from 'node:assert/strict';

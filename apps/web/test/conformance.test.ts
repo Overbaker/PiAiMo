@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Task 1.3 Web entry point: the Web is the H1/H7 consumer. It parses the same fixed fixtures the
 // Cloud provider is checked against and must give them the same acceptance/terminal meaning.
 import assert from 'node:assert/strict';

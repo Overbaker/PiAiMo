@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { workerModelFixtures, evaluateWorkerReport } from './worker-model-fixtures.mjs';
 
 // Predeclared before inference. No production scheduler consumes this descriptor.

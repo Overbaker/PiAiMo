@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Task 4.3: adoption, cancel request/confirmation, usage visibility and harness scheduling constraints.
 // Token ceilings were removed globally (aimo-harness-orchestration decisions 1/2): usage is recorded and shown only.
 import test from 'node:test';

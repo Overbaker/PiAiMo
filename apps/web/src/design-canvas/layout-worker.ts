@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { layoutWorkerText, layoutWorkerTextByLocale } from './layout-worker.text.js';
 import { pick, type Locale } from '../i18n.js';
 import ELK from 'elkjs/lib/elk.bundled.js';

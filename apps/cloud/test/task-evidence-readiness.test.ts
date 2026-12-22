@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Tasks 7.1 (method, input evidence, readiness and result dependencies on the existing TaskProgress) and the
 // Cloud plan layer of 7.3 (rework without duplicate stacking; only affected dependents become stale).
 import test, { type TestContext } from 'node:test';

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /**
  * Property tests for the canvas-centered workbench invariants (design.md UI2, UI3, UI4′, UI11, UI12,
  * UI15). Each property runs a seeded random generator so a failure reproduces from its seed; the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { drawingText } from './drawing.text.js';
 import type { Point2D } from '@aimo/contracts/web';
 import { unturn, type QuarterTurn } from './annotation-layer.js';

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { randomUUID } from 'node:crypto';
 import { assertContract, executionDigest } from '@aimo/contracts';
 import type { ArtifactRef, ExecutionSubmit, ExecutionSnapshot, ExecutionResult, TargetAddress } from '@aimo/contracts';

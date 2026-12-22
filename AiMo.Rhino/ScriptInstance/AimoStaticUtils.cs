@@ -1,4 +1,6 @@
-﻿// 文件概述: Rhino 几何扩展方法集合（转换为 Brep）。
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: Rhino 几何扩展方法集合（转换为 Brep）。
 // 评价: 常用转换入口集中，便于脚本侧调用。
 // 建议: 可补充失败原因或返回 Result 以便诊断。
 using Rhino.Geometry;

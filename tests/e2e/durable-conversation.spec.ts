@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { test, expect, type Page } from '@playwright/test';
 import { routeRegistry, type Conversation, type ProductEvent, type Run } from '@aimo/contracts/web';
 import { openTaskLog, deviceButton, emptyPanePoint } from './workflow-helpers.js';

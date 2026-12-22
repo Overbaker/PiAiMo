@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 namespace AiMo.Router
 {
     /// <summary>A named mutex stays on its owning thread while the Router awaits work elsewhere.</summary>

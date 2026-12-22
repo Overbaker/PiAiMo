@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { projectFolders } from '../project-folders/service.js';
 import { remainingLocalDeadline } from '../durable/delivery-policy.js';
 import { serviceActor } from '../durable/snapshot-adapter.js';

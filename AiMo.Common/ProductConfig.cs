@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Generated from piaimo.config.json by scripts/apply-config.mjs. Do not edit.
 namespace AiMo.Common
 {

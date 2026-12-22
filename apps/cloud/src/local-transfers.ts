@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { assertContract } from '@aimo/contracts';
 import type { DeviceFileRef, LocalTransferDescriptor, LocalTransferGrant, LocalTransferProof, LocalTransferRequest, LocalTransferStatus, LocalTransferTicket, DeviceInputLease, DeviceInputPrepare, LocalFilesPin } from '@aimo/contracts';

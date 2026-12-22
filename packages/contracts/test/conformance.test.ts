@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Task 1.3: the H1–H7 conformance registry is complete, every named entry point exists, and the
 // shared semantic checker accepts the fixed cases and rejects every injected violation.
 import test from 'node:test';

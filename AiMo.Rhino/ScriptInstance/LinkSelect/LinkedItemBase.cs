@@ -1,4 +1,6 @@
-﻿// 文件概述: Link 关联项基类，提供选取与读取接口。
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: Link 关联项基类，提供选取与读取接口。
 // 评价: 抽象层次清晰，复用性好。
 // 建议: 可将选择逻辑拆分到策略类以降低耦合。
 using Rhino;

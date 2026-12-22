@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { projectFolders } from '../project-folders/service.js';
 import type { ConversationModelPort } from '../conversation-model-port.js';
 import { DurableVisualActions } from './durable-visual-actions.js';

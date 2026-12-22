@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { continuationChain, isNonvisualDiagnostic } from './continuation-evidence.js';
 import { VisualWorkflow } from './visual-workflow.js';
 import { createRequire } from 'node:module';

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Task 5.3: the production save -> load -> annotation restore loop for model-derived plan/section/sheet
 // representations through the canonical HTTP routes, across a service restart.
 import test from 'node:test';

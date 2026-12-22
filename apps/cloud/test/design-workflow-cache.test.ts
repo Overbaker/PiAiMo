@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Task 4.4: dependency invalidation, verifiable data cache and explicit partial rerun over typed data.
 import test from 'node:test';
 import { targetIdentity } from '../src/working-set.js';

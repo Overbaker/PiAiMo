@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { rowsText } from './rows.text.js';
 import { canvasAuthor } from './annotation-layer.js';
 import { CanvasAuthorChip } from './conversation-controls.js';

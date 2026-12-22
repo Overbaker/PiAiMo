@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { locale } from '../i18n.js';
 import { hashText as text } from './hash.text.js';
 /** Incremental SHA-256 so a large original never needs a full-size ArrayBuffer copy. */

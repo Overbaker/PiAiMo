@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 export type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
 export type Capability = 'shape.generate' | 'shape.decompose' | 'shape.parameterize' |
   'shape.fit.geometry' | 'shape.fit.program' | 'shape.evaluate' | 'shape.realize';

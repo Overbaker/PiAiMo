@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // 4.3 / H5-wire-parity / H5-error-frame / H5-cancel-outcomes: the Connector wraps the existing TS
 // RouterClient with a fixed v3 mapping. Checked here on the built packaging entry (what
 // scripts/package-windows-workbench.mjs ships as app/apps/connector/dist) and over a real socket.

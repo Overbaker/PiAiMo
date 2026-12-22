@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // 文件概述: 编辑器启动时「打开哪份脚本」的判定。纯函数，不碰 WPF，Linux 可测。
 using AiMo.Common.Grasshopper;
 using AiMo.Compile.Mode;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import React, { createElement as h, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import type { AgentExecutionContext, Device, LocalAgentInventory, ScopedMcpServer } from '@aimo/contracts/web';
 import { allowedLocalToolKinds } from '@aimo/contracts/web';

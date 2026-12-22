@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { ManagedOutput, OperationOrCode, TargetAddress } from '@aimo/contracts/executor';
 
 // Keep the Cloud and Connector copies identical; managed-output-policy.test.ts enforces parity.

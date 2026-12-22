@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { ManagedBundle, ExecutionDeclarations, PiToolRecovery, PiContinuationBranch } from './records.js';
 export type { ManagedBundle, ExecutionDeclarations, PiToolRecovery, PiContinuationBranch } from './records.js';
 import { readRegisteredSkill, renderSkillList, skillDigestMessage, type SkillDigestRead } from '@aimo/agent-orchestrator/pi';

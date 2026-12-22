@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { pick } from '../i18n.js';
 const zh = {
   sent: '已发送到 AiMo', queuedOffline: '已离线排队，连接恢复后送达', connectorNotRunning: '已暂存，请打开 Launcher 后送达',

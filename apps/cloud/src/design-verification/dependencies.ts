@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 export type DesignDependencyKind='definition'|'target'|'binding'|'input'|'method'|'observation';
 export interface DesignDependency { identity:string; version:string; kind:DesignDependencyKind }
 /** Disposable reverse index; navigation/reference relations must never be inserted as dependencies. */

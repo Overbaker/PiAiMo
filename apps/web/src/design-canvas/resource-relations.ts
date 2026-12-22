@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { CanvasPlacement, DesignGraphRelation, DesignResource, DesignWorkflowRelation } from '@aimo/contracts/web';
 
 /** Resolve visual endpoints without equating resource IDs, file IDs or file versions. */

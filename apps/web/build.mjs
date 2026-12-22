@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { build } from 'esbuild';
 import { mkdir, copyFile, cp, writeFile, rm, readdir, readFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
@@ -11,7 +13,7 @@ await mkdir(new URL('./dist/', import.meta.url), { recursive: true });
 await mkdir(new URL('./dist/licenses/', import.meta.url), { recursive: true });
 await copyFile(new URL('../../node_modules/monaco-editor/LICENSE', import.meta.url), new URL('./dist/licenses/monaco-editor.txt', import.meta.url));
 await copyFile(new URL('../../node_modules/elkjs/lib/elk-worker.min.js', import.meta.url), new URL('./dist/elk-layout-engine.js', import.meta.url));
-await build({ entryPoints: { 'local-draft-worker': fileURLToPath(new URL('./src/local-drafts/worker.ts', import.meta.url)), app: fileURLToPath(new URL('./src/app.ts', import.meta.url)), 'source-editor': fileURLToPath(new URL('./src/source-editor.ts', import.meta.url)), 'source-editor-worker': fileURLToPath(new URL('./src/source-editor-worker.ts', import.meta.url)), 'design-layout-worker': fileURLToPath(new URL('./src/design-canvas/layout-worker.ts', import.meta.url)), 'model-decoders/meshopt-worker': fileURLToPath(new URL('./src/meshopt-worker.ts', import.meta.url)) }, bundle: true, splitting: true, format: 'esm', platform: 'browser', target: ['es2022'], outdir: fileURLToPath(new URL('./dist/', import.meta.url)), chunkNames: 'assets/[name]-[hash]', minify: true, sourcemap: true, jsx: 'automatic', loader: { '.ttf': 'file' } });
+await build({ entryPoints: { 'local-draft-worker': fileURLToPath(new URL('./src/local-drafts/worker.ts', import.meta.url)), app: fileURLToPath(new URL('./src/app.ts', import.meta.url)), 'source-editor': fileURLToPath(new URL('./src/source-editor.ts', import.meta.url)), 'source-editor-worker': fileURLToPath(new URL('./src/source-editor-worker.ts', import.meta.url)), 'design-layout-worker': fileURLToPath(new URL('./src/design-canvas/layout-worker.ts', import.meta.url)), 'model-decoders/meshopt-worker': fileURLToPath(new URL('./src/meshopt-worker.ts', import.meta.url)) }, bundle: true, splitting: true, format: 'esm', platform: 'browser', target: ['es2022'], banner: { js: '/*! PiAiMo | Copyright 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd | Apache-2.0 | https://github.com/Overbaker/PiAiMo */' }, outdir: fileURLToPath(new URL('./dist/', import.meta.url)), chunkNames: 'assets/[name]-[hash]', minify: true, sourcemap: true, jsx: 'automatic', loader: { '.ttf': 'file' } });
 // Component styles may only use generated tokens (UI5); the build fails on any color literal.
 const lintModule = at('./dist/.color-lint.mjs');
 await build({ entryPoints: [at('./src/theme/color-lint.ts')], bundle: true, format: 'esm', platform: 'node', outfile: lintModule, logLevel: 'error' });

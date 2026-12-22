@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { CapabilityCatalog, ConversationWorkingSet, Device, ParameterProgram, TargetAddress, TargetList } from '@aimo/contracts/web';
 import { targetKey, targetMetadata } from '../target-presentation.js';
 import { observationFresh } from '../status-refresh.js';

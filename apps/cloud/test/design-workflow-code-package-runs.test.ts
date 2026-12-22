@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Task 3.4 (software part): a multi-file C# package node is admitted into a WorkflowRun only with its exact compiled
 // build and the host's package lane, and is dispatched as an entry plus separate support files, never concatenated.
 // No compiler runs here: the build report is a stored fixture record (the real Roslyn path has its own tests).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { workflowEditorText } from './workflow-editor.text.js';
 import { createElement as h, useEffect, useRef, useState, useId } from 'react';
 import { useReactFlow } from '@xyflow/react';

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createPiHostDeliveryPort, consultHostDelivery, hostDeliveryPrompt, hostDeliveryEnabled, hostDeliveryRequired, DEFAULT_HOST_DELIVERY_SETTINGS } from '../src/decisions/host-delivery.js';

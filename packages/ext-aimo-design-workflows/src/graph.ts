@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { canonicalJson, type FrozenWorkflow, type WorkflowNode } from '@aimo/host-api';
 export function orderedNodes(nodes: readonly WorkflowNode[]): WorkflowNode[] {
   if (!nodes.length || nodes.length > 64) throw new Error('workflow_node_limit');

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /** Read-only ledger projection. Usage: node --import tsx scripts/audit-task-trace.ts DB RUN_ID... */
 import { DatabaseSync } from 'node:sqlite';
 import { summarizeTaskTrace } from '../apps/cloud/src/task-trace.js';

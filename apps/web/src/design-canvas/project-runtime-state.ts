@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { actionErrorCopy } from './error-copy.js';
 import { projectRuntimeStateText } from './project-runtime-state.text.js';
 import type { BarrierPlan, ConversationRuntime, Project } from '@aimo/contracts/web';

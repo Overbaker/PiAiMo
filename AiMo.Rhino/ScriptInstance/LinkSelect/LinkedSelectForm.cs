@@ -1,4 +1,6 @@
-﻿// 文件概述: Link 关联管理窗体交互逻辑。
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: Link 关联管理窗体交互逻辑。
 // 评价: UI 事件处理清晰直观。
 // 建议: 可加入禁用状态与异常提示。
 using System;

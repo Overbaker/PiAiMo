@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 using System.Globalization;
 
 // 🔴 **命名空间刻意是 AiMoCore，不跟随本工程的其余部分。**

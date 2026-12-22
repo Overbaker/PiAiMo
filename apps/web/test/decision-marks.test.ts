@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // 9.2: decisions answered on cards — a mark drawn over the card image, or a text answer labelled with its card.
 import test from 'node:test';
 import assert from 'node:assert/strict';

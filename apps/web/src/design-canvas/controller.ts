@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { canvasArrangementText } from './canvas-arrangement.text.js';
 import type { CanvasCaptureReceived, CapturePasteResponse, ViewCaptureRecord } from '@aimo/contracts/web';
 import { hostCaptureText } from './host-capture.text.js';

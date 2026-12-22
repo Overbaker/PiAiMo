@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { RunIntent } from '@aimo/contracts/web';
 
 export const REFERENCE_ONLY_INTENT = '请分析所选参考资料，概括主要设计信息并指出需要确认的问题。仅做分析，不修改模型。'; // han-allow: model-only default intent; interface language must not change model instructions

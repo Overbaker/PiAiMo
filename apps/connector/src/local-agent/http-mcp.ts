@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { McpClient, StreamableHttpTransport, McpAuthRequiredError } from '@earendil-works/pi-mcp';
 import { Ajv } from 'ajv';
 import type { JsonObject, ScopedMcpServer, ScopedMcpTool } from '@aimo/contracts/executor';

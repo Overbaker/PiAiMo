@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { modelKey, OrchestrationError, resolveWorkerModel } from '@aimo/agent-orchestrator';
 import type { ModelChoice, ModelRef, TaskRecord, WorkerModelPolicy } from '@aimo/agent-orchestrator';
 import { Store } from '../store.js';

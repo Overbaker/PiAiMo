@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { Reservation } from './documents.js';
 
 export type WorkerLimits = { concurrent: number; perRun: number; perPrincipal: number; perProvider: number; queued: number; perRunQueued: number; queueTimeoutMs?: number; taskTimeoutMs?: number };

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { createPortal } from 'react-dom';
 import { createElement as h, useEffect, useState } from 'react';
 import { ifcBuildingElements, isIfcClass, type CanvasDocumentAction, type CanvasDocumentActionReceipt, type IfcSuggestionV1 } from '@aimo/contracts/web';

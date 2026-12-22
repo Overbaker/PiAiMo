@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { ConversationWorkingSet, DiscoveryResult, OperationOrCode, TargetAddress } from '@aimo/contracts';
 import type { ExecuteInput, HostContext, HostResult, ScopeResult } from '@aimo/host-api';
 import { bindRhinoOutput, targetIdentity } from '../working-set.js';

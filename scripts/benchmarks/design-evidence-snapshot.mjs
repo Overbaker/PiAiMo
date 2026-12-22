@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /** Synthetic SQLite component benchmark. Run: node --import tsx scripts/benchmarks/design-evidence-snapshot.mjs */
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';

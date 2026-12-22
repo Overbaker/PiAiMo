@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Wraps a built AiMoOutput-Setup.exe into the managed-deployment MSI (deploy/workbench/windows/AiMoOutput.wxs).
 // Usage: node scripts/package-windows-msi.mjs <AiMoOutput-Setup.exe> <out.msi> <release-version>
 // Requires wixl/msiinfo (msitools) and the AiMo.Setup helper built by package-windows-installer.mjs.

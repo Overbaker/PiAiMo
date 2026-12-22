@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Worker concurrency benchmark (openspec/changes/aimo-continuation-integrity, design D7, tasks 6.2-6.4).
 //
 // Offline only: reads a copy of an AiMo cloud SQLite database read-only and never contacts a service.

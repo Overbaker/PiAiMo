@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { meshoptWorkerTextByLocale } from './meshopt-worker.text.js';
 import { pick } from './i18n.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';

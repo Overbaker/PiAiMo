@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { useObjectOutlinePreference } from './object-outline-preference.js';
 import { ObjectChip, ObjectOutlines, resolveMarkObjects, type ObjectRef } from './object-marks.js';
 import { objectMarksText } from './object-marks.text.js';

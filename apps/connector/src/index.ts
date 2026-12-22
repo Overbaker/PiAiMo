@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 export { ConnectorEngine } from './engine.js';
 export type { ExecutionAdapter, EngineEvent } from './engine.js';
 export { DeviceSession, ConnectorChannel } from './channel.js';

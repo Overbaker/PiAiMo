@@ -1,5 +1,7 @@
 // @ts-nocheck
 // GENERATED verbatim source body; edit skills/aimo/scripts/aimo-router-client.ts only.
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /**
  * Reference client for the AiMo router's first hop — TypeScript port.
  *

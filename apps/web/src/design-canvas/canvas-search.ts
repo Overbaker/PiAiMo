@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { errorMessage } from './error-copy.js';
 import { canvasSearchText } from './canvas-search.text.js';
 import type { WorkflowSearchMatch, WorkflowSearchResult } from './workflow-search.js';

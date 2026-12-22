@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { assertContract, type DesignBasisSnapshot, type RunIntent } from '@aimo/contracts';
 import { fail } from '../store.js';
 

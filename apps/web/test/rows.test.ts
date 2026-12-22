@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { AnchorCardBody } from '../src/design-canvas/anchor-card.js';
 import { ANCHOR_MEDIA_TYPE, ANCHOR_SCHEMA, readAnchorArtifact } from '../src/design-canvas/anchor-model.js';
 import { historyFor } from '../src/design-canvas/canvas-history.js';

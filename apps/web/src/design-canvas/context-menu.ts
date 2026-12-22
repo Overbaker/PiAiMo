@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { contextMenuText } from './context-menu.text.js';
 import { createElement as h, useRef } from 'react';
 import { createPortal } from 'react-dom';

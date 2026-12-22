@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { ProjectSandbox } from './contract.js';
 import { sandboxConfigFromEnv } from './config.js';
 import type { ProjectSandboxConfig } from './config.js';

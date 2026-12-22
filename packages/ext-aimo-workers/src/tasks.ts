@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { configure, defineTask, UsageDoc, type ConversationId, type JsonObject, type TaskId, type TaskOutcome, type SubmissionRecord, type TaskRuntime, type Tx } from '@earendil-works/pi-durable';
 import type { HostApi, WorkersPort } from '@aimo/host-api';
 import { WorkerStops, SnapshotDoc, IdentityDoc, ScopeDoc, StatusDoc, PromptDoc, ModelRolesDoc, Reservations, WorkerResults, keyOf, submissionId, type WorkPackage, type Identity, type WorkerModel } from './documents.js';

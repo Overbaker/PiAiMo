@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { closeProjectFolders } from './project-folders/service.js';
 import { CloudServices } from './services/index.js';
 import { inspectRhinoCode, rhinoRoutingRefusal } from './rhino-code-validation.js';

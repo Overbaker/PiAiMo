@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { approvalModeText } from './approval-mode.text.js';
 import type { DesignCanvasController } from './controller.js';
 import type { CanvasAreaDraft, InputAnswer, InputQuestion, Run, TaskAction } from '@aimo/contracts/web';

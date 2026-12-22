@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { stitchLandingText, stitchLandingTextByLocale } from './stitch-landing.text.js';
 import type { ArtifactRef, Project } from '@aimo/contracts/web';
 import { locale, pick, type Locale } from './i18n.js';

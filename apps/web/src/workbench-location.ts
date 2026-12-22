@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { workbenchLocationText as text } from './workbench-location.text.js';
 export interface WorkbenchLocation { projectId: string; boardId: string; cardId?: string; runId?: string }
 const validId = (id: string | null): id is string => !!id && /^[A-Za-z0-9._:-]{1,128}$/.test(id);

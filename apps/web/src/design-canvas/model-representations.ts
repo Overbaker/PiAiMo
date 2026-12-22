@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { CardModelPreview } from './card-model-preview.js';
 import { openConstraintForm, regionConstraintCandidate } from './constraint-authoring.js';
 import { cardModelPreviewText } from './card-model-preview.text.js';

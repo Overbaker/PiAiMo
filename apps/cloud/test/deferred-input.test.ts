@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /**
  * aimo-run-latency-economy tasks 4.8, 4.9 and 4.11: YOLO design questions do not block (D16) and a late answer is
  * delivered once to the running model, or refused with run_not_running after the run ended (D17). The property test

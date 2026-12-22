@@ -1,4 +1,6 @@
-﻿// 文件概述: Link 选择注册接口，关联 Rhino 对象到脚本。
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: Link 选择注册接口，关联 Rhino 对象到脚本。
 // 评价: LinkType 覆盖全面，使用一致。
 // 建议: 可考虑合并重复逻辑与空值保护。
 using AiMo.Rhino.ScriptInstance.LinkSelect;

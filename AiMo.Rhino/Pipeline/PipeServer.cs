@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 using AiMo.Core.Pipeline;
 // 文件概述: Rhino 端会话管道服务端(v2 JSON 帧)。握手 / 执行 / 截图三个动词,一行一帧。
 using AiMo.Common.Execution;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { WorkerModelCatalog, WorkerModelChoice, WorkerModelRef, WorkerRunConfig } from '@aimo/contracts';
 import type { DurableModels } from '@aimo/durable-host';
 import { workerModelRoles, type WorkerModelRole } from '@aimo/host-api';

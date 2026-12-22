@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { StringDecoder } from 'node:string_decoder';
 import type { Context } from '@earendil-works/chord';
 import { FileError, type Result, type FileSystem, type FileChange } from '@earendil-works/pi-durable/env';

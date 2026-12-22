@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { defineDoc, type JsonObject, type TaskId, type AgentChange, type ModelRef } from '@earendil-works/pi-durable';
 import type { ArtifactRef } from '@aimo/host-api';
 

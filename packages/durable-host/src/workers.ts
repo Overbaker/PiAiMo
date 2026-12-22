@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { BACKGROUND_CONTEXT, withAbortSignal, withCancel } from '@earendil-works/chord/context';
 import { setTimeout as delay } from 'node:timers/promises';
 import { AgentDoc, defineDoc, type ConversationId, type Harness, type JsonObject, type EntryId, type TaskId } from '@earendil-works/pi-durable';

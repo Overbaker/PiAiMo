@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // design-workflow 8.6: the Connector hashes the exact saved file it hands to the host and reports it with the result.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

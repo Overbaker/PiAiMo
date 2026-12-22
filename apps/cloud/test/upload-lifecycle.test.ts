@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // 5.2 / H6: the upload request → transfer → complete lifecycle and authorized download over the
 // real HTTP service. Covers expiry and renewal, authorization, limits, corruption and the
 // "not available before verified completion" rule, including a crash between rename and commit.

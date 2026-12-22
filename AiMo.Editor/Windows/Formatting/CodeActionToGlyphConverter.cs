@@ -1,4 +1,6 @@
-﻿// 文件概述: XAML 值转换器（CodeActionToGlyphConverter）
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: XAML 值转换器（CodeActionToGlyphConverter）
 // 评价: 转换职责单一
 // 建议: 可补充边界值处理
 using Microsoft.CodeAnalysis.CodeActions;

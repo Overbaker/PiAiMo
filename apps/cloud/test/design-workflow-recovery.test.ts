@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Task 4.5: restart, disconnect and unknown-effect recovery of an accepted workflow run.
 import test from 'node:test';
 import assert from 'node:assert/strict';

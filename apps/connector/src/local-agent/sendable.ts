@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { assertContract, type LocalAgentJob } from '@aimo/contracts/executor';
 
 /** Leaves room in the 4 MiB device envelope for the reply wrapper and the job identity fields. */

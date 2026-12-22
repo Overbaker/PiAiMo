@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /**
  * AiMo design conventions for a project's own OpenSpec (aimo-ai-native-workstudio D2). They are delivered to agents
  * only through `openspec/config.yaml` (and so through `openspec instructions` and the official Pi skills); the service

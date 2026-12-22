@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { pick } from '../i18n.js';
 const zh = {
   title: '用 AI 整理画布', menu: '用 AI 整理…', scope: '仅调整当前画布排列，保留文件与模型内容。',

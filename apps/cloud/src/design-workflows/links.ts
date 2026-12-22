@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { Artifact, Board, DesignResolvedResourceLink, DesignResourceLink, Project } from '@aimo/contracts';
 import type { Actor } from '../auth.js';
 import { Store, fail } from '../store.js';

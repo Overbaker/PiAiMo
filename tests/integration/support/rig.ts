@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Restartable Cloud + Connector rig over the real HTTP/SSE service, authenticated WebSocket, both
 // SQLite stores and the real Connector engine. Only the model (ScriptedPi) and the Windows Router
 // transport (a RouterPort fixture) are stand-ins. Used by the 1.3 conformance and 6.4 fault tests.

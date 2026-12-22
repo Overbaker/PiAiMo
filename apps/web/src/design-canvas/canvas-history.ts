@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { canvasHistoryText } from './canvas-history.text.js';
 import type { Annotation, BoardOperation, CanvasPlacement, CanvasTaskArea, CanvasWorkflowGroup, DesignGraphRelation } from '@aimo/contracts/web';
 import { canonicalJson } from '@aimo/contracts/web';

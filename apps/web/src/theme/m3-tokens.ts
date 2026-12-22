@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { argbFromHex, customColor, DynamicScheme, hexFromArgb, Hct, MaterialDynamicColors, TonalPalette, Variant } from '@material/material-color-utilities';
 
 /** The one source color every interface color derives from. */

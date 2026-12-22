@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { ExecuteInput, HostSnapshot, SnapshotOperation } from '@aimo/host-api';
 import { Type, currentHostPath } from '@aimo/host-api';
 import { schemaToType } from '@earendil-works/pi-codemode';

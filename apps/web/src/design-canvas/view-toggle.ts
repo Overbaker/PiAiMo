@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /**
  * Double-click opens a card's view and closes it again. Inside an open view a double-click closes it only on its
  * background or on the picture shown: never on a control, a text field, an editable or drawing surface, on text

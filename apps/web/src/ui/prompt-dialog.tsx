@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { useId, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Button } from './button.js';

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /** Process ownership ends on fatal Durable Session failure. Recovery belongs to the bounded service supervisor. */
 export function cloudLifecycle(ports: { exit(code: number): void; report(error: unknown): void; timeoutMs?: number }) {
   let stopping = false;

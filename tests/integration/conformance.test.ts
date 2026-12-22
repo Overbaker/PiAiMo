@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Task 1.3 cross-component entry point: the Connector (H4 provider) and the Cloud (H4 consumer)
 // exchange real messages over the authenticated WebSocket; both are judged by the same
 // @aimo/contracts/conformance rules, including an injected "收件即成功" violation. Also H3 relations.

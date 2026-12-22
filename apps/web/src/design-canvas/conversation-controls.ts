@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { CanvasAuthorKind } from './annotation-layer.js';
 import { rowsText } from './rows.text.js';
 import { AdvisoryReviewControls } from './advisory-reviews.js';

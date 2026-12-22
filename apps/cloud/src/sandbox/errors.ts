@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /** Base class for sandbox failures that are not the command's own exit status. */
 export class SandboxError extends Error {
   constructor(readonly code: string, message: string, options?: { cause?: unknown }) {

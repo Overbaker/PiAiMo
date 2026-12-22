@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { guardCommitObserver } from './runtime/projection.js';
 import { BACKGROUND_CONTEXT } from '@earendil-works/chord/context';
 import { AgentDoc, defineDoc, type ConversationId, type Harness, type JsonObject, type TaskId } from '@earendil-works/pi-durable';

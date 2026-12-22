@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /** Synthetic runtime-overhead benchmark, never evidence of Astra/model/end-to-end speedup.
  * Run before/after the candidate with identical Node/SDK/history and preserve both JSON records.
  */

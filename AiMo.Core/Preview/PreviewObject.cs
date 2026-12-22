@@ -1,4 +1,6 @@
-﻿// 文件概述: 预览对象基类，定义绘制与裁剪盒。
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: 预览对象基类，定义绘制与裁剪盒。
 // 评价: 结构简洁，便于扩展新类型。
 // 建议: 可考虑暴露 Enable 的状态切换方法。
 using Rhino.Display;

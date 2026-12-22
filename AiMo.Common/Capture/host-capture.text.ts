@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Embedded verbatim by AiMo.Common; keep this object JSON-compatible for the C# reader.
 export default {
   "en": {

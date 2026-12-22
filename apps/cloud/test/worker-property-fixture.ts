@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /**
  * Shared fixture for the worker property tests (harness-properties, decision-gate-properties): a seeded generator
  * and the real `CloudSubagents` bridge + orchestrator with a scripted runner in place of Pi. No model is called.

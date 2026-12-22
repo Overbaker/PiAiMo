@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /**
  * Property tests for the intent-link and two-primitive invariants of the design-workflow contracts
  * (openspec/changes/aimo-design-workflow-contracts/design.md, "2026-09-23 补充：意图连线与两种原语",

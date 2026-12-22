@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /**
  * Put equivalent-input runs side by side so a wording or projection change can be judged on evidence
  * rather than on how the report reads.

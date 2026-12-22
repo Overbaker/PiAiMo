@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Task 6.4 (software part): fault injection across the real Cloud HTTP/WS service, both SQLite
 // stores and the real Connector engine. The model and the Windows Router transport are fixtures;
 // this is not the real-host acceptance, which stays with the group-6 Windows evidence.

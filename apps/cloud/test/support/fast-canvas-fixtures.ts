@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { FastCanvasInput, FastCanvasSnapshot } from '../../src/canvas/fast-planner.js';
 import type { CanvasEditOperation } from '../../src/canvas/agent-edits.js';
 

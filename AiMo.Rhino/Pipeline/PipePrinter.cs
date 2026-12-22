@@ -1,4 +1,6 @@
-﻿// 文件概述: Pipe 调试输出聚合器，批量发送日志给客户端。
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: Pipe 调试输出聚合器，批量发送日志给客户端。
 // 评价: 使用队列与批处理降低通信频率。
 // 建议: 可加入最大队列长度与丢弃策略，避免内存膨胀。
 using AiMo.Common.Abstractions;

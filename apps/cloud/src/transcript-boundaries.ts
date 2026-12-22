@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { closeSync, existsSync, fsyncSync, openSync, readFileSync } from 'node:fs';
 import type { RunTranscriptBoundary } from '@aimo/contracts';
 import type { SessionManager } from '@earendil-works/pi-coding-agent';

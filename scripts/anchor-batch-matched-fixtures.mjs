@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /** Public, synthetic architectural briefs through the real product parser; never private customer inputs. */
 const count = (name, operator, value) => ({ match: `named exactly "${name}"`, target: { type: 'rhino.objectCount', query: { names: [name] } }, operator, value, unit: '1', measurable: true });
 const section = (name, operator, value) => {

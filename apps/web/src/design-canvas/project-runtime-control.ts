@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { projectRuntimeControlText } from './project-runtime-control.text.js';
 import { createElement as h, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { Dialog, DialogContent } from '../ui/dialog.js';

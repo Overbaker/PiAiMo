@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
 import { collapseSystemMessages } from '@earendil-works/pi-ai/utils/transcript';
 import assert from 'node:assert/strict';

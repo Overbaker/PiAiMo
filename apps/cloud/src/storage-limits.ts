@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /** Deployment-only admission limits; absent values use the service's declared defaults. */
 export function readStorageLimits(environment: NodeJS.ProcessEnv): { maxDatabaseBytes?: number; maxVolumeBytes?: number; maxStorageBytes?: number; maxFileBytes?: number; retainedEvents?: number } {
   const limits: Record<string, number> = {};

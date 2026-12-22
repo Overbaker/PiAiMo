@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { symbols, type SymbolName } from './material-symbols.js';
 
 /** A Material Symbol drawn inline in the current text color; decorative unless labelled. */

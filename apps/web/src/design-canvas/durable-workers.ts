@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { ApiFailure } from '../api.js';
 import { actionErrorCopy } from './error-copy.js';
 import { durableWorkersText } from './durable-workers.text.js';

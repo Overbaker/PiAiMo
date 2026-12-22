@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { screenRegionToWorldAabb, type RegionCoordinateTransform, type ScreenRegion, type WorldRegion } from './model-region.js';
 import { locale } from './i18n.js';
 import { glbViewerText as text } from './glb-viewer.text.js';

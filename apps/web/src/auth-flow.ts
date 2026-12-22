@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { authFlowText as text } from './auth-flow.text.js';
 import type { AuthorizationRedirect, DeviceAuthorizationView } from '@aimo/contracts/web';
 import { ApiClient } from './api.js';

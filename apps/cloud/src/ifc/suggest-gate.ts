@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { assertContract, canonicalJson, ifcBuildingElements, isIfcClass, parseJson, psetsFor, type IfcSuggestionV1 } from '@aimo/contracts';
 import type { DurableModels } from '@aimo/durable-host';
 import { digest, now } from '../store.js';

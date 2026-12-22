@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { ConversationModelPort } from '../conversation-model-port.js';
 import type { Actor } from '../auth.js';
 import type { GhAnchorWrite, DesignRepresentationSave, DesignRepresentationAnnotationSave, DesignRelationPurposeSuggestionRequest, DesignResourceCreate, DesignResourceLink, DesignResourceCopy, DesignResourceMutation, DesignWorkflowCopy, DesignBindingFreeze, CanvasTaskAreaCreate, CanvasTaskAreaUpdate, CanvasVisualAction, CanvasDocumentAction, DesignNativeModuleReturn, DesignNativeModuleCreate, DesignNativeModuleRebind } from '@aimo/contracts';

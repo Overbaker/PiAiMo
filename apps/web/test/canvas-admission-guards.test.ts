@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // 7.1 client guards around admission: a visual action keeps one request identity until the service
 // settles it, pending work is scoped to the account, and recovery/decision clicks never multiply requests.
 import test, { type TestContext } from 'node:test';

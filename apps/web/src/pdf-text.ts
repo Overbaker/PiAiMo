@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /** Limits apply to the entire document; never publish a truncated brief as authoritative text. */
 export const PDF_TEXT_LIMITS = { sourceBytes: 20 * 1024 * 1024, pages: 200, textBytes: 256 * 1024 } as const;
 export type PdfTextResult = { status: 'text'; text: string } | { status: 'no-text' | 'source-limit' | 'page-limit' | 'text-limit' };

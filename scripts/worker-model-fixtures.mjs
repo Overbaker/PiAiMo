@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /** Frozen public arithmetic/constraint tasks; no private project or visual-design quality claim. */
 export const workerModelFixtures = [
   { id: 'single-bill', packages: [{ id: 'bill', dependsOn: [], purpose: 'Return only JSON with exactly fields packageId="bill", totalAreaMm2, perimeterMm, accepted. A rectangular panel is 2400 mm by 1200 mm. There are 5 panels. totalAreaMm2 is summed area, perimeterMm is summed perimeter. accepted is true iff totalAreaMm2 <= 15000000 and perimeterMm <= 40000. No tools or explanations.' }],

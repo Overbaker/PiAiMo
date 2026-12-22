@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /** Pure policy. The caller persists admission before scheduling another model turn. */
 export type ModelFailureKind = 'transport' | 'auth' | 'authentication' | 'quota' | 'request' | 'length' | 'aborted' | 'unknown';
 export function classifyModelFailure(stopReason?: string, message = ''): ModelFailureKind | undefined {

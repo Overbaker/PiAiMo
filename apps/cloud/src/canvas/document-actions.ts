@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { ifcSuggestions } from '../ifc/suggestions.js';
 import { tagObjectsText } from '../ifc/tag-objects.text.js';
 import { requireTagEdit, validateTagPatches, tagRead, tagWrite, previousTags, currentTags, tagConflicts, refuseTagConflicts, isIfcTag, type TagWriteGuard } from '../ifc/tag-objects.js';

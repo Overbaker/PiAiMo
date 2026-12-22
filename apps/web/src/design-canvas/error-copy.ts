@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { canvasArrangementText } from './canvas-arrangement.text.js';
 import { ApiFailure } from '../api.js';
 import { errorCopyText } from './error-copy.text.js';

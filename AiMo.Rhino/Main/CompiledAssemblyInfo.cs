@@ -1,4 +1,6 @@
-﻿// 文件概述: 编译 DLL 加载与 Script_Instance 创建封装。
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: 编译 DLL 加载与 Script_Instance 创建封装。
 // 评价: 外部依赖加载与错误信息收集较完整。
 // 建议: 可考虑缓存已加载程序集，减少重复加载开销。
 using AiMoCore;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { HostApi } from '@aimo/host-api';
 import type { Harness, ConversationId, ToolExecutionApi } from '@earendil-works/pi-durable';
 import { AdvisoryDoc, AdvisoryIdentityDoc, ReviewObligationsDoc, ReviewPlanDoc } from './documents.js';

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /**
  * Host capture pipe and spool wire contract (host-send-capture D6).
  * The current user's AimoPipe_Capture_<userScope> accepts one UTF-8 JSON line

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { dockReferenceNames } from './canvas-helpers.js';
 import { test, expect, type Locator, type Page, type Request } from '@playwright/test';
 import { cpus, totalmem, platform, release } from 'node:os';

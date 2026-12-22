@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { marksText as text } from './marks.text.js';
 import type { Annotation, ArtifactRef, Point2D } from '@aimo/contracts/web';
 import { ANNOTATION_COLOR } from '../annotation-color.js';

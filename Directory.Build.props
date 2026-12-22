@@ -1,0 +1,10 @@
+<Project>
+  <!-- Copyright and license recorded in every assembly. A project file may set its own values. -->
+  <PropertyGroup>
+    <Company>ShenZhen ZhaiZhai Tech Co.,Ltd</Company>
+    <Authors>ShenZhen ZhaiZhai Tech Co.,Ltd</Authors>
+    <Copyright>Copyright 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd. Licensed under the Apache License 2.0.</Copyright>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/Overbaker/PiAiMo</PackageProjectUrl>
+  </PropertyGroup>
+</Project>

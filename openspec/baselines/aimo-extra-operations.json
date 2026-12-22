@@ -1,0 +1,286 @@
+{
+  "$comment": "Reverse table (host-integration 11.4): every registered AiMo operation that answers no official McNeel rhinomcp tool (b0e3f486), each with the reason it exists. The bar is a written reason, never \"the community project has it\". Counterparts of official tools are declared in aimo-official-alignment.json instead.",
+  "baseline": "rhinomcp-official/b0e3f486/official-tools.json",
+  "operations": [
+    {
+      "name": "analyze_objects",
+      "reason": "Per-object area, length, volume, centroid, closedness and bounds plus totals for named objects. Official has no geometric query; a verification step needs typed numbers, not prose from a script."
+    },
+    {
+      "name": "boolean_difference",
+      "reason": "As boolean_union: typed boolean difference with result ids and envelope KeepInputs."
+    },
+    {
+      "name": "boolean_intersection",
+      "reason": "As boolean_union: typed boolean intersection with result ids and envelope KeepInputs."
+    },
+    {
+      "name": "boolean_union",
+      "reason": "Typed solid boolean. Official has no typed geometry; a scripted boolean is an unknown effect. The typed form reports result ids and honours the envelope KeepInputs (host-integration 9.2)."
+    },
+    {
+      "name": "create_layer",
+      "reason": "Typed layer creation with host defaults for omitted fields (host-integration 9.1 Q1). Official has only set_layer_material; creating structure through run_command is an unknown effect."
+    },
+    {
+      "name": "create_object",
+      "reason": "Typed geometry creation. Official has none: it creates geometry through run_python / run_csharp / run_command, whose effects AiMo must treat as unknown (design D7: arbitrary code costs a design-revision budget and cannot be verified). A typed create reports the created ids, is covered by the per-run undo scope and binds with schema-checked parameters (create_object@1.1.0: Kind + Origin is enough for a point)."
+    },
+    {
+      "name": "create_objects",
+      "reason": "Batch form of create_object: N objects in one run, so one undo record and one generation advance instead of N. Frozen as one of the two known singular/batch twins (BatchTwinGuardTests); no new twins, Sequence covers the rest."
+    },
+    {
+      "name": "delete_layer",
+      "reason": "Typed layer deletion by full path, reporting whether Rhino deleted it. Official changes layer structure only through run_command/scripts, whose effect is unknown."
+    },
+    {
+      "name": "delete_object",
+      "reason": "Typed delete by id: its effect is exactly the named id, recorded in the effect set and undo scope. Official deletes through run_command/scripts, whose effect is unknown to the caller."
+    },
+    {
+      "name": "describe_capabilities",
+      "reason": "Compatibility alias for the control-plane DescribeLane (host-integration 12.1): the published catalog with schemas, still used by the reference clients and the Connector's discovery. Official describes its tools only through MCP tools/list."
+    },
+    {
+      "name": "export_snapshot",
+      "reason": "Design canvas snapshot of a Rhino document: a read-only, generation-checked native .3dm copy to a managed output that never repoints the open document or clears its unsaved state; the Rhino counterpart of gh_export_snapshot."
+    },
+    {
+      "name": "extrude_curve",
+      "reason": "Typed curve extrusion (official: scripts only). Reports created ids; consumes the input only when KeepInputs=false."
+    },
+    {
+      "name": "get_display_state",
+      "reason": "显示状态的只读观测。上游一条都没有:它的取图原语把「模式/取景」当成**调用参数**,于是「现在是什么状态」从来不需要被问出口,而 AiMo 的 capture_viewport 是只读的、状态得先看得见才改得对。回的是全部视口(名字/id/显示模式/投影/相机/尺寸)、哪个是活动视图、以及**本宿主实际存在的显示模式清单** —— 模式名随 Rhino 版本与用户自定义而变,不列出来就只能靠猜,而猜错一次就是一次任意代码。⚠ 枚举一律 GetViewList(true, true):2026-09-16 真机诊断里模型用 (false, false) 拿到空列表,据此断定「没有视口」并沿错误假设继续(CAPTURE-DIAGNOSIS.md)。拿不到的事实进 Unknown,不拿默认值冒充已知。"
+    },
+    {
+      "name": "get_document_summary",
+      "reason": "Document facts in one read: tolerances, current layer, layer list and block/group/object counts. Official get_context reports only object/layer counts; tolerances decide whether generated geometry is valid. Used by the Cloud's auto-bundled inspection and artifact context."
+    },
+    {
+      "name": "get_object_attributes",
+      "reason": "Attributes of one object, including resolved colour/material sources. Official list_objects returns id/name/layer/type only."
+    },
+    {
+      "name": "get_object_info",
+      "reason": "Detail of one object by id (type, layer, bounds, flags). Official list_objects has no per-id detail."
+    },
+    {
+      "name": "get_objects",
+      "reason": "Paged listing by layer and object type with exact TotalCount/Truncated, used by the Cloud artifact context. query_objects is the official list_objects counterpart; this listing is its narrower predecessor."
+    },
+    {
+      "name": "get_objects_info",
+      "reason": "按 id 批量取详情。上游只有单 id 的 get_object_info,取十个对象就要往返十次,而每一次往返都可能落在一份已经变了的文档上。两条与既有 get_objects 不同的地方是有意的:整批 id **先校验后取页**(翻到第三页才发现第一页的 id 打错了,调用方已经基于前两页做了决定);续页令牌**绑定目标世代**,文档在两页之间被改过就拒绝续页,而不是把新旧混在一起给出去。"
+    },
+    {
+      "name": "get_or_set_current_layer",
+      "reason": "Reads, or with FullPath sets, the current layer so later typed creates land where the caller means. Official has no layer query."
+    },
+    {
+      "name": "get_oriented_bounding_box",
+      "reason": "定向包围盒。上游只有世界轴 AABB,而旋转过的门板、斜放的家具、加工件在世界轴下的尺寸根本不是它的真实长宽厚 —— 排版、包装、板材判断全都据此出错。刻意**不**照搬竞品那条把 Plane 写进私有 UserString 的做法:持久化默认关,只有调用方明确要求保留构件局部坐标系时才写,且用保留键前缀不占用户键名空间。PCA 对主轴不唯一的输入回落 World 并如实回报 AppliedMode —— 同一份几何两次调用给出不同朝向,会让下游判断不可复现。"
+    },
+    {
+      "name": "gh_anchor_rebind",
+      "reason": "Compare-and-swap rebind of an anchor to a confirmed candidate at an exact generation; the Cloud applies it against the expected anchor revision so two concurrent rebinds cannot both win."
+    },
+    {
+      "name": "gh_anchor_resolve",
+      "reason": "Read-only anchor resolution: GUID hit, otherwise candidates of the recorded type and nickname with exact wire-signature marks; a rebind is only proposed for exactly one exact match. It never guesses and never writes."
+    },
+    {
+      "name": "gh_anchor_set",
+      "reason": "Semantic anchor (host-integration 1.1): binds a user name to one GH object at an exact generation and returns type, normalized nickname and neighbor wire signature. Upstream addresses objects only by instance GUID, which a copy/paste or a rebuilt canvas silently invalidates. The record lives in the Cloud resource graph, never in the .gh file."
+    },
+    {
+      "name": "gh_associate_rhino_document",
+      "reason": "显式绑定 GH 与当前执行指定的 Rhino 文档；保存后可验证原生关联，不由窗口焦点隐式改绑。"
+    },
+    {
+      "name": "gh_capture_preview",
+      "reason": "Read-only capture of the Grasshopper preview. Official captures only the Rhino viewport (get_viewport_image) and has no GH preview. Used by the Cloud working-set visual checks."
+    },
+    {
+      "name": "gh_clear_graph",
+      "reason": "Removes the objects of one gh_build_graph GraphId, leaving the user's own objects; the Cloud working set tracks it as a GH mutation. Official g1_clear_canvas wipes everything."
+    },
+    {
+      "name": "gh_close_document",
+      "reason": "Official has no GH close. GH is multi-document, so 'close this definition, keep the process' is a real operation; AiMo refuses to close the definition the run executes against and refuses to discard unsaved changes."
+    },
+    {
+      "name": "gh_create_document",
+      "reason": "Host-scope creation of an empty GH definition (the canvas 'new' action). Official g1_start only opens the editor with whatever canvas it has; AiMo needs a fresh definition with an id it can address, even when no definition is open."
+    },
+    {
+      "name": "gh_delete_component",
+      "reason": "Typed removal of one GH object by instance id. Official has only g1_clear_canvas (all or nothing)."
+    },
+    {
+      "name": "gh_disconnect_components",
+      "reason": "Typed wire removal. Official can only add wires (g1_connect); a wrong wire could not be undone without clearing the canvas."
+    },
+    {
+      "name": "gh_expire_solution",
+      "reason": "Expires a solution without running it (optionally all objects), so a caller can batch edits and solve once. Official solves inside every mutating tool (solve=true) or via g1_solve_graph."
+    },
+    {
+      "name": "gh_export_snapshot",
+      "reason": "Read-only native copy of a GH definition to a Connector-managed output (design canvas snapshot / native module capture): the open definition keeps its path and unsaved state. Official has neither an export nor any GH save."
+    },
+    {
+      "name": "gh_get_available_components",
+      "reason": "Same handler as gh_search_components under an older name. No skill, Cloud or Connector code calls it; kept only until the next surface cleanup retires it like the 9.3 batch twins."
+    },
+    {
+      "name": "gh_get_canvas_state",
+      "reason": "Flat, paged component summary of the canvas, named by the aimo, gh-composer and gh-executor skills for a quick look; the wiring view is gh_get_wire_graph (the g1_get_canvas_graph counterpart)."
+    },
+    {
+      "name": "gh_get_component_info",
+      "reason": "Detail of one placed object by instance id (ports, messages). Official only describes component types, not placed instances."
+    },
+    {
+      "name": "gh_get_document_info",
+      "reason": "Identity and counts of the target definition (id, path, modified, object count). Official has none; GH is multi-document so the caller must confirm which definition it addresses."
+    },
+    {
+      "name": "gh_get_graph",
+      "reason": "Reads back the components and connections of one gh_build_graph GraphId. Official returns its key map once from g1_apply_graph and cannot re-read it."
+    },
+    {
+      "name": "gh_get_parameter_value",
+      "reason": "Reads a port's values by instance id (bounded, with Truncated and the type name). Official exposes only DataSummary samples inside g1_get_canvas_graph."
+    },
+    {
+      "name": "gh_layout_components",
+      "reason": "Deterministic column layout of placed objects so an agent-built canvas stays readable. Official: none."
+    },
+    {
+      "name": "gh_list_component_categories",
+      "reason": "The component library's category list, so a search can be narrowed. Official search takes a category but cannot list them."
+    },
+    {
+      "name": "gh_list_components",
+      "reason": "Paged listing of placed objects with a text filter; the Connector's GH component discovery uses it. Official has no filtered listing of placed objects."
+    },
+    {
+      "name": "gh_mutate_graph",
+      "reason": "Incremental edit of a graph built by gh_build_graph (add nodes/links, remove instances) under the same GraphId, so a follow-up change does not rebuild or re-key the whole graph. Official g1_apply_graph only places."
+    },
+    {
+      "name": "gh_open_document",
+      "reason": "GH document lifecycle. The official GH1 tools act on 'the active canvas' only and never open a definition; AiMo's GH lane is multi-document, so opening a .gh/.ghx is a typed, document-scoped operation that reports the opened definition's id instead of switching an implicit 'current' canvas."
+    },
+    {
+      "name": "gh_open_document_path",
+      "reason": "Host-scope open of a saved definition by a device path the Connector saw reported, for a Grasshopper with no definition open; gh_open_document is document-scoped and cannot run there."
+    },
+    {
+      "name": "gh_open_exact_definition",
+      "reason": "Design-workflow 3.5 controlled open of one hash-pinned module version; refuses missing plugin types instead of GH's modal prompt, never solves or saves."
+    },
+    {
+      "name": "gh_prepare_preview",
+      "reason": "显式准备指定 GH 文档的预览和取景；激活可能解算，要求 GH/Rhino 编辑权限，不能放在只读截图内。"
+    },
+    {
+      "name": "gh_save_document",
+      "reason": "GH-side counterpart of save_document (host-integration 9.4: one operation, optional Path = save-as). Official has no GH save at all (the .gh is saved by the user); without it an agent-built definition cannot be delivered, and the canvas save_as action binds a Connector-managed output through it."
+    },
+    {
+      "name": "gh_set_parameter_references",
+      "reason": "Typed persistent references to session-bound Rhino objects, with wired-input and missing-ID refusals; references follow source edits and report deleted IDs. Official has no equivalent persistent-reference operation."
+    },
+    {
+      "name": "gh_set_parameter_value",
+      "reason": "Sets an input's persistent value by instance id and port. Official can only place a new slider (g1_place_slider); it cannot change the value of an existing input."
+    },
+    {
+      "name": "gh_update_component",
+      "reason": "Typed edit of a placed object (nickname, pivot, enabled) with 'omitted = unchanged'. Official: none."
+    },
+    {
+      "name": "intersect_curves",
+      "reason": "Typed curve/curve intersection with explicit tolerance and optional bake. Official has no geometric query; answering 'where do these meet' through a script returns prose the caller must re-parse."
+    },
+    {
+      "name": "loft",
+      "reason": "Typed loft over ordered curves (official: scripts only). Reports created ids; consumes inputs only when KeepInputs=false."
+    },
+    {
+      "name": "measure_objects",
+      "reason": "Distance between two points and total length/area/volume of named objects, typed. Official: scripts only."
+    },
+    {
+      "name": "modify_object",
+      "reason": "Typed edit of an existing object (transform, rename, attributes) with 'omitted = unchanged' semantics (host-integration 9.1 Q1). Official edits through scripts only, which AiMo cannot verify or scope for undo."
+    },
+    {
+      "name": "modify_objects",
+      "reason": "Batch form of modify_object: N edits in one run (one undo record, one generation advance); the other frozen singular/batch twin."
+    },
+    {
+      "name": "new_document",
+      "reason": "Official has no 'new document': close_doc discards the document and open_doc imports into the current one. AiMo needs an explicit, refusing-when-modified new document because a skill run executes inside a Rhino command, where a scripted _-New always fails (nested commands), and the canvas 'new' action needs the new document id to address the next request."
+    },
+    {
+      "name": "observe_runtime_environment",
+      "reason": "Read-only identity of the running host (runtime, runtime version and loaded assemblies with versions) that design-workflow module versions are checked against, so an incompatible environment is known before a pinned module runs. Official has no runtime observation."
+    },
+    {
+      "name": "offset_curve",
+      "reason": "Typed planar curve offset (official: scripts only). Reports created ids; consumes the input only when KeepInputs=false."
+    },
+    {
+      "name": "pipe",
+      "reason": "Typed pipe around a curve (official: scripts only). Reports created ids; consumes the input only when KeepInputs=false."
+    },
+    {
+      "name": "project_curve",
+      "reason": "Typed projection of curves onto breps (official: scripts only). Reports created ids; consumes inputs only when KeepInputs=false."
+    },
+    {
+      "name": "redo",
+      "reason": "Typed redo, the counterpart of undo."
+    },
+    {
+      "name": "section_profile",
+      "reason": "Typed planar section of objects (optional bake) for plan/section drawings. Official: scripts only."
+    },
+    {
+      "name": "select_objects",
+      "reason": "Select by explicit ids (replace or add, or deselect). select_by_query is the official set_selection counterpart; selecting exactly the ids a previous typed step returned needs no predicate."
+    },
+    {
+      "name": "set_object_user_strings",
+      "reason": "Atomic IFC user-string edits on up to 200 objects, with complete id/key preflight, previous values and one Rhino undo record. Sequence steps have separate undo records and cannot provide this guarantee."
+    },
+    {
+      "name": "split_curve",
+      "reason": "Typed curve split at parameters (official: scripts only). Reports the pieces' ids; keeps the original unless KeepInputs=false."
+    },
+    {
+      "name": "sweep1",
+      "reason": "Typed one-rail sweep (official: scripts only). Reports created ids; consumes inputs only when KeepInputs=false."
+    },
+    {
+      "name": "undo",
+      "reason": "Typed undo of the document's last undo record (RhinoDoc.Undo) with a boolean result. Official can only run '_Undo' through run_command and read back prose."
+    },
+    {
+      "name": "update_object_attributes",
+      "reason": "Attribute patch (name, layer, colour, user strings) without touching geometry, so an attribute edit never becomes a transform. Official: scripts only."
+    },
+    {
+      "name": "verify_detail_transfer",
+      "reason": "Source-aware topology, endpoint-region, block, coverage and protected-object validation; visual review cannot prove these invariants."
+    },
+    {
+      "name": "measure_design_areas",
+      "reason": "Read-only explicit planar floor/site object area in square meters, tied to resolved document and generation for numeric design evidence. Does not infer statutory GFA."
+    }
+  ]
+}

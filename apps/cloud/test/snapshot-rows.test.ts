@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { conversationSnapshotPage, CREATED_TARGETS_PATH, SNAPSHOT_ROWS_PATH } from '@aimo/host-api';

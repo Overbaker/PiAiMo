@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { createServer } from 'node:net';
 import type { Socket, Server } from 'node:net';
 import { randomUUID } from 'node:crypto';

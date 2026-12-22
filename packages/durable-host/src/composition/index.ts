@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 export { parseManifest, validateRegistry, resolveProfile } from './manifest.js';
 export type { ExtensionManifest, InstalledExtension, ExtensionDocument } from './manifest.js';
 export { ExtensionRegistry } from './registry.js';

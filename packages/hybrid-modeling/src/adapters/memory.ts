@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { requireThat, type AssetPort, type AssetRef, type JobPort, type JobRecord } from '../core/contracts.js';
 import { snapshot, validateAsset, canonical } from '../core/validation.js';
 /** Fields a job may change after admission; identity, input and frozen profile never change. */

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { ModelRuntime } from '@earendil-works/pi-coding-agent';
 import type { WorkerModelPolicy } from '@aimo/agent-orchestrator';
 import type { ImageContent, TextContent } from '@earendil-works/pi-ai';

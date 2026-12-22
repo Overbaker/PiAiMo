@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // 文件概述: 脚本初始化/示例配置（UsingCodeController）
 // 评价: 初始化逻辑集中
 // 建议: 可增加默认值/版本说明

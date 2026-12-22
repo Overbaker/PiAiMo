@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { nativeReturnFlowText } from './native-return-flow.text.js';
 import { assertContract } from '@aimo/contracts/web';
 import type { CanvasDocumentActionReceipt, DesignNativeModuleOrigin, DesignNativeModuleReturn, DesignNativeModuleReturnReceipt, TargetAddress } from '@aimo/contracts/web';

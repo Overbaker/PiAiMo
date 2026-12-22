@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { defineConfig } from '@playwright/test';
 import base from '../../playwright.config.js';
 process.env.AIMO_DEVICE_E2E = '1';

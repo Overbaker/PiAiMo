@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import {createHash} from 'node:crypto';
 // Provider payloads can contain base64 images larger than protocol string limits.
 // Hash their actual JSON representation without running the domain contract validator.

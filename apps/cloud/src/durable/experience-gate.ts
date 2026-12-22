@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { DurableModels } from '@aimo/durable-host';
 import { captureGatePrompt, type ExperienceGatePort } from '../experience/gate.js';
 

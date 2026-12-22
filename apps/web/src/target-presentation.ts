@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { targetPresentationText as text } from './target-presentation.text.js';
 import type { TargetAddress, TargetList } from '@aimo/contracts/web';
 export const targetMetadata = (target: TargetAddress) => target.kind === 'host_handle' ? target.metadata : target.kind === 'host_selector' ? target : null;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /** Isolated synthetic benchmark: node --import tsx scripts/benchmarks/neo4j-design-graph.mjs. Requires Docker; never reads production data. */
 import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';

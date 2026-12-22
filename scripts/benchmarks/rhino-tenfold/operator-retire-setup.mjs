@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Operator-only retirement of an audited, saved benchmark document. No CLI/remote execution.
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';

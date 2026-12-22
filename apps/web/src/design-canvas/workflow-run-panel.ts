@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { workflowRunPanelText } from './workflow-run-panel.text.js';
 import { createElement as h, useSyncExternalStore, type ReactNode } from 'react';
 import type { Artifact, CanvasPlacement, CanvasTaskArea } from '@aimo/contracts/web';

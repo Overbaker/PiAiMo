@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { validateToolArguments, type ToolCall } from '@earendil-works/pi-ai';
 import type { TSchema } from 'typebox';
 

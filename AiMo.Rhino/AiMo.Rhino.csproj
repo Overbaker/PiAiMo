@@ -10,7 +10,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <Company>ShenZhen ZhaiZhai Tech Co.,Ltd</Company>
     <Product>AiMo3D</Product>
-    <Copyright>ZhaiZhai Tech All Rights Reserved</Copyright>
+    <Copyright>Copyright 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd. Licensed under the Apache License 2.0.</Copyright>
     <PackageProjectUrl>https://github.com/Overbaker/PiAiMo</PackageProjectUrl>
     <PackageIcon>Logo128.png</PackageIcon>
     <!-- 程序集名 = 产物名 = AiMo.Rhino.rhp（M5）。

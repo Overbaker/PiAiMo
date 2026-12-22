@@ -1,4 +1,6 @@
-﻿// 文件概述: 脚本分析/语法处理（SyntaxConvertResult）
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: 脚本分析/语法处理（SyntaxConvertResult）
 // 评价: 解析职责明确
 // 建议: 可补充枚举说明与使用场景
 using AiMo.Common.Grasshopper;

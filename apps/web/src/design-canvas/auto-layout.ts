@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { autoLayoutText } from './auto-layout.text.js';
 export interface LayoutNode { id: string; width: number; height: number }
 export interface LayoutEdge { id: string; source: string; target: string }

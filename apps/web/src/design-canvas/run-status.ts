@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { ProjectedTask } from './task-projection.js';
 import { rowsText } from './rows.text.js';
 import { runStatusText } from './run-status.text.js';

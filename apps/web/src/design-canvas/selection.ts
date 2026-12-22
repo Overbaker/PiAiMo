@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 type Point = { x: number; y: number };
 
 /** The selection-only part of React Flow's node changes; position and removal changes are not authority here. */

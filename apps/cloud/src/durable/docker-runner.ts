@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { realpath, mkdir, stat } from 'node:fs/promises';
 import { isAbsolute, relative, sep } from 'node:path';
 import { DockerConversationRunner, dockerEnvironmentDirectory, type ConversationContainer, type ConversationMount, type DockerCommandOptions } from '@aimo/durable-host';

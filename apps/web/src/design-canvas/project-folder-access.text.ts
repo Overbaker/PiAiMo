@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { pick } from '../i18n.js';
 const operationLabels: Record<'zh' | 'en', Record<string, string>> = {
   zh: { read: '读取', write: '写入', edit: '编辑', powershell: 'PowerShell', bash: 'bash', mcp_list: '列出 MCP 工具', mcp_call: '调用 MCP 工具' },

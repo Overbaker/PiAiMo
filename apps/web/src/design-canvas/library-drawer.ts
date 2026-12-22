@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { interfaceError } from './interface-error.js';
 import { libraryDrawerText } from './library-drawer.text.js';
 import { LocalDraftControls, draftSizeLabel } from '../local-drafts/controls.js';

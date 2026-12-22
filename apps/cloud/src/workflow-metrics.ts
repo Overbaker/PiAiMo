@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { validateToolArguments, type JsonObject as PiJsonObject } from '@earendil-works/pi-ai';
 /** Internal observations only: no prompts, arguments, account data or reasoning text. */
 export type TimingPhase = 'model' | 'firstText' | 'discovery' | 'executionWait' | 'inputWait' | 'reconciliation';

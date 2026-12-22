@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /** Structural grouping facts only. Counts, identities, schema, approval and writes remain caller-owned. */
 export interface CanvasGroupMemberFacts { parentPlacementId?: string; locked?: boolean }
 export type CanvasGroupBlockReason = 'different_parent' | 'locked_member';

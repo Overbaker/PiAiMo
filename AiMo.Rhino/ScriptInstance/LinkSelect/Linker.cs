@@ -1,4 +1,6 @@
-﻿// 文件概述: Link 选择管理器，维护关联项并驱动更新。
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: Link 选择管理器，维护关联项并驱动更新。
 // 评价: 更新触发与窗口管理逻辑完整。
 // 建议: 可考虑线程安全与事件解绑的防重入处理。
 using AiMo.Rhino.Main;

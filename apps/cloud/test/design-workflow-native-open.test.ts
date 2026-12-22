@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Task 3.5 (software part): exact identity check, controlled open plan and receipt verification, explicit rebind and
 // publish-return from the bound document. Host receipts are simulated records and the archive reader is a fake
 // sidecar standing in for GH_IO; nothing here is a Windows/GH acceptance.

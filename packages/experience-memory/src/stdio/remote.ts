@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { AdapterRegistry, ReviewResult } from '../contracts/index.js';
 import { MemoryError, parse } from '../contracts/index.js';
 import { FileArtifacts } from '../adapters/index.js';

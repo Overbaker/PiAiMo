@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { sourceEditorLoaderText as text } from './source-editor-loader.text.js';
 import type { SourceEditorAccess, SourceEditorOptions } from './source-editor.js';
 

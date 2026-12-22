@@ -1,4 +1,6 @@
-﻿// 文件概述: Link 关联类型枚举。
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: Link 关联类型枚举。
 // 评价: 类型覆盖常见几何。
 // 建议: 可增加注释说明每个类型的适用场景。
 namespace AiMo.Rhino.ScriptInstance.LinkSelect

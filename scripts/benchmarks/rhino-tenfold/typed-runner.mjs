@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Experimental, operator-launched dispatcher. No remote connection or model loop.
 import * as fs from 'node:fs/promises';
 import {createHash,randomUUID} from 'node:crypto';

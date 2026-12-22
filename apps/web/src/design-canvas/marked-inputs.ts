@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { interfaceError } from './interface-error.js';
 import { markedInputsText } from './marked-inputs.text.js';
 import type { Annotation, Artifact, ArtifactRef, RunIntent } from '@aimo/contracts/web';

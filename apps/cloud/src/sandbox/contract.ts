@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /** Absolute path of the project folder inside every project sandbox. */
 export const SANDBOX_PROJECT_ROOT = '/project';
 /**

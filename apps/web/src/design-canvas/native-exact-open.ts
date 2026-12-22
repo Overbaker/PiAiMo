@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { useStatusMessage } from './status-message.js';
 import { nativeExactOpenText } from './native-exact-open.text.js';
 import { createElement as h, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';

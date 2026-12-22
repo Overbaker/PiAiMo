@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { BACKGROUND_CONTEXT, defineDoc, defineExtension, type TaskId, type EntryId } from '@aimo/durable-host';
 import { guardCommitObserver, RuntimeStatus, durableConversationId, guardedCommitContext, type DurableModels } from '@aimo/durable-host';
 import { nextStatus, type HostContext, type JsonValue } from '@aimo/host-api';

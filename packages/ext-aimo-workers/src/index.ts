@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { Type, workerModelRoles, ScopeEntrySchema, ArtifactRefSchema, type HostApi } from '@aimo/host-api';
 import { defineExtension, defineTool, section, type Extension } from '@earendil-works/pi-durable';
 import { Delegations, IdentityDoc, StatusDoc, WorkerResults, type WorkPackage } from './documents.js';

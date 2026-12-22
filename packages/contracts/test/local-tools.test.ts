@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { allowedLocalToolKinds, LOCAL_TOOL_KINDS, READ_ONLY_LOCAL_TOOL_KINDS } from '../src/local-tools.js';

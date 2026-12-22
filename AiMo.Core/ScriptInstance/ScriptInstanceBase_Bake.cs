@@ -1,4 +1,6 @@
-﻿// 文件概述: 脚本实例 Bake 接口，向 Rhino 文档写入几何。
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: 脚本实例 Bake 接口，向 Rhino 文档写入几何。
 // 评价: 覆盖类型全面，易用性好。
 // 建议: 可考虑通过泛型与类型映射减少重复代码。
 using Rhino;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { test, expect } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import type { CanvasTaskArea } from '@aimo/contracts';

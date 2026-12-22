@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { ArtifactRef, HostApi, HostContext } from '@aimo/host-api';
 import type { CodemodeOutputItem } from '@earendil-works/pi-codemode';
 import type { ToolExecutionResult } from '@earendil-works/pi-durable';

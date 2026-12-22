@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { MemoryError } from '../contracts/index.js';
 
 /** Logical timeout does not imply that a provider's physical request has stopped. */

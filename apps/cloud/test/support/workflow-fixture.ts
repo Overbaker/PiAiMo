@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Shared fixture for design-workflow runtime tests: a real Cloud (SQLite store, HTTP, WebSocket gateway, task plan)
 // with a paired fake Connector. Host receipts are fixtures, never Windows/Rhino acceptance.
 import type { TestContext } from 'node:test';

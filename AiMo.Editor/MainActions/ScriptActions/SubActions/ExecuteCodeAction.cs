@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // 文件概述: 编辑器「运行」动作:同步 → 预检 → 编译 → 经宿主会话执行,返回 v2 终态报告。
 using AiMo.Common.Execution;
 using AiMo.Compile.CodeScripts;

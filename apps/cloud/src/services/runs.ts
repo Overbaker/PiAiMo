@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { OrchestrationDecision } from '../subagents/policy-projection.js';
 import { isGenerationTool } from '../workflow-metrics.js';
 import type { CloudServices } from './index.js';

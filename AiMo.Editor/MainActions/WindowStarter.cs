@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // 文件概述: 编辑器窗口的创建入口。skill-run 窗口(含 ShowSilently/AutoRun 分支)已随无窗口 CLI 一并删除。
 using AiMo.Compile.CodeScripts;
 using AiMo.Compile.CodeScripts.IO;

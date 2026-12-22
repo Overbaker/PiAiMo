@@ -1,4 +1,6 @@
-﻿// 文件概述: 脚本 I/O 处理（CodeIOUtils）
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: 脚本 I/O 处理（CodeIOUtils）
 // 评价: 读写逻辑清晰
 // 建议: 可加入异常处理与编码说明
 using AiMo.Compile.Localization;

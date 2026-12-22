@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { workflowLaunchModelText } from './workflow-launch-model.text.js';
 import type { ConversationWorkingSet, DesignDocumentRole, ErrorDetails, DesignPortSchema, DesignWorkflowNode, DesignWorkflowRelation, DesignWorkflowRunInput, DesignWorkflowSnapshot, DesignWorkflowVersion, JsonValue, WorkingSetEntry } from '@aimo/contracts/web';
 import { targetMetadata } from '../target-presentation.js';

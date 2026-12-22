@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Preparation-only adapter. No process, filesystem write, remote transport or dispatch entry point.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';

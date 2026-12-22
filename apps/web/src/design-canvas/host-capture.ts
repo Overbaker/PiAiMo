@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { createElement as h, useEffect, useState, useSyncExternalStore } from 'react';
 import type { CanvasCaptureReceived } from '@aimo/contracts/web';
 import type { ApiClient } from '../api.js';

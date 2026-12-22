@@ -1,4 +1,6 @@
-﻿// 文件概述: WPF 命令封装（RelayCommand）
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: WPF 命令封装（RelayCommand）
 // 评价: 职责清晰
 // 建议: 可补充异常捕获与日志
 using System.Windows.Input;

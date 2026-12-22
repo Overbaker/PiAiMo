@@ -1,4 +1,6 @@
-﻿// 文件概述: 脚本实例基类，负责生命周期、打印输出与链接选择。
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: 脚本实例基类，负责生命周期、打印输出与链接选择。
 // 评价: 生命周期钩子清晰，调试输出封装完整。
 // 建议: 可考虑将打印与选择模块进一步解耦，便于测试。
 using AiMo.Common.Abstractions;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { ModelViewAccess } from '../glb-viewer.js';
 import { presetCamera, type CameraPreset, type ModelBounds, type ModelCameraState } from '../model-camera.js';
 

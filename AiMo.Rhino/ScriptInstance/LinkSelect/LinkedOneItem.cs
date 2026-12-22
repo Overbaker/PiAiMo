@@ -1,4 +1,6 @@
-﻿// 文件概述: 单对象 Link 关联实现。
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: 单对象 Link 关联实现。
 // 评价: 类型分支明确，结果字段齐全。
 // 建议: 可考虑将转换逻辑提取为公共方法。
 using AiMo.Rhino.ScriptInstance.CustomGetter;

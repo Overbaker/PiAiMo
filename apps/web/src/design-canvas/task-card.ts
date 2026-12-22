@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { TaskDeliveryStatus } from './task-delivery.js';
 import { rowsText } from './rows.text.js';
 import { ConversationControls, RunExecutionControls } from './conversation-controls.js';

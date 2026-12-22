@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { CanvasEditOperation } from '../../src/canvas/agent-edits.js';
 import type { FastCanvasFixture } from './fast-canvas-fixtures.js';
 import { FAST_CANVAS_COHORT_V2 } from './fast-canvas-cohort-v2.js';

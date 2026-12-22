@@ -1,4 +1,6 @@
-﻿// 文件概述: Rhino 命令入口，触发 AiMo 脚本启动。
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: Rhino 命令入口，触发 AiMo 脚本启动。
 // 评价: 命令职责单一，易于维护。
 // 建议: 可增加重复调用保护与状态提示。
 using Rhino;

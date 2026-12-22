@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // 4.7 / H4-router-restart-unknown / H5-getrun-incomplete: original-RunId recovery against a
 // Router stand-in that runs as its own OS process, so a restart is a real SIGKILL and a new
 // process (new StartedUtc, empty run table) rather than a switched fixture field.

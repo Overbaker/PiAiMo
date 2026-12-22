@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Task 5.2: content observation, external native edits and the baseline check before a cloud revision is applied.
 // Simulated trusted host receipts exercise the cloud evidence rules; they are not native GH acceptance.
 import test, { type TestContext } from 'node:test';

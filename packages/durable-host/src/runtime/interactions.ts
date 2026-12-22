@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { BACKGROUND_CONTEXT } from '@earendil-works/chord/context';
 import { defineDoc, type ConversationId, type Harness } from '@earendil-works/pi-durable';
 import { nextStatus, type AskInput, type ConversationState, type HostContext, type QuestionAnswer, type StatusEvent } from '@aimo/host-api';

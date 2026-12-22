@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /**
  * One task action shares one routing observation (harness-orchestration 6.5; task-alignment 7.1 / 7.2).
  *

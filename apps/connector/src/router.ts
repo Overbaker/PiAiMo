@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { observeHostProcess, type HostProcessObservation } from './host-process.js';
 import { managedOutputError, managedOutputPolicy, writesManagedOutput } from './managed-output-policy.js';
 import { assertContract, assertSchema, parseJson, canonicalJson } from '@aimo/contracts/executor';

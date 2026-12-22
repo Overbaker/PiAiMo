@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // One cloud-selected tool per container. No Agent, session, prompt, provider or model bridge.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';

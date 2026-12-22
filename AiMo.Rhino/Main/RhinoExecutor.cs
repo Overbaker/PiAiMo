@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // 文件概述: Rhino 端脚本执行引擎。实现 v2 IExecutor：串行队列驱动、每 run 方法局部状态、返回不可变 ExecutionReport。
 using AiMo.Common.Abstractions;
 using AiMoCore;

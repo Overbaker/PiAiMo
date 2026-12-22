@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // design-workflow 8.6: dispatch-time byte hashes of device-path files and version-change handling.
 import test from 'node:test';
 import assert from 'node:assert/strict';

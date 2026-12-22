@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { randomUUID } from 'node:crypto';
 import { canonicalJson, type ConversationWorkingSet, type TargetAddress, type ScopeDecisionSource } from '@aimo/contracts';
 import { AimoScopeInputSchema, validateHostInput, type HostContext, type HostResult, type ScopeService, type ScopeResult, type ScopeProposal, type ScopeChange } from '@aimo/host-api';

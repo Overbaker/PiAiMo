@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { Annotation, ArtifactRef, Board, BoardCard, RunIntent, SelectionRef, TargetAddress } from '@aimo/contracts/web';
 import { inCreationOrder } from './design-canvas/annotation-layer.js';
 

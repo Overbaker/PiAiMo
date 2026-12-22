@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { deviceTransferText as text } from './device-transfer.text.js';
 import { assertContract } from '@aimo/contracts/web';
 import type { DeviceFileRef, LocalTransferDescriptor, LocalTransferProof, LocalTransferStatus, LocalTransferTicket } from '@aimo/contracts/web';

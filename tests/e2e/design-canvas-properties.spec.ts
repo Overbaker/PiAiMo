@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /**
  * Interaction-level properties of the canvas-centered workbench (design.md UI1–UI3, UI4′, UI6′,
  * UI7–UI9, UI11, UI15). Logical halves live in apps/web/test/canvas-properties.test.ts; the mapping of

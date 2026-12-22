@@ -2,6 +2,7 @@
   "name": "piaimo",
   "version": "0.1.0",
   "license": "Apache-2.0",
+  "author": "ShenZhen ZhaiZhai Tech Co.,Ltd",
   "private": true,
   "type": "module",
   "workspaces": [

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { assertContract, canonicalJson, groupMemberBlockers, type Artifact, type ArtifactRef, type CanvasPlacement, type CanvasTaskArea, type CanvasTaskAreaUpdate, type Message } from '@aimo/contracts';
 import type { AgentAuthor } from '../canvas-agent-actions.js';
 import { approvalModeOf } from '../approval-mode.js';

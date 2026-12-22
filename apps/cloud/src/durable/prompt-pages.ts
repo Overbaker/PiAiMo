@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { Harness, ConversationId } from '@aimo/durable-host';
 import type { SnapshotPage } from '@aimo/host-api';
 import { CREATED_TARGETS_PATH } from '@aimo/host-api';

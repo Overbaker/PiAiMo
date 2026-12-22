@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { pick } from '../i18n.js';
 const zh = {
   'no-text': '此 PDF 没有文本层（可能是扫描件），未生成约束起草文本。',

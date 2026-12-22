@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 namespace AiMo.Rhino.Pipeline
 {
     /// <summary>命令回调的处置结论。</summary>

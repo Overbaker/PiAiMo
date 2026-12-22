@@ -1,4 +1,6 @@
-﻿// 文件概述: Rhino 端桥接信息实现（程序集路径/版本/截图）。
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: Rhino 端桥接信息实现（程序集路径/版本/截图）。
 // 评价: NetFramework 与 NetCore 兼容处理完整。
 // 建议: 可缓存程序集路径结果，减少重复计算。
 using AiMo.Rhino.Pipeline;

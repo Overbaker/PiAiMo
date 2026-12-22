@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { nativeCreateJournalText } from './native-create-journal.text.js';
 import { assertContract, canonicalJson } from '@aimo/contracts/web';
 import type { DesignNativeModuleCreate } from '@aimo/contracts/web';

@@ -1,4 +1,6 @@
-﻿// 文件概述: Rhino 插件入口，负责生命周期与 AiMoBridge 解析加载。
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: Rhino 插件入口，负责生命周期与 AiMoBridge 解析加载。
 // 评价: 入口精简，AssemblyResolve 逻辑清晰。
 // 建议: 可加入加载失败日志，便于定位部署问题。
 using Rhino.PlugIns;

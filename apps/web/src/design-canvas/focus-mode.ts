@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { focusModeText } from './focus-mode.text.js';
 import { createElement as h, type ReactNode } from 'react';
 import { Dialog, DialogContent } from '../ui/dialog.js';

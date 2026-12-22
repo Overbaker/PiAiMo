@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { workflowFreezeText } from './workflow-freeze.text.js';
 import type { ConversationWorkingSet, DesignBindingSnapshot, DesignWorkflowSnapshot, DesignWorkflowView, RouteOperation } from '@aimo/contracts/web';
 import { canonicalJson } from '@aimo/contracts/web';

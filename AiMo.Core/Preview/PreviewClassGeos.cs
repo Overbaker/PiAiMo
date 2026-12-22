@@ -1,4 +1,6 @@
-﻿// 文件概述: 类几何对象预览实现（Mesh/Brep/Curve 等）。
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: 类几何对象预览实现（Mesh/Brep/Curve 等）。
 // 评价: 预览类型覆盖全面。
 // 建议: 可统一网格参数，便于性能调优。
 using Rhino.Display;

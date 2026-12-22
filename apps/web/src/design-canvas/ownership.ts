@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { ArtifactRef, CanvasPlacement, CanvasTaskArea, DesignResource, Run } from '@aimo/contracts/web';
 import { placedArtifacts, projectTaskOutputs } from './task-outputs.js';
 

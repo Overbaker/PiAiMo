@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { nextRowColumn, placeRow, COLUMN_GAP, ROW_GAP, PRIMARY_WIDTH, type RowBox, type RowItem } from './row-layout.js';
 export { nextRowColumn } from './row-layout.js';
 import type { Run, DesignResource, Message, Artifact } from '@aimo/contracts/web';

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Deterministic geometry for the explicitly simulated Rhino in the tutorial.
 export function courtyardSvg(revised = false, reference = false) {
   const p = (x,y,z=0) => [500+(x-y)*9, 180+(x+y)*4.6-z*7.5];

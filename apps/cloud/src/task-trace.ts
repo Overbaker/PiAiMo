@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { TaskTraceContext } from '@aimo/contracts';
 import type { PiDiagnostic, RunMetrics } from './workflow-metrics.js';
 

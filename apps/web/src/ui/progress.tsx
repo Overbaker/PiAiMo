@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { Progress as Primitive } from 'radix-ui';
 import type { ComponentProps } from 'react';
 import { cn } from './utils.js';

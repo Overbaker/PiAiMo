@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { parameterError } from '@aimo/contracts/web';
 import type { ParameterDefinition } from '@aimo/contracts/web';
 import { parameterErrorCopyText, parameterErrorCopyTextByLocale } from './parameter-error-copy.text.js';

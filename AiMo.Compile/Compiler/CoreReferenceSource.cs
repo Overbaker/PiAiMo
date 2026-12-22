@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 namespace AiMo.Compile
 {
     /// <summary>一次编译的核心 BCL 引用集来自谁。见 <see cref="CompilationContext.CoreReferenceSource"/>。</summary>

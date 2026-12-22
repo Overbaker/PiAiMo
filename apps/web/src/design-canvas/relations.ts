@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { relationsText } from './relations.text.js';
 import type { DesignRelationKind } from '@aimo/contracts/web';
 export const relationPresentation: Record<DesignRelationKind, { label: string; description: string; color: string; dash?: string; readonly?: boolean }> = {

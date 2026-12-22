@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Task 3.5 (software part): the evaluation reads existing run diagnostics only and reports
 // first effective tool latency, model turns, invalid calls and success per skill bundle.
 import test from 'node:test';

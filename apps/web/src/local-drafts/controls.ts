@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { controlsText as text } from './controls.text.js';
 import { createElement as h, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { LocalTransferDescriptor } from '@aimo/contracts/web';

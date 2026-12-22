@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { DesignBasisScope, DesignCriterion, DesignEvaluation } from '@aimo/contracts';
 import { designEvaluationFingerprint, canonicalDesignJson, type AuthorizedDesignEvidence } from './model.js';
 export interface EvaluateDesignCriterionInput { scope: DesignBasisScope; criterion: DesignCriterion; evidence: AuthorizedDesignEvidence[]; now?: Date; previous?: DesignEvaluation }

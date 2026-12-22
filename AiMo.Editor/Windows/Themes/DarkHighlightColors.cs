@@ -1,4 +1,6 @@
-﻿// 文件概述: WPF 相关逻辑（DarkHighlightColors）
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: WPF 相关逻辑（DarkHighlightColors）
 // 评价: 结构简洁
 // 建议: 可增加异常提示与状态控制
 using ICSharpCode.AvalonEdit.Highlighting;

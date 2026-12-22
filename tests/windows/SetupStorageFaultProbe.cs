@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // net48-only Sandbox fixture. No physical disk selection, no host paths.
 using System;
 using System.Diagnostics;

@@ -1,4 +1,6 @@
-﻿// 文件概述: 值类型几何预览实现（点/线/圆等）。
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: 值类型几何预览实现（点/线/圆等）。
 // 评价: 绘制逻辑直观。
 // 建议: 可增加线宽/点大小的可配置参数。
 using Rhino.Display;

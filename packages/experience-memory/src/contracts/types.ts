@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 export interface Scope { tenantId: string; projectId: string; audience: 'project' | 'personal'; subjectId?: string; }
 export interface Ref { id: string; revision: number; hash: string; }
 export type Environment = Record<string, string>;

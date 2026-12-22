@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Tasks 4.1 (atomic WorkflowRun admission, nodeInstancePath mapping) and 4.2 (fixed outer interface, in-node planning).
 // Real Cloud + fake Connector; host receipts are fixtures, not Windows acceptance.
 import test from 'node:test';

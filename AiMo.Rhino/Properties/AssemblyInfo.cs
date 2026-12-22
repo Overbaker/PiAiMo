@@ -1,4 +1,6 @@
-﻿// 文件概述: Rhino 插件程序集元数据。
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: Rhino 插件程序集元数据。
 // 评价: 元信息集中管理。
 // 建议: 可与版本号统一维护策略。
 using Rhino.PlugIns;

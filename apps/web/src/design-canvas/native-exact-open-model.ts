@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { nativeExactOpenModelText } from './native-exact-open-model.text.js';
 import { assertContract } from '@aimo/contracts/web';
 import type { ArtifactRef, CanvasDocumentActionReceipt, CapabilityCatalog, DesignGhInterface, DesignModuleRecord, DesignModuleVersion, DesignModuleVersionRef, DesignModuleView, DesignNativeModuleBinding, DesignNativeModuleOrigin, DesignNativeModuleRebind, DesignNativeOpenPlan, Device, TargetAddress, TargetList } from '@aimo/contracts/web';

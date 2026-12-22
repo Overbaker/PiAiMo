@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /**
  * Property tests for `aimo-harness-orchestration` (design.md "PBT 属性"): H3 (task 1.5; H1/H4/H8 of the same task
  * live in packages/agent-orchestrator/test/usage-properties.test.ts), H11 (2.3), H9/H10 (3.4) and H5–H7 (4.5).

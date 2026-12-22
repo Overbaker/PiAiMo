@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { assertContract, executionDigest, canonicalJson } from '@aimo/contracts/executor';
 import type { ExecutionSubmit, ExecutionReceived, ExecutionSnapshot, ExecutionResult, ExecutionCancelAck, DiscoveryRequest, DiscoveryResult, ArtifactRef, TransferClosure } from '@aimo/contracts/executor';
 import { probeProcessTable, type ProcessTableProbe } from './process-table.js';

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Runs workspace `test` scripts two at a time (apps first, so the long cloud suite starts immediately)
 // and prints each suite's output when it finishes. More jobs oversubscribe the CPU and break timing tests.
 // usage: node scripts/test-parallel.mjs [--jobs N] [workspace ...]

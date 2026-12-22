@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 export type ConversationState = 'idle' | 'answering' | 'waiting_input' | 'stopping' | 'stopped' | 'delivered';
 export type StatusEvent =
   | 'user_input' | 'receipt_input_placed' | 'blocking_ask_started' | 'blocking_question_answered'

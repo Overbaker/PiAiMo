@@ -1,0 +1,5826 @@
+{
+  "format": "aimo.official-rhinomcp-baseline/1",
+  "upstream": {
+    "repository": "https://github.com/mcneel/RhinoMCP",
+    "commit": "b0e3f486eb9ce8590cc06fd7e8585d06216ccd33",
+    "committed": "2026-07-16T16:25:20-07:00",
+    "note": "mcneel/RhinoMCP was rewritten to a redirect after this commit (2026-08-31); the pinned commit is fetched from https://github.com/mcneel/rhinoai, where it is reachable on branch rhino-9.x.",
+    "toolSources": "rhino/plugin/Tools/**/*.cs",
+    "typeSources": "rhino/plugin/**/*.cs"
+  },
+  "toolCount": 39,
+  "tools": [
+    {
+      "name": "ask_user",
+      "title": "Ask User",
+      "readOnly": true,
+      "destructive": false,
+      "description": "Ask the Rhino user to choose among options when you need a decision you cannot make yourself. The question and options appear inline in the Rhino MCP panel (radio for single choice, checkboxes for multi) and on the command line. This tool does NOT wait for the answer: it poses the question and returns immediately. STOP and end your turn after calling it; the user's answer arrives as their next message, then continue.",
+      "source": "rhino/plugin/Tools/AskUserTool.cs",
+      "method": "AskUser",
+      "returnType": "Task<object>",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "question",
+          "type": "string",
+          "jsonType": "string",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "The question to show the user"
+        },
+        {
+          "name": "options",
+          "type": "string[]",
+          "jsonType": "array",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "The options to choose from",
+          "itemJsonType": "string"
+        },
+        {
+          "name": "multiSelect",
+          "type": "bool",
+          "jsonType": "boolean",
+          "nullable": false,
+          "required": false,
+          "default": "false",
+          "description": "true = user may select multiple options (checkboxes); false = single choice (radio). Default false."
+        }
+      ],
+      "results": [
+        {
+          "kind": "object",
+          "fields": [
+            {
+              "name": "posed",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "boolean"
+              }
+            },
+            {
+              "name": "note",
+              "nullable": false,
+              "value": {
+                "kind": "text"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "close_doc",
+      "title": "Close Document",
+      "readOnly": false,
+      "destructive": true,
+      "description": "Close the current Rhino document. If path is given, save to that .3dm path first; otherwise discard unsaved changes.",
+      "source": "rhino/plugin/Tools/CloseDocTool.cs",
+      "method": "CloseDoc",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string?",
+          "jsonType": "string",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Optional absolute .3dm path to save to before closing. Omit to close without saving."
+        }
+      ],
+      "results": [
+        {
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "g1_apply_graph",
+      "title": "Apply GH1 Graph",
+      "readOnly": false,
+      "destructive": false,
+      "description": "Place sliders + components and wire them in one call. References between objects use caller-supplied 'key' strings; the tool returns the key→Guid map. Failures in any step do not abort the rest; results report per-step status. Wire src/dst use the same selector semantics as 'g1_connect'.",
+      "source": "rhino/plugin/Tools/GH1/GH1_ApplyGraphTool.cs",
+      "method": "Apply",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "sliders",
+          "type": "SliderSpec[]",
+          "jsonType": "array",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Sliders to place: {Key, Min, Value, Max, Type, Name?, X, Y}. Type ∈ 'float'|'int'|'even'|'odd'.",
+          "itemJsonType": "object",
+          "fields": [
+            {
+              "name": "Key",
+              "type": "string",
+              "jsonType": "string",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "Min",
+              "type": "double",
+              "jsonType": "number",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "Value",
+              "type": "double",
+              "jsonType": "number",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "Max",
+              "type": "double",
+              "jsonType": "number",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "Type",
+              "type": "string",
+              "jsonType": "string",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "Name",
+              "type": "string?",
+              "jsonType": "string",
+              "nullable": true,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "X",
+              "type": "float",
+              "jsonType": "number",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "Y",
+              "type": "float",
+              "jsonType": "number",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "name": "components",
+          "type": "ComponentSpec[]",
+          "jsonType": "array",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Components to place: {Key, Selector, X, Y}. Selector is a Guid (preferred — avoids name ambiguity) or component Name.",
+          "itemJsonType": "object",
+          "fields": [
+            {
+              "name": "Key",
+              "type": "string",
+              "jsonType": "string",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "Selector",
+              "type": "string",
+              "jsonType": "string",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "X",
+              "type": "float",
+              "jsonType": "number",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "Y",
+              "type": "float",
+              "jsonType": "number",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "name": "wires",
+          "type": "WireSpec[]",
+          "jsonType": "array",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Wires to create: {SrcKey, Src, DstKey, Dst}. Keys must match a slider or component key above.",
+          "itemJsonType": "object",
+          "fields": [
+            {
+              "name": "SrcKey",
+              "type": "string",
+              "jsonType": "string",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "Src",
+              "type": "string",
+              "jsonType": "string",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "DstKey",
+              "type": "string",
+              "jsonType": "string",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "Dst",
+              "type": "string",
+              "jsonType": "string",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "name": "solve",
+          "type": "bool",
+          "jsonType": "boolean",
+          "nullable": false,
+          "required": false,
+          "default": "true",
+          "description": "If true, trigger a new solution at the end."
+        },
+        {
+          "name": "includeDeprecated",
+          "type": "bool",
+          "jsonType": "boolean",
+          "nullable": false,
+          "required": false,
+          "default": "false",
+          "description": "Also match obsolete/hidden components by name (a Guid always works). Default false."
+        }
+      ],
+      "results": [
+        {
+          "kind": "object",
+          "type": "ApplyResult",
+          "fields": [
+            {
+              "name": "Placed",
+              "nullable": false,
+              "value": {
+                "kind": "array",
+                "items": {
+                  "kind": "object",
+                  "type": "PlacedRef",
+                  "fields": [
+                    {
+                      "name": "Key",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Id",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "type": "Guid",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Kind",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "PlaceErrors",
+              "nullable": false,
+              "value": {
+                "kind": "array",
+                "items": {
+                  "kind": "object",
+                  "type": "PlaceError",
+                  "fields": [
+                    {
+                      "name": "Key",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Error",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Wires",
+              "nullable": false,
+              "value": {
+                "kind": "array",
+                "items": {
+                  "kind": "object",
+                  "type": "WireResult",
+                  "fields": [
+                    {
+                      "name": "Index",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "integer"
+                      }
+                    },
+                    {
+                      "name": "Ok",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "boolean"
+                      }
+                    },
+                    {
+                      "name": "Error",
+                      "nullable": true,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "WiresOk",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "integer"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "g1_clear_canvas",
+      "title": "Clear GH1 Canvas",
+      "readOnly": false,
+      "destructive": true,
+      "description": "Remove every object from the active GH1 canvas. Destructive — requires confirm=true.",
+      "source": "rhino/plugin/Tools/GH1/GH1_ClearCanvasTool.cs",
+      "method": "Clear",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "confirm",
+          "type": "bool",
+          "jsonType": "boolean",
+          "nullable": false,
+          "required": false,
+          "default": "false",
+          "description": "Must be true to actually wipe the canvas. Defaults to false as a safety guard."
+        },
+        {
+          "name": "solve",
+          "type": "bool",
+          "jsonType": "boolean",
+          "nullable": false,
+          "required": false,
+          "default": "true",
+          "description": "If true, trigger a new solution after clearing. Set false to batch multiple operations and solve once at the end."
+        }
+      ],
+      "results": [
+        {
+          "kind": "object",
+          "type": "ClearResult",
+          "fields": [
+            {
+              "name": "Removed",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "integer"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "g1_connect",
+      "title": "Connect GH1 Wire",
+      "readOnly": false,
+      "destructive": false,
+      "description": "Wire an output parameter to an input parameter on the active GH1 canvas. 'src' and 'dst' may be a numeric index or a Name/NickName. For pure params (e.g. a slider) pass '' or '0'.",
+      "source": "rhino/plugin/Tools/GH1/GH1_ConnectTool.cs",
+      "method": "Connect",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "src_id",
+          "type": "string",
+          "jsonType": "string",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Guid of the source IGH_DocumentObject."
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "jsonType": "string",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Output identifier: numeric index, output Name, or output NickName. Use '' or '0' for pure params."
+        },
+        {
+          "name": "dst_id",
+          "type": "string",
+          "jsonType": "string",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Guid of the destination IGH_DocumentObject."
+        },
+        {
+          "name": "dst",
+          "type": "string",
+          "jsonType": "string",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Input identifier: numeric index, input Name, or input NickName. Use '' or '0' for pure params."
+        },
+        {
+          "name": "solve",
+          "type": "bool",
+          "jsonType": "boolean",
+          "nullable": false,
+          "required": false,
+          "default": "true",
+          "description": "If true, trigger a new solution after wiring. Set false to batch multiple operations and solve once at the end."
+        }
+      ],
+      "results": [
+        {
+          "kind": "object",
+          "type": "ErrResult",
+          "fields": [
+            {
+              "name": "Ok",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "boolean"
+              }
+            },
+            {
+              "name": "Error",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "object",
+          "type": "OkResult",
+          "fields": [
+            {
+              "name": "Ok",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "boolean"
+              }
+            },
+            {
+              "name": "Src",
+              "nullable": false,
+              "value": {
+                "kind": "object",
+                "type": "Endpoint",
+                "fields": [
+                  {
+                    "name": "Id",
+                    "nullable": false,
+                    "value": {
+                      "kind": "scalar",
+                      "type": "Guid",
+                      "jsonType": "string"
+                    }
+                  },
+                  {
+                    "name": "Param",
+                    "nullable": false,
+                    "value": {
+                      "kind": "scalar",
+                      "jsonType": "string"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Dst",
+              "nullable": false,
+              "value": {
+                "kind": "object",
+                "type": "Endpoint",
+                "fields": [
+                  {
+                    "name": "Id",
+                    "nullable": false,
+                    "value": {
+                      "kind": "scalar",
+                      "type": "Guid",
+                      "jsonType": "string"
+                    }
+                  },
+                  {
+                    "name": "Param",
+                    "nullable": false,
+                    "value": {
+                      "kind": "scalar",
+                      "jsonType": "string"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "g1_connect_many",
+      "title": "Connect GH1 Wires (Batch)",
+      "readOnly": false,
+      "destructive": false,
+      "description": "Wire multiple output→input connections in one call. Same selector semantics as 'g1_connect' (numeric index or Name/NickName; '' or '0' for pure params). A failed wire does not stop later ones; per-wire results are returned. solve runs once at the end.",
+      "source": "rhino/plugin/Tools/GH1/GH1_ConnectManyTool.cs",
+      "method": "ConnectMany",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "wires",
+          "type": "WireSpec[]",
+          "jsonType": "array",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Array of {SrcId, Src, DstId, Dst} wire descriptors.",
+          "itemJsonType": "object",
+          "fields": [
+            {
+              "name": "SrcId",
+              "type": "string",
+              "jsonType": "string",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "Src",
+              "type": "string",
+              "jsonType": "string",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "DstId",
+              "type": "string",
+              "jsonType": "string",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "Dst",
+              "type": "string",
+              "jsonType": "string",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "name": "solve",
+          "type": "bool",
+          "jsonType": "boolean",
+          "nullable": false,
+          "required": false,
+          "default": "true",
+          "description": "If true, trigger a new solution after wiring. Set false to batch further."
+        }
+      ],
+      "results": [
+        {
+          "kind": "object",
+          "type": "BatchResult",
+          "fields": [
+            {
+              "name": "Count",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "integer"
+              }
+            },
+            {
+              "name": "OkCount",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "integer"
+              }
+            },
+            {
+              "name": "Wires",
+              "nullable": false,
+              "value": {
+                "kind": "array",
+                "items": {
+                  "kind": "object",
+                  "type": "WireResult",
+                  "fields": [
+                    {
+                      "name": "Index",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "integer"
+                      }
+                    },
+                    {
+                      "name": "Ok",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "boolean"
+                      }
+                    },
+                    {
+                      "name": "Src",
+                      "nullable": true,
+                      "value": {
+                        "kind": "object",
+                        "type": "Endpoint",
+                        "fields": [
+                          {
+                            "name": "Id",
+                            "nullable": false,
+                            "value": {
+                              "kind": "scalar",
+                              "type": "Guid",
+                              "jsonType": "string"
+                            }
+                          },
+                          {
+                            "name": "Param",
+                            "nullable": false,
+                            "value": {
+                              "kind": "scalar",
+                              "jsonType": "string"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "Dst",
+                      "nullable": true,
+                      "value": {
+                        "kind": "object",
+                        "type": "Endpoint",
+                        "fields": [
+                          {
+                            "name": "Id",
+                            "nullable": false,
+                            "value": {
+                              "kind": "scalar",
+                              "type": "Guid",
+                              "jsonType": "string"
+                            }
+                          },
+                          {
+                            "name": "Param",
+                            "nullable": false,
+                            "value": {
+                              "kind": "scalar",
+                              "jsonType": "string"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "Error",
+                      "nullable": true,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "g1_describe_component",
+      "title": "Describe GH1 Component",
+      "readOnly": true,
+      "destructive": false,
+      "description": "Look up a Grasshopper component by name and return its category, description, and input/output parameter list. Useful before placing or wiring components. Ignores obsolete/hidden unless includeDeprecated.",
+      "source": "rhino/plugin/Tools/GH1/GH1_DescribeComponentTool.cs",
+      "method": "Describe",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "jsonType": "string",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Component name as it appears in the component library (e.g. 'Number Slider', 'Addition'). Case-insensitive."
+        },
+        {
+          "name": "includeDeprecated",
+          "type": "bool",
+          "jsonType": "boolean",
+          "nullable": false,
+          "required": false,
+          "default": "false",
+          "description": "Include obsolete/hidden components (e.g. legacy scripting). Default false."
+        }
+      ],
+      "results": [
+        {
+          "kind": "object",
+          "type": "ComponentInfo",
+          "fields": [
+            {
+              "name": "Name",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "NickName",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "Description",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "Category",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "SubCategory",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "Kind",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "Inputs",
+              "nullable": false,
+              "value": {
+                "kind": "array",
+                "items": {
+                  "kind": "object",
+                  "type": "ParamInfo",
+                  "fields": [
+                    {
+                      "name": "Name",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "NickName",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Description",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "TypeName",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Access",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Optional",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "boolean"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Outputs",
+              "nullable": false,
+              "value": {
+                "kind": "array",
+                "items": {
+                  "kind": "object",
+                  "type": "ParamInfo",
+                  "fields": [
+                    {
+                      "name": "Name",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "NickName",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Description",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "TypeName",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Access",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Optional",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "boolean"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "object",
+          "type": "GH1_UnresolvedResult",
+          "fields": [
+            {
+              "name": "Error",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "Message",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "Candidates",
+              "nullable": false,
+              "value": {
+                "kind": "array",
+                "items": {
+                  "kind": "object",
+                  "type": "GH1_Candidate",
+                  "fields": [
+                    {
+                      "name": "Guid",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "type": "Guid",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Name",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Category",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "SubCategory",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "IsObsolete",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "boolean"
+                      }
+                    },
+                    {
+                      "name": "IsHidden",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "boolean"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "g1_get_canvas_graph",
+      "title": "Get GH1 Canvas Graph",
+      "readOnly": true,
+      "destructive": false,
+      "description": "Return a structured snapshot of the active GH1 canvas: objects (with messages, inputs/outputs and optional volatile data summaries) and wires between them.",
+      "source": "rhino/plugin/Tools/GH1/GH1_GetCanvasGraphTool.cs",
+      "method": "GetGraph",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "include_data",
+          "type": "bool",
+          "jsonType": "boolean",
+          "nullable": false,
+          "required": false,
+          "default": "true",
+          "description": "Include per-param volatile data summaries (branches/items/sample)."
+        },
+        {
+          "name": "sample_size",
+          "type": "int",
+          "jsonType": "integer",
+          "nullable": false,
+          "required": false,
+          "default": "3",
+          "description": "How many items to include in each data sample."
+        }
+      ],
+      "results": [
+        {
+          "kind": "object",
+          "type": "Graph",
+          "fields": [
+            {
+              "name": "Objects",
+              "nullable": false,
+              "value": {
+                "kind": "array",
+                "items": {
+                  "kind": "object",
+                  "type": "ObjectInfo",
+                  "fields": [
+                    {
+                      "name": "Id",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "type": "Guid",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Name",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Kind",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Category",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "SubCategory",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "X",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "number"
+                      }
+                    },
+                    {
+                      "name": "Y",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "number"
+                      }
+                    },
+                    {
+                      "name": "Messages",
+                      "nullable": false,
+                      "value": {
+                        "kind": "array",
+                        "items": {
+                          "kind": "object",
+                          "type": "Message",
+                          "fields": [
+                            {
+                              "name": "Level",
+                              "nullable": false,
+                              "value": {
+                                "kind": "scalar",
+                                "jsonType": "string"
+                              }
+                            },
+                            {
+                              "name": "Text",
+                              "nullable": false,
+                              "value": {
+                                "kind": "scalar",
+                                "jsonType": "string"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "name": "Inputs",
+                      "nullable": false,
+                      "value": {
+                        "kind": "array",
+                        "items": {
+                          "kind": "object",
+                          "type": "InputInfo",
+                          "fields": [
+                            {
+                              "name": "Name",
+                              "nullable": false,
+                              "value": {
+                                "kind": "scalar",
+                                "jsonType": "string"
+                              }
+                            },
+                            {
+                              "name": "NickName",
+                              "nullable": false,
+                              "value": {
+                                "kind": "scalar",
+                                "jsonType": "string"
+                              }
+                            },
+                            {
+                              "name": "TypeName",
+                              "nullable": false,
+                              "value": {
+                                "kind": "scalar",
+                                "jsonType": "string"
+                              }
+                            },
+                            {
+                              "name": "Sources",
+                              "nullable": false,
+                              "value": {
+                                "kind": "array",
+                                "items": {
+                                  "kind": "object",
+                                  "type": "Endpoint",
+                                  "fields": [
+                                    {
+                                      "name": "Id",
+                                      "nullable": false,
+                                      "value": {
+                                        "kind": "scalar",
+                                        "type": "Guid",
+                                        "jsonType": "string"
+                                      }
+                                    },
+                                    {
+                                      "name": "Param",
+                                      "nullable": false,
+                                      "value": {
+                                        "kind": "scalar",
+                                        "jsonType": "string"
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "name": "Data",
+                              "nullable": true,
+                              "value": {
+                                "kind": "object",
+                                "type": "DataSummary",
+                                "fields": [
+                                  {
+                                    "name": "Branches",
+                                    "nullable": false,
+                                    "value": {
+                                      "kind": "scalar",
+                                      "jsonType": "integer"
+                                    }
+                                  },
+                                  {
+                                    "name": "Items",
+                                    "nullable": false,
+                                    "value": {
+                                      "kind": "scalar",
+                                      "jsonType": "integer"
+                                    }
+                                  },
+                                  {
+                                    "name": "Sample",
+                                    "nullable": false,
+                                    "value": {
+                                      "kind": "array",
+                                      "items": {
+                                        "kind": "scalar",
+                                        "jsonType": "string"
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "name": "Outputs",
+                      "nullable": false,
+                      "value": {
+                        "kind": "array",
+                        "items": {
+                          "kind": "object",
+                          "type": "OutputInfo",
+                          "fields": [
+                            {
+                              "name": "Name",
+                              "nullable": false,
+                              "value": {
+                                "kind": "scalar",
+                                "jsonType": "string"
+                              }
+                            },
+                            {
+                              "name": "NickName",
+                              "nullable": false,
+                              "value": {
+                                "kind": "scalar",
+                                "jsonType": "string"
+                              }
+                            },
+                            {
+                              "name": "TypeName",
+                              "nullable": false,
+                              "value": {
+                                "kind": "scalar",
+                                "jsonType": "string"
+                              }
+                            },
+                            {
+                              "name": "Data",
+                              "nullable": true,
+                              "value": {
+                                "kind": "object",
+                                "type": "DataSummary",
+                                "fields": [
+                                  {
+                                    "name": "Branches",
+                                    "nullable": false,
+                                    "value": {
+                                      "kind": "scalar",
+                                      "jsonType": "integer"
+                                    }
+                                  },
+                                  {
+                                    "name": "Items",
+                                    "nullable": false,
+                                    "value": {
+                                      "kind": "scalar",
+                                      "jsonType": "integer"
+                                    }
+                                  },
+                                  {
+                                    "name": "Sample",
+                                    "nullable": false,
+                                    "value": {
+                                      "kind": "array",
+                                      "items": {
+                                        "kind": "scalar",
+                                        "jsonType": "string"
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "name": "DisplaySummary",
+                              "nullable": true,
+                              "value": {
+                                "kind": "object",
+                                "type": "DisplaySummary",
+                                "fields": [
+                                  {
+                                    "name": "Count",
+                                    "nullable": false,
+                                    "value": {
+                                      "kind": "scalar",
+                                      "jsonType": "integer"
+                                    }
+                                  },
+                                  {
+                                    "name": "Sample",
+                                    "nullable": false,
+                                    "value": {
+                                      "kind": "array",
+                                      "items": {
+                                        "kind": "scalar",
+                                        "jsonType": "string"
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Wires",
+              "nullable": false,
+              "value": {
+                "kind": "array",
+                "items": {
+                  "kind": "object",
+                  "type": "Wire",
+                  "fields": [
+                    {
+                      "name": "From",
+                      "nullable": false,
+                      "value": {
+                        "kind": "object",
+                        "type": "Endpoint",
+                        "fields": [
+                          {
+                            "name": "Id",
+                            "nullable": false,
+                            "value": {
+                              "kind": "scalar",
+                              "type": "Guid",
+                              "jsonType": "string"
+                            }
+                          },
+                          {
+                            "name": "Param",
+                            "nullable": false,
+                            "value": {
+                              "kind": "scalar",
+                              "jsonType": "string"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "To",
+                      "nullable": false,
+                      "value": {
+                        "kind": "object",
+                        "type": "Endpoint",
+                        "fields": [
+                          {
+                            "name": "Id",
+                            "nullable": false,
+                            "value": {
+                              "kind": "scalar",
+                              "type": "Guid",
+                              "jsonType": "string"
+                            }
+                          },
+                          {
+                            "name": "Param",
+                            "nullable": false,
+                            "value": {
+                              "kind": "scalar",
+                              "jsonType": "string"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "g1_place_component",
+      "title": "Place GH1 Component",
+      "readOnly": false,
+      "destructive": false,
+      "description": "Place a Grasshopper component onto the active GH1 canvas. 'selector' may be a Guid (proxy id) or a component name. Matches obsolete/hidden by name only when includeDeprecated is true (a Guid always works); ambiguous names return candidates.",
+      "source": "rhino/plugin/Tools/GH1/GH1_PlaceComponentTool.cs",
+      "method": "Place",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "selector",
+          "type": "string",
+          "jsonType": "string",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Component Guid (proxy id) or component Name (case-insensitive)."
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "jsonType": "number",
+          "nullable": false,
+          "required": false,
+          "default": "100",
+          "description": "Canvas X position in pixels."
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "jsonType": "number",
+          "nullable": false,
+          "required": false,
+          "default": "100",
+          "description": "Canvas Y position in pixels."
+        },
+        {
+          "name": "solve",
+          "type": "bool",
+          "jsonType": "boolean",
+          "nullable": false,
+          "required": false,
+          "default": "true",
+          "description": "If true, trigger a new solution after placing. Set false to batch multiple operations and solve once at the end."
+        },
+        {
+          "name": "includeDeprecated",
+          "type": "bool",
+          "jsonType": "boolean",
+          "nullable": false,
+          "required": false,
+          "default": "false",
+          "description": "Also match obsolete/hidden components by name (a Guid always works). Default false."
+        }
+      ],
+      "results": [
+        {
+          "kind": "object",
+          "type": "GH1_UnresolvedResult",
+          "fields": [
+            {
+              "name": "Error",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "Message",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "Candidates",
+              "nullable": false,
+              "value": {
+                "kind": "array",
+                "items": {
+                  "kind": "object",
+                  "type": "GH1_Candidate",
+                  "fields": [
+                    {
+                      "name": "Guid",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "type": "Guid",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Name",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Category",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "SubCategory",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "IsObsolete",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "boolean"
+                      }
+                    },
+                    {
+                      "name": "IsHidden",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "boolean"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "object",
+          "type": "PlacedInfo",
+          "fields": [
+            {
+              "name": "Id",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "type": "Guid",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "Name",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "Category",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "SubCategory",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "X",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "number"
+              }
+            },
+            {
+              "name": "Y",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "number"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "g1_place_slider",
+      "title": "Place GH1 Number Slider",
+      "readOnly": false,
+      "destructive": false,
+      "description": "Place a Number Slider on the active GH1 canvas with the given range and current value. type: 'float' | 'int' | 'even' | 'odd'.",
+      "source": "rhino/plugin/Tools/GH1/GH1_PlaceSliderTool.cs",
+      "method": "Place",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "min",
+          "type": "double",
+          "jsonType": "number",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Minimum slider value."
+        },
+        {
+          "name": "value",
+          "type": "double",
+          "jsonType": "number",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Initial slider value."
+        },
+        {
+          "name": "max",
+          "type": "double",
+          "jsonType": "number",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Maximum slider value."
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "jsonType": "number",
+          "nullable": false,
+          "required": false,
+          "default": "100",
+          "description": "Canvas X position in pixels."
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "jsonType": "number",
+          "nullable": false,
+          "required": false,
+          "default": "100",
+          "description": "Canvas Y position in pixels."
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "jsonType": "string",
+          "nullable": false,
+          "required": false,
+          "default": "\"float\"",
+          "description": "Slider accuracy: 'float', 'int', 'even', or 'odd'."
+        },
+        {
+          "name": "name",
+          "type": "string?",
+          "jsonType": "string",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Optional NickName for the slider."
+        },
+        {
+          "name": "solve",
+          "type": "bool",
+          "jsonType": "boolean",
+          "nullable": false,
+          "required": false,
+          "default": "true",
+          "description": "If true, trigger a new solution after placing. Set false to batch multiple operations and solve once at the end."
+        }
+      ],
+      "results": [
+        {
+          "kind": "object",
+          "type": "SliderInfo",
+          "fields": [
+            {
+              "name": "Id",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "type": "Guid",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "Min",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "number"
+              }
+            },
+            {
+              "name": "Value",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "number"
+              }
+            },
+            {
+              "name": "Max",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "number"
+              }
+            },
+            {
+              "name": "Type",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "X",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "number"
+              }
+            },
+            {
+              "name": "Y",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "number"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "g1_search_components",
+      "title": "Search GH1 Components",
+      "readOnly": true,
+      "destructive": false,
+      "description": "Search the Grasshopper component library by substring. Matches Name, NickName, and Description (case-insensitive). Optional exact-match category/subcategory filters. Excludes obsolete/hidden unless includeDeprecated. Returns up to 'limit' matches.",
+      "source": "rhino/plugin/Tools/GH1/GH1_SearchComponentsTool.cs",
+      "method": "Search",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "jsonType": "string",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Substring to match against component Name, NickName, and Description. Case-insensitive."
+        },
+        {
+          "name": "category",
+          "type": "string?",
+          "jsonType": "string",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Optional exact-match category filter (e.g. 'Maths', 'Params')."
+        },
+        {
+          "name": "subcategory",
+          "type": "string?",
+          "jsonType": "string",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Optional exact-match subcategory filter (e.g. 'Operators')."
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "jsonType": "integer",
+          "nullable": false,
+          "required": false,
+          "default": "20",
+          "description": "Maximum number of results to return."
+        },
+        {
+          "name": "includeDeprecated",
+          "type": "bool",
+          "jsonType": "boolean",
+          "nullable": false,
+          "required": false,
+          "default": "false",
+          "description": "Include obsolete/hidden components (e.g. legacy scripting). Default false."
+        }
+      ],
+      "results": [
+        {
+          "kind": "array",
+          "items": {
+            "kind": "object",
+            "type": "ProxyHit",
+            "fields": [
+              {
+                "name": "Guid",
+                "nullable": false,
+                "value": {
+                  "kind": "scalar",
+                  "type": "Guid",
+                  "jsonType": "string"
+                }
+              },
+              {
+                "name": "Name",
+                "nullable": false,
+                "value": {
+                  "kind": "scalar",
+                  "jsonType": "string"
+                }
+              },
+              {
+                "name": "NickName",
+                "nullable": false,
+                "value": {
+                  "kind": "scalar",
+                  "jsonType": "string"
+                }
+              },
+              {
+                "name": "Category",
+                "nullable": false,
+                "value": {
+                  "kind": "scalar",
+                  "jsonType": "string"
+                }
+              },
+              {
+                "name": "SubCategory",
+                "nullable": false,
+                "value": {
+                  "kind": "scalar",
+                  "jsonType": "string"
+                }
+              },
+              {
+                "name": "Kind",
+                "nullable": false,
+                "value": {
+                  "kind": "scalar",
+                  "jsonType": "string"
+                }
+              },
+              {
+                "name": "Description",
+                "nullable": false,
+                "value": {
+                  "kind": "scalar",
+                  "jsonType": "string"
+                }
+              },
+              {
+                "name": "IsObsolete",
+                "nullable": false,
+                "value": {
+                  "kind": "scalar",
+                  "jsonType": "boolean"
+                }
+              },
+              {
+                "name": "IsHidden",
+                "nullable": false,
+                "value": {
+                  "kind": "scalar",
+                  "jsonType": "boolean"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "g1_solve_graph",
+      "title": "Solve GH1 Graph",
+      "readOnly": false,
+      "destructive": false,
+      "description": "Solves the active GH canvas. zoom_views controls whether Rhino viewports zoom to the new preview: true=always, false=never, null=auto (zoom only when nothing was previewed before the solve).",
+      "source": "rhino/plugin/Tools/GH1/GH1_SolveTool.cs",
+      "method": "Solve",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "zoom_views",
+          "type": "bool?",
+          "jsonType": "boolean",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Auto-zoom every Rhino viewport to the GH preview after solving. true=always, false=never, null=zoom only when nothing was visible pre-solve."
+        }
+      ],
+      "results": [
+        {
+          "kind": "object",
+          "fields": [
+            {
+              "name": "errMsg",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "statuses",
+              "nullable": false,
+              "value": {
+                "kind": "array",
+                "items": {
+                  "kind": "object",
+                  "type": "ComponentStatus",
+                  "fields": [
+                    {
+                      "name": "Name",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Messages",
+                      "nullable": false,
+                      "value": {
+                        "kind": "array",
+                        "items": {
+                          "kind": "object",
+                          "type": "Message",
+                          "fields": [
+                            {
+                              "name": "Level",
+                              "nullable": false,
+                              "value": {
+                                "kind": "scalar",
+                                "jsonType": "string"
+                              }
+                            },
+                            {
+                              "name": "Text",
+                              "nullable": false,
+                              "value": {
+                                "kind": "scalar",
+                                "jsonType": "string"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "g1_start",
+      "title": "Start Grasshopper 1",
+      "readOnly": false,
+      "destructive": false,
+      "description": "Starts Grasshopper",
+      "source": "rhino/plugin/Tools/GH1/GH1_StartTool.cs",
+      "method": "Launch",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [],
+      "results": [
+        {
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "g2_apply_graph",
+      "title": "Apply GH2 Graph",
+      "readOnly": false,
+      "destructive": false,
+      "description": "Place sliders + components and wire them in one call on the active GH2 canvas. References between objects use caller-supplied 'key' strings; the tool returns the key→Guid map. Failures in any step do not abort the rest; results report per-step status. Wire src/dst use the same selector semantics as 'g2_connect'. When solve=true (the default) it also solves at the end and reads the result back, returning the same solve summary as g2_solve_canvas: {Solved, Phase, Errors, Warnings, Diagnostics[]}, where each diagnostic is {Id, Name, Nickname, Level (Remark|Warning|Error|Fault), Message}. Solved is true only when the solution completed with no Error or Fault; read the Diagnostics back to see which components failed and why.",
+      "source": "rhino/plugin/Tools/GH2/GH2_ApplyGraphTool.cs",
+      "method": "Apply",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "sliders",
+          "type": "SliderSpec[]",
+          "jsonType": "array",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Sliders to place: {Key, Min, Value, Max, Decimals, Name?, X, Y}. Decimals: 0..12.",
+          "itemJsonType": "object",
+          "fields": [
+            {
+              "name": "Key",
+              "type": "string",
+              "jsonType": "string",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "Min",
+              "type": "double",
+              "jsonType": "number",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "Value",
+              "type": "double",
+              "jsonType": "number",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "Max",
+              "type": "double",
+              "jsonType": "number",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "Decimals",
+              "type": "int",
+              "jsonType": "integer",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "Name",
+              "type": "string?",
+              "jsonType": "string",
+              "nullable": true,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "X",
+              "type": "float",
+              "jsonType": "number",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "Y",
+              "type": "float",
+              "jsonType": "number",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "name": "components",
+          "type": "ComponentSpec[]",
+          "jsonType": "array",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Components to place: {Key, Selector, X, Y}. Selector is a Guid (preferred) or component Name.",
+          "itemJsonType": "object",
+          "fields": [
+            {
+              "name": "Key",
+              "type": "string",
+              "jsonType": "string",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "Selector",
+              "type": "string",
+              "jsonType": "string",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "X",
+              "type": "float",
+              "jsonType": "number",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "Y",
+              "type": "float",
+              "jsonType": "number",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "name": "wires",
+          "type": "WireSpec[]",
+          "jsonType": "array",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Wires to create: {SrcKey, Src, DstKey, Dst}. Keys must match a slider or component key above.",
+          "itemJsonType": "object",
+          "fields": [
+            {
+              "name": "SrcKey",
+              "type": "string",
+              "jsonType": "string",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "Src",
+              "type": "string",
+              "jsonType": "string",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "DstKey",
+              "type": "string",
+              "jsonType": "string",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "Dst",
+              "type": "string",
+              "jsonType": "string",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "name": "solve",
+          "type": "bool",
+          "jsonType": "boolean",
+          "nullable": false,
+          "required": false,
+          "default": "true",
+          "description": "If true, trigger a new solution at the end."
+        },
+        {
+          "name": "includeDeprecated",
+          "type": "bool",
+          "jsonType": "boolean",
+          "nullable": false,
+          "required": false,
+          "default": "false",
+          "description": "Also match obsolete/hidden components by name (a Guid always works). Default false."
+        }
+      ],
+      "results": [
+        {
+          "kind": "object",
+          "type": "ApplyResult",
+          "fields": [
+            {
+              "name": "Placed",
+              "nullable": false,
+              "value": {
+                "kind": "array",
+                "items": {
+                  "kind": "object",
+                  "type": "PlacedRef",
+                  "fields": [
+                    {
+                      "name": "Key",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Id",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "type": "Guid",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Kind",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "PlaceErrors",
+              "nullable": false,
+              "value": {
+                "kind": "array",
+                "items": {
+                  "kind": "object",
+                  "type": "PlaceError",
+                  "fields": [
+                    {
+                      "name": "Key",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Error",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Wires",
+              "nullable": false,
+              "value": {
+                "kind": "array",
+                "items": {
+                  "kind": "object",
+                  "type": "WireResult",
+                  "fields": [
+                    {
+                      "name": "Index",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "integer"
+                      }
+                    },
+                    {
+                      "name": "Ok",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "boolean"
+                      }
+                    },
+                    {
+                      "name": "Error",
+                      "nullable": true,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "WiresOk",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "integer"
+              }
+            },
+            {
+              "name": "Solved",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "boolean"
+              }
+            },
+            {
+              "name": "Phase",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "Errors",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "integer"
+              }
+            },
+            {
+              "name": "Warnings",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "integer"
+              }
+            },
+            {
+              "name": "Diagnostics",
+              "nullable": false,
+              "value": {
+                "kind": "array",
+                "items": {
+                  "kind": "object",
+                  "type": "GH2Diagnostic",
+                  "fields": [
+                    {
+                      "name": "Id",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "type": "Guid",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Name",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Nickname",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Level",
+                      "nullable": false,
+                      "value": {
+                        "kind": "object",
+                        "type": "GH2DiagnosticLevel"
+                      }
+                    },
+                    {
+                      "name": "Message",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "object",
+          "type": "ErrResult",
+          "fields": [
+            {
+              "name": "Ok",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "boolean"
+              }
+            },
+            {
+              "name": "Error",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "g2_clear_canvas",
+      "title": "Clear GH2 Canvas",
+      "readOnly": false,
+      "destructive": true,
+      "description": "Remove every object from the active GH2 canvas. Destructive — requires confirm=true.",
+      "source": "rhino/plugin/Tools/GH2/GH2_ClearCanvasTool.cs",
+      "method": "Clear",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "confirm",
+          "type": "bool",
+          "jsonType": "boolean",
+          "nullable": false,
+          "required": false,
+          "default": "false",
+          "description": "Must be true to actually wipe the canvas. Defaults to false as a safety guard."
+        },
+        {
+          "name": "solve",
+          "type": "bool",
+          "jsonType": "boolean",
+          "nullable": false,
+          "required": false,
+          "default": "true",
+          "description": "If true, trigger a new solution after clearing."
+        }
+      ],
+      "results": [
+        {
+          "kind": "object",
+          "type": "ClearResult",
+          "fields": [
+            {
+              "name": "Removed",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "integer"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "g2_connect",
+      "title": "Connect GH2 Wire",
+      "readOnly": false,
+      "destructive": false,
+      "description": "Wire an output parameter to an input parameter on the active GH2 canvas. 'src' and 'dst' may be a numeric index or a Name/UserName. For pure params (e.g. a slider) pass '' or '0'.",
+      "source": "rhino/plugin/Tools/GH2/GH2_ConnectTool.cs",
+      "method": "Connect",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "src_id",
+          "type": "string",
+          "jsonType": "string",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Guid of the source IDocumentObject."
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "jsonType": "string",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Output identifier: numeric index, output Name, or UserName. Use '' or '0' for pure params."
+        },
+        {
+          "name": "dst_id",
+          "type": "string",
+          "jsonType": "string",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Guid of the destination IDocumentObject."
+        },
+        {
+          "name": "dst",
+          "type": "string",
+          "jsonType": "string",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Input identifier: numeric index, input Name, or UserName. Use '' or '0' for pure params."
+        },
+        {
+          "name": "solve",
+          "type": "bool",
+          "jsonType": "boolean",
+          "nullable": false,
+          "required": false,
+          "default": "true",
+          "description": "If true, trigger a new solution after wiring. Set false to batch multiple operations and solve once at the end."
+        }
+      ],
+      "results": [
+        {
+          "kind": "object",
+          "type": "ErrResult",
+          "fields": [
+            {
+              "name": "Ok",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "boolean"
+              }
+            },
+            {
+              "name": "Error",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "object",
+          "type": "OkResult",
+          "fields": [
+            {
+              "name": "Ok",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "boolean"
+              }
+            },
+            {
+              "name": "Src",
+              "nullable": false,
+              "value": {
+                "kind": "object",
+                "type": "Endpoint",
+                "fields": [
+                  {
+                    "name": "Id",
+                    "nullable": false,
+                    "value": {
+                      "kind": "scalar",
+                      "type": "Guid",
+                      "jsonType": "string"
+                    }
+                  },
+                  {
+                    "name": "Param",
+                    "nullable": false,
+                    "value": {
+                      "kind": "scalar",
+                      "jsonType": "string"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Dst",
+              "nullable": false,
+              "value": {
+                "kind": "object",
+                "type": "Endpoint",
+                "fields": [
+                  {
+                    "name": "Id",
+                    "nullable": false,
+                    "value": {
+                      "kind": "scalar",
+                      "type": "Guid",
+                      "jsonType": "string"
+                    }
+                  },
+                  {
+                    "name": "Param",
+                    "nullable": false,
+                    "value": {
+                      "kind": "scalar",
+                      "jsonType": "string"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "g2_connect_many",
+      "title": "Connect GH2 Wires (Batch)",
+      "readOnly": false,
+      "destructive": false,
+      "description": "Wire multiple output→input connections in one call on the active GH2 canvas. Same selector semantics as 'g2_connect'. A failed wire does not stop later ones; per-wire results are returned. solve runs once at the end.",
+      "source": "rhino/plugin/Tools/GH2/GH2_ConnectManyTool.cs",
+      "method": "ConnectMany",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "wires",
+          "type": "WireSpec[]",
+          "jsonType": "array",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Array of {SrcId, Src, DstId, Dst} wire descriptors.",
+          "itemJsonType": "object",
+          "fields": [
+            {
+              "name": "SrcId",
+              "type": "string",
+              "jsonType": "string",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "Src",
+              "type": "string",
+              "jsonType": "string",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "DstId",
+              "type": "string",
+              "jsonType": "string",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            },
+            {
+              "name": "Dst",
+              "type": "string",
+              "jsonType": "string",
+              "nullable": false,
+              "required": true,
+              "default": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "name": "solve",
+          "type": "bool",
+          "jsonType": "boolean",
+          "nullable": false,
+          "required": false,
+          "default": "true",
+          "description": "If true, trigger a new solution after wiring. Set false to batch further."
+        }
+      ],
+      "results": [
+        {
+          "kind": "object",
+          "type": "BatchResult",
+          "fields": [
+            {
+              "name": "Count",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "integer"
+              }
+            },
+            {
+              "name": "OkCount",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "integer"
+              }
+            },
+            {
+              "name": "Wires",
+              "nullable": false,
+              "value": {
+                "kind": "array",
+                "items": {
+                  "kind": "object",
+                  "type": "WireResult",
+                  "fields": [
+                    {
+                      "name": "Index",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "integer"
+                      }
+                    },
+                    {
+                      "name": "Ok",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "boolean"
+                      }
+                    },
+                    {
+                      "name": "Src",
+                      "nullable": true,
+                      "value": {
+                        "kind": "object",
+                        "type": "Endpoint",
+                        "fields": [
+                          {
+                            "name": "Id",
+                            "nullable": false,
+                            "value": {
+                              "kind": "scalar",
+                              "type": "Guid",
+                              "jsonType": "string"
+                            }
+                          },
+                          {
+                            "name": "Param",
+                            "nullable": false,
+                            "value": {
+                              "kind": "scalar",
+                              "jsonType": "string"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "Dst",
+                      "nullable": true,
+                      "value": {
+                        "kind": "object",
+                        "type": "Endpoint",
+                        "fields": [
+                          {
+                            "name": "Id",
+                            "nullable": false,
+                            "value": {
+                              "kind": "scalar",
+                              "type": "Guid",
+                              "jsonType": "string"
+                            }
+                          },
+                          {
+                            "name": "Param",
+                            "nullable": false,
+                            "value": {
+                              "kind": "scalar",
+                              "jsonType": "string"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "Error",
+                      "nullable": true,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "object",
+          "type": "ErrResult",
+          "fields": [
+            {
+              "name": "Ok",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "boolean"
+              }
+            },
+            {
+              "name": "Error",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "g2_describe_component",
+      "title": "Describe GH2 Component",
+      "readOnly": true,
+      "destructive": false,
+      "description": "Look up a GH2 component by name and return its chapter, info, and input/output parameter list. Useful before placing or wiring components. Ignores obsolete/hidden unless includeDeprecated.",
+      "source": "rhino/plugin/Tools/GH2/GH2_DescribeComponentTool.cs",
+      "method": "Describe",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "jsonType": "string",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Component name as it appears in the component library (e.g. 'Slider', 'Addition'). Case-insensitive."
+        },
+        {
+          "name": "includeDeprecated",
+          "type": "bool",
+          "jsonType": "boolean",
+          "nullable": false,
+          "required": false,
+          "default": "false",
+          "description": "Include obsolete/hidden components (e.g. legacy scripting). Default false."
+        }
+      ],
+      "results": [
+        {
+          "kind": "object",
+          "type": "ComponentInfo",
+          "fields": [
+            {
+              "name": "Name",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "UserName",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "Description",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "Category",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "SubCategory",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "Kind",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "Inputs",
+              "nullable": false,
+              "value": {
+                "kind": "array",
+                "items": {
+                  "kind": "object",
+                  "type": "ParamInfo",
+                  "fields": [
+                    {
+                      "name": "Name",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "UserName",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Description",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "TypeName",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Access",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Requirement",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Outputs",
+              "nullable": false,
+              "value": {
+                "kind": "array",
+                "items": {
+                  "kind": "object",
+                  "type": "ParamInfo",
+                  "fields": [
+                    {
+                      "name": "Name",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "UserName",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Description",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "TypeName",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Access",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Requirement",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "object",
+          "type": "GH2_UnresolvedResult",
+          "fields": [
+            {
+              "name": "Error",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "Message",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "Candidates",
+              "nullable": false,
+              "value": {
+                "kind": "array",
+                "items": {
+                  "kind": "object",
+                  "type": "GH2_Candidate",
+                  "fields": [
+                    {
+                      "name": "Guid",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "type": "Guid",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Name",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Category",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "SubCategory",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "IsObsolete",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "boolean"
+                      }
+                    },
+                    {
+                      "name": "IsHidden",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "boolean"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "g2_get_canvas_graph",
+      "title": "Get GH2 Canvas Graph",
+      "readOnly": true,
+      "destructive": false,
+      "description": "Return a structured snapshot of the active GH2 canvas: objects (with messages, inputs/outputs and optional volatile data summaries) and wires between them.",
+      "source": "rhino/plugin/Tools/GH2/GH2_GetCanvasGraphTool.cs",
+      "method": "GetGraph",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "include_data",
+          "type": "bool",
+          "jsonType": "boolean",
+          "nullable": false,
+          "required": false,
+          "default": "true",
+          "description": "Include per-param volatile data summaries (branches/items/sample)."
+        },
+        {
+          "name": "sample_size",
+          "type": "int",
+          "jsonType": "integer",
+          "nullable": false,
+          "required": false,
+          "default": "3",
+          "description": "How many items to include in each data sample."
+        }
+      ],
+      "results": [
+        {
+          "kind": "object",
+          "type": "Graph",
+          "fields": [
+            {
+              "name": "Objects",
+              "nullable": false,
+              "value": {
+                "kind": "array",
+                "items": {
+                  "kind": "object",
+                  "type": "ObjectInfo",
+                  "fields": [
+                    {
+                      "name": "Id",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "type": "Guid",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Name",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Kind",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Category",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "SubCategory",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "X",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "number"
+                      }
+                    },
+                    {
+                      "name": "Y",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "number"
+                      }
+                    },
+                    {
+                      "name": "Messages",
+                      "nullable": false,
+                      "value": {
+                        "kind": "array",
+                        "items": {
+                          "kind": "object",
+                          "type": "MessageInfo",
+                          "fields": [
+                            {
+                              "name": "Level",
+                              "nullable": false,
+                              "value": {
+                                "kind": "scalar",
+                                "jsonType": "string"
+                              }
+                            },
+                            {
+                              "name": "Text",
+                              "nullable": false,
+                              "value": {
+                                "kind": "scalar",
+                                "jsonType": "string"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "name": "Inputs",
+                      "nullable": false,
+                      "value": {
+                        "kind": "array",
+                        "items": {
+                          "kind": "object",
+                          "type": "InputInfo",
+                          "fields": [
+                            {
+                              "name": "Name",
+                              "nullable": false,
+                              "value": {
+                                "kind": "scalar",
+                                "jsonType": "string"
+                              }
+                            },
+                            {
+                              "name": "UserName",
+                              "nullable": false,
+                              "value": {
+                                "kind": "scalar",
+                                "jsonType": "string"
+                              }
+                            },
+                            {
+                              "name": "TypeName",
+                              "nullable": false,
+                              "value": {
+                                "kind": "scalar",
+                                "jsonType": "string"
+                              }
+                            },
+                            {
+                              "name": "Sources",
+                              "nullable": false,
+                              "value": {
+                                "kind": "array",
+                                "items": {
+                                  "kind": "object",
+                                  "type": "Endpoint",
+                                  "fields": [
+                                    {
+                                      "name": "Id",
+                                      "nullable": false,
+                                      "value": {
+                                        "kind": "scalar",
+                                        "type": "Guid",
+                                        "jsonType": "string"
+                                      }
+                                    },
+                                    {
+                                      "name": "Param",
+                                      "nullable": false,
+                                      "value": {
+                                        "kind": "scalar",
+                                        "jsonType": "string"
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "name": "Data",
+                              "nullable": true,
+                              "value": {
+                                "kind": "object",
+                                "type": "DataSummary",
+                                "fields": [
+                                  {
+                                    "name": "Branches",
+                                    "nullable": false,
+                                    "value": {
+                                      "kind": "scalar",
+                                      "jsonType": "integer"
+                                    }
+                                  },
+                                  {
+                                    "name": "Items",
+                                    "nullable": false,
+                                    "value": {
+                                      "kind": "scalar",
+                                      "jsonType": "integer"
+                                    }
+                                  },
+                                  {
+                                    "name": "Sample",
+                                    "nullable": false,
+                                    "value": {
+                                      "kind": "array",
+                                      "items": {
+                                        "kind": "scalar",
+                                        "jsonType": "string"
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "name": "Outputs",
+                      "nullable": false,
+                      "value": {
+                        "kind": "array",
+                        "items": {
+                          "kind": "object",
+                          "type": "OutputInfo",
+                          "fields": [
+                            {
+                              "name": "Name",
+                              "nullable": false,
+                              "value": {
+                                "kind": "scalar",
+                                "jsonType": "string"
+                              }
+                            },
+                            {
+                              "name": "UserName",
+                              "nullable": false,
+                              "value": {
+                                "kind": "scalar",
+                                "jsonType": "string"
+                              }
+                            },
+                            {
+                              "name": "TypeName",
+                              "nullable": false,
+                              "value": {
+                                "kind": "scalar",
+                                "jsonType": "string"
+                              }
+                            },
+                            {
+                              "name": "Data",
+                              "nullable": true,
+                              "value": {
+                                "kind": "object",
+                                "type": "DataSummary",
+                                "fields": [
+                                  {
+                                    "name": "Branches",
+                                    "nullable": false,
+                                    "value": {
+                                      "kind": "scalar",
+                                      "jsonType": "integer"
+                                    }
+                                  },
+                                  {
+                                    "name": "Items",
+                                    "nullable": false,
+                                    "value": {
+                                      "kind": "scalar",
+                                      "jsonType": "integer"
+                                    }
+                                  },
+                                  {
+                                    "name": "Sample",
+                                    "nullable": false,
+                                    "value": {
+                                      "kind": "array",
+                                      "items": {
+                                        "kind": "scalar",
+                                        "jsonType": "string"
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "name": "DisplaySummary",
+                              "nullable": true,
+                              "value": {
+                                "kind": "object",
+                                "type": "DisplaySummary",
+                                "fields": [
+                                  {
+                                    "name": "Count",
+                                    "nullable": false,
+                                    "value": {
+                                      "kind": "scalar",
+                                      "jsonType": "integer"
+                                    }
+                                  },
+                                  {
+                                    "name": "Sample",
+                                    "nullable": false,
+                                    "value": {
+                                      "kind": "array",
+                                      "items": {
+                                        "kind": "scalar",
+                                        "jsonType": "string"
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Wires",
+              "nullable": false,
+              "value": {
+                "kind": "array",
+                "items": {
+                  "kind": "object",
+                  "type": "Wire",
+                  "fields": [
+                    {
+                      "name": "From",
+                      "nullable": false,
+                      "value": {
+                        "kind": "object",
+                        "type": "Endpoint",
+                        "fields": [
+                          {
+                            "name": "Id",
+                            "nullable": false,
+                            "value": {
+                              "kind": "scalar",
+                              "type": "Guid",
+                              "jsonType": "string"
+                            }
+                          },
+                          {
+                            "name": "Param",
+                            "nullable": false,
+                            "value": {
+                              "kind": "scalar",
+                              "jsonType": "string"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "To",
+                      "nullable": false,
+                      "value": {
+                        "kind": "object",
+                        "type": "Endpoint",
+                        "fields": [
+                          {
+                            "name": "Id",
+                            "nullable": false,
+                            "value": {
+                              "kind": "scalar",
+                              "type": "Guid",
+                              "jsonType": "string"
+                            }
+                          },
+                          {
+                            "name": "Param",
+                            "nullable": false,
+                            "value": {
+                              "kind": "scalar",
+                              "jsonType": "string"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "g2_place_component",
+      "title": "Place GH2 Component",
+      "readOnly": false,
+      "destructive": false,
+      "description": "Place a GH2 component onto the active canvas. 'selector' may be a Guid (proxy id) or a component name. Matches obsolete/hidden by name only when includeDeprecated is true (a Guid always works); ambiguous names return candidates.",
+      "source": "rhino/plugin/Tools/GH2/GH2_PlaceComponentTool.cs",
+      "method": "Place",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "selector",
+          "type": "string",
+          "jsonType": "string",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Component Guid (proxy id) or component Name (case-insensitive)."
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "jsonType": "number",
+          "nullable": false,
+          "required": false,
+          "default": "100",
+          "description": "Canvas X position in pixels."
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "jsonType": "number",
+          "nullable": false,
+          "required": false,
+          "default": "100",
+          "description": "Canvas Y position in pixels."
+        },
+        {
+          "name": "solve",
+          "type": "bool",
+          "jsonType": "boolean",
+          "nullable": false,
+          "required": false,
+          "default": "true",
+          "description": "If true, trigger a new solution after placing. Set false to batch multiple operations and solve once at the end."
+        },
+        {
+          "name": "includeDeprecated",
+          "type": "bool",
+          "jsonType": "boolean",
+          "nullable": false,
+          "required": false,
+          "default": "false",
+          "description": "Also match obsolete/hidden components by name (a Guid always works). Default false."
+        }
+      ],
+      "results": [
+        {
+          "kind": "object",
+          "type": "ErrResult",
+          "fields": [
+            {
+              "name": "Ok",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "boolean"
+              }
+            },
+            {
+              "name": "Error",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "object",
+          "type": "GH2_UnresolvedResult",
+          "fields": [
+            {
+              "name": "Error",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "Message",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "Candidates",
+              "nullable": false,
+              "value": {
+                "kind": "array",
+                "items": {
+                  "kind": "object",
+                  "type": "GH2_Candidate",
+                  "fields": [
+                    {
+                      "name": "Guid",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "type": "Guid",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Name",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Category",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "SubCategory",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "IsObsolete",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "boolean"
+                      }
+                    },
+                    {
+                      "name": "IsHidden",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "boolean"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "object",
+          "type": "PlacedInfo",
+          "fields": [
+            {
+              "name": "Id",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "type": "Guid",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "Name",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "Category",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "SubCategory",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "X",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "number"
+              }
+            },
+            {
+              "name": "Y",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "number"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "g2_place_slider",
+      "title": "Place GH2 Number Slider",
+      "readOnly": false,
+      "destructive": false,
+      "description": "Place a Number Slider on the active GH2 canvas with the given range and current value.",
+      "source": "rhino/plugin/Tools/GH2/GH2_PlaceSliderTool.cs",
+      "method": "Place",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "min",
+          "type": "double",
+          "jsonType": "number",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Minimum slider value."
+        },
+        {
+          "name": "value",
+          "type": "double",
+          "jsonType": "number",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Initial slider value."
+        },
+        {
+          "name": "max",
+          "type": "double",
+          "jsonType": "number",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Maximum slider value."
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "jsonType": "number",
+          "nullable": false,
+          "required": false,
+          "default": "100",
+          "description": "Canvas X position in pixels."
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "jsonType": "number",
+          "nullable": false,
+          "required": false,
+          "default": "100",
+          "description": "Canvas Y position in pixels."
+        },
+        {
+          "name": "decimals",
+          "type": "int",
+          "jsonType": "integer",
+          "nullable": false,
+          "required": false,
+          "default": "3",
+          "description": "Number of decimal places (0 for integer behaviour). Range: 0..12."
+        },
+        {
+          "name": "name",
+          "type": "string?",
+          "jsonType": "string",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Optional UserName for the slider."
+        },
+        {
+          "name": "solve",
+          "type": "bool",
+          "jsonType": "boolean",
+          "nullable": false,
+          "required": false,
+          "default": "true",
+          "description": "If true, trigger a new solution after placing. Set false to batch multiple operations and solve once at the end."
+        }
+      ],
+      "results": [
+        {
+          "kind": "object",
+          "type": "ErrResult",
+          "fields": [
+            {
+              "name": "Ok",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "boolean"
+              }
+            },
+            {
+              "name": "Error",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "object",
+          "type": "SliderInfo",
+          "fields": [
+            {
+              "name": "Id",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "type": "Guid",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "Min",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "number"
+              }
+            },
+            {
+              "name": "Value",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "number"
+              }
+            },
+            {
+              "name": "Max",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "number"
+              }
+            },
+            {
+              "name": "Decimals",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "integer"
+              }
+            },
+            {
+              "name": "X",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "number"
+              }
+            },
+            {
+              "name": "Y",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "number"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "g2_search_components",
+      "title": "Search GH2 Components",
+      "readOnly": true,
+      "destructive": false,
+      "description": "Search the GH2 component library by substring. Matches Name and Info (case-insensitive). Optional exact-match chapter/section filters. Excludes obsolete/hidden unless includeDeprecated. Returns up to 'limit' matches.",
+      "source": "rhino/plugin/Tools/GH2/GH2_SearchComponentsTool.cs",
+      "method": "Search",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "jsonType": "string",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Substring to match against component Name and Info. Case-insensitive."
+        },
+        {
+          "name": "category",
+          "type": "string?",
+          "jsonType": "string",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Optional exact-match chapter filter (e.g. 'Maths', 'Params')."
+        },
+        {
+          "name": "subcategory",
+          "type": "string?",
+          "jsonType": "string",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Optional exact-match section filter (e.g. 'Operators')."
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "jsonType": "integer",
+          "nullable": false,
+          "required": false,
+          "default": "20",
+          "description": "Maximum number of results to return."
+        },
+        {
+          "name": "includeDeprecated",
+          "type": "bool",
+          "jsonType": "boolean",
+          "nullable": false,
+          "required": false,
+          "default": "false",
+          "description": "Include obsolete/hidden components (e.g. legacy scripting). Default false."
+        }
+      ],
+      "results": [
+        {
+          "kind": "array",
+          "items": {
+            "kind": "object",
+            "type": "ProxyHit",
+            "fields": [
+              {
+                "name": "Guid",
+                "nullable": false,
+                "value": {
+                  "kind": "scalar",
+                  "type": "Guid",
+                  "jsonType": "string"
+                }
+              },
+              {
+                "name": "Name",
+                "nullable": false,
+                "value": {
+                  "kind": "scalar",
+                  "jsonType": "string"
+                }
+              },
+              {
+                "name": "Category",
+                "nullable": false,
+                "value": {
+                  "kind": "scalar",
+                  "jsonType": "string"
+                }
+              },
+              {
+                "name": "SubCategory",
+                "nullable": false,
+                "value": {
+                  "kind": "scalar",
+                  "jsonType": "string"
+                }
+              },
+              {
+                "name": "Kind",
+                "nullable": false,
+                "value": {
+                  "kind": "scalar",
+                  "jsonType": "string"
+                }
+              },
+              {
+                "name": "Description",
+                "nullable": false,
+                "value": {
+                  "kind": "scalar",
+                  "jsonType": "string"
+                }
+              },
+              {
+                "name": "IsObsolete",
+                "nullable": false,
+                "value": {
+                  "kind": "scalar",
+                  "jsonType": "boolean"
+                }
+              },
+              {
+                "name": "IsHidden",
+                "nullable": false,
+                "value": {
+                  "kind": "scalar",
+                  "jsonType": "boolean"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "g2_solve_canvas",
+      "title": "Solve GH2 Canvas",
+      "readOnly": false,
+      "destructive": false,
+      "description": "Solves the active GH2 canvas and reads back per-component diagnostics. Returns {Solved, Phase, Errors, Warnings, Diagnostics[]}. Each diagnostic is {Id, Name, Nickname, Level (Remark|Warning|Error|Fault), Message}. Solved is true only when the solution completed with no Error or Fault. Use this to see exactly which components failed and why, then fix them.",
+      "source": "rhino/plugin/Tools/GH2/GH2_SolveTool.cs",
+      "method": "SolveCanvas",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [],
+      "results": [
+        {
+          "kind": "object",
+          "type": "SolveError",
+          "fields": [
+            {
+              "name": "Solved",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "boolean"
+              }
+            },
+            {
+              "name": "Error",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "object",
+          "type": "SolveResult",
+          "fields": [
+            {
+              "name": "Solved",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "boolean"
+              }
+            },
+            {
+              "name": "Phase",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "Errors",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "integer"
+              }
+            },
+            {
+              "name": "Warnings",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "integer"
+              }
+            },
+            {
+              "name": "Diagnostics",
+              "nullable": false,
+              "value": {
+                "kind": "array",
+                "items": {
+                  "kind": "object",
+                  "type": "GH2Diagnostic",
+                  "fields": [
+                    {
+                      "name": "Id",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "type": "Guid",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Name",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Nickname",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Level",
+                      "nullable": false,
+                      "value": {
+                        "kind": "object",
+                        "type": "GH2DiagnosticLevel"
+                      }
+                    },
+                    {
+                      "name": "Message",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "g2_start",
+      "title": "Start Grasshopper 2",
+      "readOnly": false,
+      "destructive": false,
+      "description": "Starts GH2",
+      "source": "rhino/plugin/Tools/GH2/GH2_StartTool.cs",
+      "method": "Launch",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [],
+      "results": [
+        {
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "get_commands",
+      "title": "List Rhino Commands",
+      "readOnly": true,
+      "destructive": false,
+      "description": "Discover Rhino command names available to run_command. Returns English names from all registered plugins (including those not yet loaded; invoking such a command may trigger plugin load). Test commands are excluded. Use filter to narrow the list before calling run_command.",
+      "source": "rhino/plugin/Tools/GetCommandsTool.cs",
+      "method": "GetCommands",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "filter",
+          "type": "string?",
+          "jsonType": "string",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Substring filter (case-insensitive). Strongly recommended — unfiltered results can exceed 1000 commands."
+        }
+      ],
+      "results": [
+        {
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "get_context",
+      "title": "Get Context Snapshot",
+      "readOnly": true,
+      "destructive": false,
+      "description": "One round-trip grounding snapshot of current state: the active-doc selection (ids/types/layers), the active viewport (name + camera summary), a doc summary (object/layer counts), and a Grasshopper summary (component/wire count if a canvas is open). Read-only; pulls everything you need to orient before acting.",
+      "source": "rhino/plugin/Tools/GetContextTool.cs",
+      "method": "GetContext",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [],
+      "results": [
+        {
+          "kind": "object",
+          "type": "ContextSnapshot",
+          "fields": [
+            {
+              "name": "Selection",
+              "nullable": false,
+              "value": {
+                "kind": "array",
+                "items": {
+                  "kind": "object",
+                  "type": "SelectedObject",
+                  "fields": [
+                    {
+                      "name": "Id",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Name",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Layer",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "Type",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "ActiveViewport",
+              "nullable": true,
+              "value": {
+                "kind": "object",
+                "type": "ViewportSummary",
+                "fields": [
+                  {
+                    "name": "Name",
+                    "nullable": false,
+                    "value": {
+                      "kind": "scalar",
+                      "jsonType": "string"
+                    }
+                  },
+                  {
+                    "name": "DisplayMode",
+                    "nullable": false,
+                    "value": {
+                      "kind": "scalar",
+                      "jsonType": "string"
+                    }
+                  },
+                  {
+                    "name": "Camera",
+                    "nullable": false,
+                    "value": {
+                      "kind": "object",
+                      "type": "CameraSummary",
+                      "fields": [
+                        {
+                          "name": "Location",
+                          "nullable": false,
+                          "value": {
+                            "kind": "array",
+                            "items": {
+                              "kind": "scalar",
+                              "jsonType": "number"
+                            }
+                          }
+                        },
+                        {
+                          "name": "Target",
+                          "nullable": false,
+                          "value": {
+                            "kind": "array",
+                            "items": {
+                              "kind": "scalar",
+                              "jsonType": "number"
+                            }
+                          }
+                        },
+                        {
+                          "name": "Up",
+                          "nullable": false,
+                          "value": {
+                            "kind": "array",
+                            "items": {
+                              "kind": "scalar",
+                              "jsonType": "number"
+                            }
+                          }
+                        },
+                        {
+                          "name": "LensLength",
+                          "nullable": false,
+                          "value": {
+                            "kind": "scalar",
+                            "jsonType": "number"
+                          }
+                        },
+                        {
+                          "name": "Projection",
+                          "nullable": false,
+                          "value": {
+                            "kind": "scalar",
+                            "jsonType": "string"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Document",
+              "nullable": false,
+              "value": {
+                "kind": "object",
+                "type": "DocSummary",
+                "fields": [
+                  {
+                    "name": "ObjectCount",
+                    "nullable": false,
+                    "value": {
+                      "kind": "scalar",
+                      "jsonType": "integer"
+                    }
+                  },
+                  {
+                    "name": "LayerCount",
+                    "nullable": false,
+                    "value": {
+                      "kind": "scalar",
+                      "jsonType": "integer"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Grasshopper",
+              "nullable": false,
+              "value": {
+                "kind": "object",
+                "type": "GrasshopperSummary",
+                "fields": [
+                  {
+                    "name": "CanvasOpen",
+                    "nullable": false,
+                    "value": {
+                      "kind": "scalar",
+                      "jsonType": "boolean"
+                    }
+                  },
+                  {
+                    "name": "ComponentCount",
+                    "nullable": false,
+                    "value": {
+                      "kind": "scalar",
+                      "jsonType": "integer"
+                    }
+                  },
+                  {
+                    "name": "WireCount",
+                    "nullable": false,
+                    "value": {
+                      "kind": "scalar",
+                      "jsonType": "integer"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Warnings",
+              "nullable": true,
+              "value": {
+                "kind": "array",
+                "items": {
+                  "kind": "scalar",
+                  "jsonType": "string"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "get_selection",
+      "title": "Get Selection",
+      "readOnly": true,
+      "destructive": false,
+      "description": "Return all currently selected objects in Rhino.",
+      "source": "rhino/plugin/Tools/GetSelectionTool.cs",
+      "method": "GetSelection",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [],
+      "results": [
+        {
+          "kind": "array",
+          "items": {
+            "kind": "object",
+            "type": "SelectedObject",
+            "fields": [
+              {
+                "name": "Id",
+                "nullable": false,
+                "value": {
+                  "kind": "scalar",
+                  "jsonType": "string"
+                }
+              },
+              {
+                "name": "Name",
+                "nullable": false,
+                "value": {
+                  "kind": "scalar",
+                  "jsonType": "string"
+                }
+              },
+              {
+                "name": "Layer",
+                "nullable": false,
+                "value": {
+                  "kind": "scalar",
+                  "jsonType": "string"
+                }
+              },
+              {
+                "name": "Type",
+                "nullable": false,
+                "value": {
+                  "kind": "scalar",
+                  "jsonType": "string"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "get_viewport_image",
+      "title": "Capture Viewport Image",
+      "readOnly": false,
+      "destructive": false,
+      "description": "Capture the active Rhino viewport as JPG. Returns the image plus a JSON metadata block describing the resulting camera, display mode, framed scene bounds, and on-screen object count — use the metadata to diagnose empty/off-screen captures without re-shooting.",
+      "source": "rhino/plugin/Tools/GetViewportImageTool.cs",
+      "method": "GetViewportImage",
+      "returnType": "IEnumerable<ContentBlock>",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "width",
+          "type": "int",
+          "jsonType": "integer",
+          "nullable": false,
+          "required": false,
+          "default": "480",
+          "description": "Image width pixels (default 480) (max 1280) increase sparingly"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "jsonType": "integer",
+          "nullable": false,
+          "required": false,
+          "default": "270",
+          "description": "Image height pixels (default 270) (max 720) increase sparingly"
+        },
+        {
+          "name": "view",
+          "type": "string?",
+          "jsonType": "string",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Standard view: top, bottom, left, right, front, back, perspective"
+        },
+        {
+          "name": "displayMode",
+          "type": "string?",
+          "jsonType": "string",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Display mode by English name: Wireframe, Shaded, Rendered, Ghosted, X-Ray, Technical, Artistic, Pen, Monochrome, Arctic, Raytraced"
+        },
+        {
+          "name": "cameraLocation",
+          "type": "Vector3d?",
+          "jsonType": "object",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Camera position {x,y,z}"
+        },
+        {
+          "name": "target",
+          "type": "Vector3d?",
+          "jsonType": "object",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Camera look-at point {x,y,z}"
+        },
+        {
+          "name": "boxMin",
+          "type": "Vector3d?",
+          "jsonType": "object",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Frame this bounding box (min corner). Pair with boxMax. Replaces zoom — agent supplies what to frame, tool computes how far back to stand."
+        },
+        {
+          "name": "boxMax",
+          "type": "Vector3d?",
+          "jsonType": "object",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Frame this bounding box (max corner). Pair with boxMin."
+        },
+        {
+          "name": "zoom",
+          "type": "double?",
+          "jsonType": "number",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Magnification factor: >1 zoom in, 0<x<1 zoom out. Applied after boxMin/boxMax if both supplied."
+        }
+      ],
+      "results": [
+        {
+          "kind": "content",
+          "blocks": [
+            {
+              "kind": "object",
+              "fields": [
+                {
+                  "name": "error",
+                  "nullable": false,
+                  "value": {
+                    "kind": "scalar",
+                    "jsonType": "string"
+                  }
+                },
+                {
+                  "name": "metadata",
+                  "nullable": true,
+                  "value": {
+                    "kind": "object",
+                    "fields": [
+                      {
+                        "name": "viewport",
+                        "nullable": false,
+                        "value": {
+                          "kind": "object",
+                          "fields": [
+                            {
+                              "name": "name",
+                              "nullable": false,
+                              "value": {
+                                "kind": "unresolved",
+                                "expression": "meta.Viewport.Name"
+                              }
+                            },
+                            {
+                              "name": "displayMode",
+                              "nullable": false,
+                              "value": {
+                                "kind": "unresolved",
+                                "expression": "meta.Viewport.DisplayMode"
+                              }
+                            },
+                            {
+                              "name": "projection",
+                              "nullable": false,
+                              "value": {
+                                "kind": "unresolved",
+                                "expression": "meta.Viewport.Camera.Projection"
+                              }
+                            },
+                            {
+                              "name": "width",
+                              "nullable": false,
+                              "value": {
+                                "kind": "unresolved",
+                                "expression": "meta.ImageWidth"
+                              }
+                            },
+                            {
+                              "name": "height",
+                              "nullable": false,
+                              "value": {
+                                "kind": "unresolved",
+                                "expression": "meta.ImageHeight"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "name": "camera",
+                        "nullable": false,
+                        "value": {
+                          "kind": "object",
+                          "fields": [
+                            {
+                              "name": "location",
+                              "nullable": false,
+                              "value": {
+                                "kind": "unresolved",
+                                "expression": "meta.Viewport.Camera.Location"
+                              }
+                            },
+                            {
+                              "name": "target",
+                              "nullable": false,
+                              "value": {
+                                "kind": "unresolved",
+                                "expression": "meta.Viewport.Camera.Target"
+                              }
+                            },
+                            {
+                              "name": "up",
+                              "nullable": false,
+                              "value": {
+                                "kind": "unresolved",
+                                "expression": "meta.Viewport.Camera.Up"
+                              }
+                            },
+                            {
+                              "name": "lensLength",
+                              "nullable": false,
+                              "value": {
+                                "kind": "unresolved",
+                                "expression": "meta.Viewport.Camera.LensLength"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "name": "scene",
+                        "nullable": false,
+                        "value": {
+                          "kind": "object",
+                          "fields": [
+                            {
+                              "name": "boundingBox",
+                              "nullable": true,
+                              "value": {
+                                "kind": "object",
+                                "fields": [
+                                  {
+                                    "name": "min",
+                                    "nullable": false,
+                                    "value": {
+                                      "kind": "array",
+                                      "items": {
+                                        "kind": "scalar",
+                                        "jsonType": "number"
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "name": "max",
+                                    "nullable": false,
+                                    "value": {
+                                      "kind": "array",
+                                      "items": {
+                                        "kind": "scalar",
+                                        "jsonType": "number"
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "name": "visibleObjectCount",
+                              "nullable": false,
+                              "value": {
+                                "kind": "unresolved",
+                                "expression": "meta.VisibleObjectCount"
+                              }
+                            },
+                            {
+                              "name": "totalObjectCount",
+                              "nullable": false,
+                              "value": {
+                                "kind": "unresolved",
+                                "expression": "meta.TotalObjectCount"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "image"
+            }
+          ]
+        },
+        {
+          "kind": "content",
+          "blocks": [
+            {
+              "kind": "object",
+              "fields": [
+                {
+                  "name": "error",
+                  "nullable": false,
+                  "value": {
+                    "kind": "scalar",
+                    "jsonType": "string"
+                  }
+                },
+                {
+                  "name": "metadata",
+                  "nullable": true,
+                  "value": {
+                    "kind": "object",
+                    "fields": [
+                      {
+                        "name": "viewport",
+                        "nullable": false,
+                        "value": {
+                          "kind": "object",
+                          "fields": [
+                            {
+                              "name": "name",
+                              "nullable": false,
+                              "value": {
+                                "kind": "unresolved",
+                                "expression": "meta.Viewport.Name"
+                              }
+                            },
+                            {
+                              "name": "displayMode",
+                              "nullable": false,
+                              "value": {
+                                "kind": "unresolved",
+                                "expression": "meta.Viewport.DisplayMode"
+                              }
+                            },
+                            {
+                              "name": "projection",
+                              "nullable": false,
+                              "value": {
+                                "kind": "unresolved",
+                                "expression": "meta.Viewport.Camera.Projection"
+                              }
+                            },
+                            {
+                              "name": "width",
+                              "nullable": false,
+                              "value": {
+                                "kind": "unresolved",
+                                "expression": "meta.ImageWidth"
+                              }
+                            },
+                            {
+                              "name": "height",
+                              "nullable": false,
+                              "value": {
+                                "kind": "unresolved",
+                                "expression": "meta.ImageHeight"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "name": "camera",
+                        "nullable": false,
+                        "value": {
+                          "kind": "object",
+                          "fields": [
+                            {
+                              "name": "location",
+                              "nullable": false,
+                              "value": {
+                                "kind": "unresolved",
+                                "expression": "meta.Viewport.Camera.Location"
+                              }
+                            },
+                            {
+                              "name": "target",
+                              "nullable": false,
+                              "value": {
+                                "kind": "unresolved",
+                                "expression": "meta.Viewport.Camera.Target"
+                              }
+                            },
+                            {
+                              "name": "up",
+                              "nullable": false,
+                              "value": {
+                                "kind": "unresolved",
+                                "expression": "meta.Viewport.Camera.Up"
+                              }
+                            },
+                            {
+                              "name": "lensLength",
+                              "nullable": false,
+                              "value": {
+                                "kind": "unresolved",
+                                "expression": "meta.Viewport.Camera.LensLength"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "name": "scene",
+                        "nullable": false,
+                        "value": {
+                          "kind": "object",
+                          "fields": [
+                            {
+                              "name": "boundingBox",
+                              "nullable": true,
+                              "value": {
+                                "kind": "object",
+                                "fields": [
+                                  {
+                                    "name": "min",
+                                    "nullable": false,
+                                    "value": {
+                                      "kind": "array",
+                                      "items": {
+                                        "kind": "scalar",
+                                        "jsonType": "number"
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "name": "max",
+                                    "nullable": false,
+                                    "value": {
+                                      "kind": "array",
+                                      "items": {
+                                        "kind": "scalar",
+                                        "jsonType": "number"
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "name": "visibleObjectCount",
+                              "nullable": false,
+                              "value": {
+                                "kind": "unresolved",
+                                "expression": "meta.VisibleObjectCount"
+                              }
+                            },
+                            {
+                              "name": "totalObjectCount",
+                              "nullable": false,
+                              "value": {
+                                "kind": "unresolved",
+                                "expression": "meta.TotalObjectCount"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "list_objects",
+      "title": "List Document Objects",
+      "readOnly": true,
+      "destructive": false,
+      "description": "List objects in the active document. Filter by name, layer, or geometry type. Pure query — does not change selection or viewport.",
+      "source": "rhino/plugin/Tools/ListObjectsTool.cs",
+      "method": "ListObjects",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "names",
+          "type": "string[]?",
+          "jsonType": "array",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Object names to match",
+          "itemJsonType": "string"
+        },
+        {
+          "name": "layer",
+          "type": "string?",
+          "jsonType": "string",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Layer full path"
+        },
+        {
+          "name": "geometryType",
+          "type": "string?",
+          "jsonType": "string",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Filter by type: point, pointset, curve, surface, brep, mesh, annotation, light, block"
+        },
+        {
+          "name": "includeHidden",
+          "type": "bool",
+          "jsonType": "boolean",
+          "nullable": false,
+          "required": false,
+          "default": "false",
+          "description": "Include hidden objects (default false)"
+        },
+        {
+          "name": "includeLocked",
+          "type": "bool",
+          "jsonType": "boolean",
+          "nullable": false,
+          "required": false,
+          "default": "true",
+          "description": "Include locked objects (default true)"
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "jsonType": "integer",
+          "nullable": false,
+          "required": false,
+          "default": "1000",
+          "description": "Maximum number of objects to return (default 1000)"
+        }
+      ],
+      "results": [
+        {
+          "kind": "object",
+          "fields": [
+            {
+              "name": "count",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "integer"
+              }
+            },
+            {
+              "name": "truncated",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "boolean"
+              }
+            },
+            {
+              "name": "warning",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "objects",
+              "nullable": false,
+              "value": {
+                "kind": "array",
+                "items": {
+                  "kind": "object",
+                  "fields": [
+                    {
+                      "name": "id",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "name",
+                      "nullable": false,
+                      "value": {
+                        "kind": "scalar",
+                        "jsonType": "string"
+                      }
+                    },
+                    {
+                      "name": "layer",
+                      "nullable": false,
+                      "value": {
+                        "kind": "unresolved",
+                        "expression": "doc.Layers[o.Attributes.LayerIndex].FullPath"
+                      }
+                    },
+                    {
+                      "name": "type",
+                      "nullable": false,
+                      "value": {
+                        "kind": "text"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "open_doc",
+      "title": "Open / Import Document",
+      "readOnly": false,
+      "destructive": true,
+      "description": "Import a .3dm (or other supported) file into the current document. Headless — no dialogs. Optionally clear the document first to make this behave like an open-in-place.",
+      "source": "rhino/plugin/Tools/OpenDocTool.cs",
+      "method": "OpenDoc",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "jsonType": "string",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Absolute path to the file to import"
+        },
+        {
+          "name": "clearFirst",
+          "type": "bool",
+          "jsonType": "boolean",
+          "nullable": false,
+          "required": false,
+          "default": "false",
+          "description": "If true, delete all objects in the current document before importing"
+        }
+      ],
+      "results": [
+        {
+          "kind": "object",
+          "fields": [
+            {
+              "name": "path",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "imported",
+              "nullable": false,
+              "value": {
+                "kind": "unresolved",
+                "expression": "doc.Objects.Count - before"
+              }
+            },
+            {
+              "name": "cleared",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "integer"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "run_command",
+      "title": "Run Rhino Command",
+      "readOnly": false,
+      "destructive": true,
+      "description": "Execute any Rhino command string and return command window output. Example: \"_Box 0,0,0 10,10,10 _Enter\"",
+      "source": "rhino/plugin/Tools/RunCommandTool.cs",
+      "method": "RunCommand",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "command",
+          "type": "string",
+          "jsonType": "string",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Rhino command string to execute"
+        }
+      ],
+      "results": [
+        {
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "run_csharp",
+      "title": "Run C# Script",
+      "readOnly": false,
+      "destructive": true,
+      "description": "Execute a C# script targeted at this slot's document. The script editor injects `__rhino_doc__` (type `RhinoDoc`) — use it as your document handle instead of `RhinoDoc.ActiveDoc` or anything else. Returns JSON with stdout and error fields; error is null on success.",
+      "source": "rhino/plugin/Tools/RunCSharpTool.cs",
+      "method": "RunCSharp",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "script",
+          "type": "string",
+          "jsonType": "string",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Script"
+        }
+      ],
+      "results": [
+        {
+          "kind": "object",
+          "fields": [
+            {
+              "name": "stdout",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "error",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "run_python",
+      "title": "Run Python Script",
+      "readOnly": false,
+      "destructive": true,
+      "description": "Execute a Python 3 script targeted at this slot's document. The script editor injects `__rhino_doc__` — use it as your document handle. Do NOT trust `scriptcontext.doc` or `rhinoscriptsyntax` calls. Returns JSON with stdout and error fields; error is null on success.",
+      "source": "rhino/plugin/Tools/RunPythonTool.cs",
+      "method": "RunPython",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "script",
+          "type": "string",
+          "jsonType": "string",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Script"
+        }
+      ],
+      "results": [
+        {
+          "kind": "object",
+          "fields": [
+            {
+              "name": "stdout",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "error",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "save_doc",
+      "title": "Save Document",
+      "readOnly": false,
+      "destructive": true,
+      "description": "Write the current document to the given .3dm path. Headless — no dialogs. Overwrites any existing file at the path.",
+      "source": "rhino/plugin/Tools/SaveDocTool.cs",
+      "method": "SaveDoc",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "jsonType": "string",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Absolute path to write the .3dm file to"
+        }
+      ],
+      "results": [
+        {
+          "kind": "object",
+          "fields": [
+            {
+              "name": "path",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "string"
+              }
+            },
+            {
+              "name": "objects",
+              "nullable": false,
+              "value": {
+                "kind": "scalar",
+                "jsonType": "integer"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "set_camera",
+      "title": "Set Camera",
+      "readOnly": false,
+      "destructive": false,
+      "description": "Set the active viewport camera. Any subset of position, target, up vector, lens length, projection, or framing bounding-box may be supplied.",
+      "source": "rhino/plugin/Tools/SetCameraTool.cs",
+      "method": "SetCamera",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "location",
+          "type": "Vector3d?",
+          "jsonType": "object",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Camera position {x,y,z}"
+        },
+        {
+          "name": "target",
+          "type": "Vector3d?",
+          "jsonType": "object",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Camera look-at point {x,y,z}"
+        },
+        {
+          "name": "up",
+          "type": "Vector3d?",
+          "jsonType": "object",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Camera up vector {x,y,z}"
+        },
+        {
+          "name": "lensLength",
+          "type": "double?",
+          "jsonType": "number",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "35mm-equivalent lens length (perspective only)"
+        },
+        {
+          "name": "projection",
+          "type": "string?",
+          "jsonType": "string",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Projection: 'parallel' or 'perspective'"
+        },
+        {
+          "name": "boxMin",
+          "type": "Vector3d?",
+          "jsonType": "object",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Frame this bounding box (min corner). Pair with boxMax. Applied last so it dominates location/target if both supplied."
+        },
+        {
+          "name": "boxMax",
+          "type": "Vector3d?",
+          "jsonType": "object",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Frame this bounding box (max corner). Pair with boxMin."
+        }
+      ],
+      "results": [
+        {
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "set_layer_material",
+      "title": "Set Layer Material",
+      "readOnly": false,
+      "destructive": true,
+      "description": "Set the render material on a layer. Accepts diffuse color, transparency, and gloss. Optionally also sets the layer display color.",
+      "source": "rhino/plugin/Tools/SetLayerMaterialTool.cs",
+      "method": "SetLayerMaterial",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "layer",
+          "type": "string",
+          "jsonType": "string",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Layer full path"
+        },
+        {
+          "name": "color",
+          "type": "string?",
+          "jsonType": "string",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Diffuse color hex like '#FF0000' or known color name"
+        },
+        {
+          "name": "transparency",
+          "type": "double?",
+          "jsonType": "number",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Transparency 0.0 (opaque) to 1.0 (fully transparent)"
+        },
+        {
+          "name": "gloss",
+          "type": "double?",
+          "jsonType": "number",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Glossiness 0.0 (matte) to 1.0 (mirror)"
+        },
+        {
+          "name": "applyToLayerColor",
+          "type": "bool",
+          "jsonType": "boolean",
+          "nullable": false,
+          "required": false,
+          "default": "true",
+          "description": "Also apply color as the layer display (wireframe) color"
+        }
+      ],
+      "results": [
+        {
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "set_selection",
+      "title": "Set Selection",
+      "readOnly": false,
+      "destructive": false,
+      "description": "Select objects by filter (IDs, names, layer, geometry type). Clears existing selection.",
+      "source": "rhino/plugin/Tools/SetSelectionTool.cs",
+      "method": "SetSelection",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "ids",
+          "type": "string[]?",
+          "jsonType": "array",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Object GUIDs",
+          "itemJsonType": "string"
+        },
+        {
+          "name": "names",
+          "type": "string[]?",
+          "jsonType": "array",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Object names",
+          "itemJsonType": "string"
+        },
+        {
+          "name": "layer",
+          "type": "string?",
+          "jsonType": "string",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Layer full path — selects all objects on layer"
+        },
+        {
+          "name": "geometryType",
+          "type": "string?",
+          "jsonType": "string",
+          "nullable": true,
+          "required": false,
+          "default": "null",
+          "description": "Filter by type: point, pointset, curve, surface, brep, mesh, annotation, light, block"
+        }
+      ],
+      "results": [
+        {
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "zoom_to_layer",
+      "title": "Zoom To Layer",
+      "readOnly": false,
+      "destructive": false,
+      "description": "Zoom the active viewport to fit all objects on a layer (full path).",
+      "source": "rhino/plugin/Tools/ZoomToLayerTool.cs",
+      "method": "ZoomToLayer",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "layer",
+          "type": "string",
+          "jsonType": "string",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Layer full path"
+        }
+      ],
+      "results": [
+        {
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "zoom_to_object",
+      "title": "Zoom To Object",
+      "readOnly": false,
+      "destructive": false,
+      "description": "Zoom the active viewport to fit one or more objects by GUID.",
+      "source": "rhino/plugin/Tools/ZoomToObjectTool.cs",
+      "method": "ZoomToObject",
+      "returnType": "string",
+      "hostParameters": [
+        "RhinoDoc"
+      ],
+      "parameters": [
+        {
+          "name": "ids",
+          "type": "string[]",
+          "jsonType": "array",
+          "nullable": false,
+          "required": true,
+          "default": null,
+          "description": "Object GUIDs to zoom to",
+          "itemJsonType": "string"
+        }
+      ],
+      "results": [
+        {
+          "kind": "text"
+        }
+      ]
+    }
+  ]
+}

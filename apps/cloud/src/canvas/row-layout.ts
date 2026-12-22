@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /** Browser-safe geometry: all boxes must already be in absolute canvas coordinates. */
 export interface RowBox { x: number; y: number; width: number; height: number }
 

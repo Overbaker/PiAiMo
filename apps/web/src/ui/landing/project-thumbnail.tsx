@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import type { ArtifactRef, DownloadTicket, Project } from '@aimo/contracts/web';
 import { safeTicketUrl, type ApiClient } from '../../api.js';

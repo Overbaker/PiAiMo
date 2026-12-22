@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { defineTask, type Tx, type Context } from '@aimo/durable-host';
 import type { HostContext, JsonValue } from '@aimo/host-api';
 import { parseFastCanvasPlan, type FastCanvasInput, type FastCanvasPlan } from '../canvas/fast-planner.js';

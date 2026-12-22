@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { pick } from '../i18n.js';
 const zh = {
   circledObjects: (n: number) => `圈中 ${n} 个对象`, noObjectsCircled: '未圈中对象', noObjectPositions: '此截图无对象位置',

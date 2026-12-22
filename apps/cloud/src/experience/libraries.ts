@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { MemoryCatalog, memoryKey } from '@aimo/experience-memory/core';
 import { MemoryError, hash, refKey, scopeKey } from '@aimo/experience-memory/contracts';
 import type { Candidate, KVStore, LedgerEntry, Memory, Policy, Ref, Scope, Source } from '@aimo/experience-memory/contracts';

@@ -1,6 +1,7 @@
 # PiAiMo
 
-Licensed under [Apache-2.0](LICENSE). Third-party parts: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Copyright 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd. Licensed under [Apache-2.0](LICENSE).
+Redistributions must keep the copyright notices and the [NOTICE](NOTICE) file. Third-party parts: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 Tests that need private project files report a skip.
 
 **Configuration:** set your server address and the update repository in [`piaimo.config.json`](piaimo.config.json),

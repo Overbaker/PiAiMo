@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { ConnectorCredentials, ConnectorLoginStart, ConnectorLoginTicket, ConnectorLoginExchange, DeviceAuthorizationDecision, DeviceAuthorizationView } from '@aimo/contracts';
 import { assertContract } from '@aimo/contracts';
 import { Auth, secret, type Actor } from './auth.js';

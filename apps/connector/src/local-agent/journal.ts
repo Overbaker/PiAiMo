@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { DatabaseSync } from 'node:sqlite';
 import type { LocalAgentJob, LocalAgentStart } from '@aimo/contracts/executor';
 import { protectOwner } from '../security.js';

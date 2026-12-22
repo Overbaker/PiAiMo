@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { parseModelRoles, type ModelRolesConfig } from '../models.js';
 import { readFile } from 'node:fs/promises';
 import type { EventEmitter } from 'node:events';

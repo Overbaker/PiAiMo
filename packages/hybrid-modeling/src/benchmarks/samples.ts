@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { requireThat, type Vec3 } from '../core/contracts.js';
 import { createArchitecturalPatch } from '../core/architectural.js';
 import { DEFAULT_THRESHOLDS, freezeProfile, type EvaluationProfile, type OpeningCheck } from '../core/evaluation.js';

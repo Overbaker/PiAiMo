@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { HostCaptureStatus } from './host-capture.js';
 import { storyboardText } from './storyboard.text.js';
 import { HostSnapshotControls } from './conversation-controls.js';

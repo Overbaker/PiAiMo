@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /**
  * Opt-in REAL Tripo acceptance (task 2.1). Every test is skipped unless AIMO_TRIPO_LIVE selects it; credentials come
  * only from the environment, e.g.

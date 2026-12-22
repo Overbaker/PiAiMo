@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';import assert from 'node:assert/strict';import {join} from 'node:path';import {randomUUID} from 'node:crypto';
 import {CloudArtifacts,contentHash} from '../src/artifacts.js';import {harness,submit} from './helpers.js';
 test('large native model transfers receive a bounded budget longer than small control calls',async t=>{

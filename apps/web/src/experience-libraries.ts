@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { experienceLibrariesTextByLocale } from './experience-libraries.text.js';
 import type { ExperienceEntrySummary, ExperienceLibrary, Run } from '@aimo/contracts/web';
 import { pick, type Locale } from './i18n.js';

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { workflowRunModelText } from './workflow-run-model.text.js';
 import type { ArtifactRef, CanvasTaskArea, DesignWorkflowNodeProjection, DesignWorkflowRun, DesignWorkflowRunAvailability, DesignWorkflowRunControls, DesignWorkflowRunProjection, Run } from '@aimo/contracts/web';
 import { canonicalJson } from '@aimo/contracts/web';

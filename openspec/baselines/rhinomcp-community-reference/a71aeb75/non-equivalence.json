@@ -1,0 +1,10 @@
+{
+  "$comment": "Parity 报告唯一允许的例外来源。每条必须写明理由;空理由视为未登记。",
+  "documented_non_equivalence": [
+    {
+      "command": "execute_rhinocommon_csharp_code",
+      "reason": "Covered by the existing CSharpCode lane, which is strictly stronger: per-diagnostic compile feedback, explicit target locking with drift rejection, per-run undo scope, atomic terminal report and exit-code contract. Building a second plugin-side Roslyn snippet engine would mean two C# execution paths for one capability.",
+      "covered_by": "ExecutionKind.CSharpCode"
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /**
  * Property tests for `aimo-typed-decision-gates` G1, G2 (task 1.3) and G6, G7 (task 2.1a); see that change's
  * design.md "PBT 属性". Every property runs a seeded generator (Park–Miller), so a failure reproduces from the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 namespace AiMo.Common.Execution
 {
     /// <summary>v2 契约的 schema 版本标识。不提供旧格式双读。</summary>

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Standalone net48 test adapter; never shipped. Terminates only its own child.
 using System;
 using System.Collections.Generic;

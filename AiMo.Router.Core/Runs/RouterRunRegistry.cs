@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 namespace AiMo.Router.Core.Runs
 {
     /// <summary>受理结果。四种情况必须分开 —— 合并任意两种都会让调用方做错事。</summary>

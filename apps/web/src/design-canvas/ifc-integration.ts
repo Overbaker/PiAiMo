@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { assertContract, type Artifact, type ArtifactRef, type CanvasDocumentActionReceipt, type IfcSuggestionV1 } from '@aimo/contracts/web';
 import type { DesignCanvasController } from './controller.js';

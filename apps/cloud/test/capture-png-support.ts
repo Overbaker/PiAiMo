@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { deflateSync } from 'node:zlib';
 
 export function pngChunk(type: string, data: Buffer): Buffer {

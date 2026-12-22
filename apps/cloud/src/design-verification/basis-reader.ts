@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { assertContract, type DesignBasisRequirement, type DesignBasisScope, type DesignCriterion, type DesignVerificationIssue, type DesignVerificationProjection } from '@aimo/contracts';
 import { designDigest } from './model.js';
 export interface DesignBasisFile { path: string; content: string }

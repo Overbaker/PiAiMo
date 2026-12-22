@@ -1,4 +1,6 @@
-﻿// 文件概述: Rhino 选择器封装，提供多类型对象选择接口。
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: Rhino 选择器封装，提供多类型对象选择接口。
 // 评价: 覆盖常见几何，提示语友好。
 // 建议: 可将提示语本地化并统一管理。
 using AiMo.Rhino.ScriptInstance.CustomGetter;

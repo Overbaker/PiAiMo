@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // U.1 decision coverage for the x64 .NET 8 Desktop Runtime prerequisite.
 // The decision core is dot-sourced into PowerShell with injected detect/acquire/install
 // blocks, so every outcome is exercised without Windows, a download or an installer.

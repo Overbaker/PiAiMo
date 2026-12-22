@@ -1,5 +1,15 @@
 PiAiMo
-Copyright 2025-2026 The PiAiMo authors
+Copyright 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+https://github.com/Overbaker/PiAiMo
 
-This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+This product includes software developed by ShenZhen ZhaiZhai Tech Co.,Ltd
+and the PiAiMo contributors.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE). Under section 4 of
+the License, redistributions and derivative works must keep the copyright notices
+and the attribution notices of this file.
+
+The License does not grant permission to use the names "PiAiMo", "AiMo" or
+"ZhaiZhai Tech" as trademarks, except to describe the origin of the software.
+
 Third-party components keep their own licenses; see THIRD_PARTY_NOTICES.md.

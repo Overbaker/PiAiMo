@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { ExecutionIntent, HostContext } from '@aimo/host-api';
 import type { DurableLink, DurablePair, ExecutionIdentityRecord } from './execution-identity.js';
 import { ExecutionIdentityLedger } from './execution-identity.js';

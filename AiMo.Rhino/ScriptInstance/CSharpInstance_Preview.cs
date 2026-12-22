@@ -1,4 +1,6 @@
-﻿// 文件概述: 脚本实例预览接口，封装 Previewer 绘制。
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: 脚本实例预览接口，封装 Previewer 绘制。
 // 评价: 常用预览操作齐全，调用直观。
 // 建议: 可增加 null/ActiveDoc 校验以提升稳定性。
 using AiMo.Rhino.Preview;

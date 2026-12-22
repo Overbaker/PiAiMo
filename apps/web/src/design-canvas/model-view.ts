@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { modelViewText } from './model-view.text.js';
 import { createElement as h, useEffect, useMemo, useRef, useState } from 'react';
 import type { Artifact, CanvasPlacement } from '@aimo/contracts/web';

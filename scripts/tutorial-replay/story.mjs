@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Guidance follows visible product actions; it never adds product controls to the replay.
 export const story = {
   workspace: ['先右键打开设计工作区入口', '在空白画布右键 → 新建任务区，为这次设计建一个独立工作区。', 'Open the workspace menu', 'Right-click the empty canvas → New task area, then name this design workspace.'],

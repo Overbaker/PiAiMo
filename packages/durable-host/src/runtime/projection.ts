@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { Context } from '@earendil-works/chord';
 import type {
   CommitObserver, CommitPublication, ConversationDocToken, ConversationId, Cursor, EntryId, EntryRecord, Harness, JsonObject, Storage,

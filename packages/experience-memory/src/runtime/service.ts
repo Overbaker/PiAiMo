@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { MemoryError, parse, canonical, MAX_FRAME } from '../contracts/index.js';
 import type { LearningEvent, Scope, Modules, Feedback, BackfillRequest, BackfillPage } from '../contracts/index.js';
 import type { ExperienceMemory } from './index.js';

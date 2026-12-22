@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // 文件概述: WPF 编辑器入口。skill 执行已整体搬到无窗口 CLI(AiMoWindows.exe),此处只剩交互式编辑器。
 using AiMo.Common.Grasshopper;
 using AiMo.Compile.CodeScripts.IO;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Local compile-only check against existing real public API assemblies; never loads/runs Rhino.
 import {mkdtempSync,readFileSync,writeFileSync} from 'node:fs';
 import {tmpdir,homedir} from 'node:os';

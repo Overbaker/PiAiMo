@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // 5.7 / H7: the declared Cloud storage defaults are the ones the service enforces.
 import test from 'node:test';
 import assert from 'node:assert/strict';

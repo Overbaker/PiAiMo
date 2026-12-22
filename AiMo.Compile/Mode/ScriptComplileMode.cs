@@ -1,4 +1,6 @@
-﻿// 文件概述: 运行模式定义（ScriptComplileMode）
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: 运行模式定义（ScriptComplileMode）
 // 评价: 类型清晰
 // 建议: 可补充枚举说明与使用场景
 namespace AiMo.Compile.Mode

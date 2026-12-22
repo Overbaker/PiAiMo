@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { canonicalJson } from '@aimo/contracts';
 import type { ArtifactRef, CapabilityCatalog, OperationOrCode, TargetAddress } from '@aimo/contracts';
 import { executionWrites } from '../execution-tools.js';

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { parseJson, type TargetAddress, type RunIntent } from '@aimo/contracts';
 import type { HostContext } from '@aimo/host-api';
 import type { CloudServices } from '../services/index.js';

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { ConversationWorkingSet, ScopeDecisionSource } from '@aimo/contracts';
 import type { HostContext, ScopeChange } from '@aimo/host-api';
 import { consultGate, type DecisionPort } from '../subagents/decision-gates.js';

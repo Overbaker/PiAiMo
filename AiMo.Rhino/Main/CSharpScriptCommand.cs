@@ -1,4 +1,6 @@
-﻿// 文件概述: Rhino 隐藏命令，供内部触发脚本执行。
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: Rhino 隐藏命令，供内部触发脚本执行。
 // 评价: 命令入口简洁，便于复用。
 // 建议: 可增加日志输出以便排查执行失败原因。
 using Rhino;

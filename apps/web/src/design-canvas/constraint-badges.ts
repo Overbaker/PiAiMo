@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { createElement as h, useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import type { Artifact, ArtifactRef, CanvasPlacement, CanvasTaskArea, DesignResource } from '@aimo/contracts/web';
 import { anchorRefKey, anchorTension, storedPlacementArtifact, tensionLabel, type AnchorCollection, type AnchorEntry, type AnchorSourceRef, type AnchorV1 } from './anchor-model.js';

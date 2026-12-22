@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { DefiniteFailure, HybridError, requireThat, type Capability, type Json, type JobPort, type JobRecord, type ModelingInput, type ModuleContext, type ModuleOutput } from './contracts.js';
 import { HybridModuleRegistry, type BoundModule } from './registry.js';
 import { canonical, nonempty, snapshot } from './validation.js';

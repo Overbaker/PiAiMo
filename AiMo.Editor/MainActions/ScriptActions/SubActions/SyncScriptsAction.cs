@@ -1,4 +1,6 @@
-﻿// 文件概述: 脚本子动作实现（SyncScriptsAction）
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: 脚本子动作实现（SyncScriptsAction）
 // 评价: 动作粒度清晰
 // 建议: 可补充错误提示与回滚处理
 using AiMo.Compile.CodeScripts;

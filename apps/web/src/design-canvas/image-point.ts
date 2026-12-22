@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { toSource, type OffsetPoint, type Size2D } from './annotation-layer.js';
 
 export type { OffsetPoint, Size2D } from './annotation-layer.js';

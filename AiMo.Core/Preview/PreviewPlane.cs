@@ -1,4 +1,6 @@
-﻿// 文件概述: 平面预览绘制（轴线 + 填充）。
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: 平面预览绘制（轴线 + 填充）。
 // 评价: 视觉表达明确。
 // 建议: 可暴露尺寸/缩放参数以便自定义。
 using Rhino.Display;

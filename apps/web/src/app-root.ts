@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { createElement as h, Fragment } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { CanvasView } from './canvas-view.js';

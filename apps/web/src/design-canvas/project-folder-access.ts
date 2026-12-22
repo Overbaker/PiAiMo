@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { AgentExecutionContext, FolderAuthorizationRequest, LocalAgentInventory, ProjectFolderBinding, ProjectFolderList, ScopedMcpServer, ScopedMcpServerList } from '@aimo/contracts/web';
 import { ApiClient, ApiFailure } from '../api.js';
 import { folderText as text } from './project-folder-access.text.js';

@@ -1,4 +1,6 @@
-﻿using AiMo.Common.Grasshopper;
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+using AiMo.Common.Grasshopper;
 using GH_IO.Serialization;
 using System;
 using System.Linq;

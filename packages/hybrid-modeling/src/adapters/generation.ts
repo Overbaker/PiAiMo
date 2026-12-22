@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { HybridError, requireThat, type Json, type ModelingModule, type ModuleContext, type ModuleOutput, type CoordinateFrame, type AssetRef } from '../core/contracts.js';
 import { object, nonempty, validateAsset } from '../core/validation.js';
 import { validateFrame } from '../core/coordinates.js';

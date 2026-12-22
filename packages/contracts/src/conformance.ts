@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /**
  * Shared H1–H7 handoff conformance (task 1.3). Providers and consumers run the same fixed cases
  * through `checkConformance`: schema validation first, then the acceptance/terminal meaning of the

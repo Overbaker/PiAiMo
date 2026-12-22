@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Task 1.3 Connector entry point: the Connector is the H4 provider (and an H6 consumer). The fixed
 // fixture bytes go through the real DeviceSession/engine/journal and every message it emits is
 // checked with the same @aimo/contracts/conformance rules the Cloud uses.

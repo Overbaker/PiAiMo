@@ -1,4 +1,6 @@
-﻿// 文件概述: Rhino 端启动器，解析编辑器路径 → 建立 PipeServer → 拉起 AiMo.Editor.exe。
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: Rhino 端启动器，解析编辑器路径 → 建立 PipeServer → 拉起 AiMo.Editor.exe。
 // 顺序是先解析后建会话：反过来的话，路径解析失败每走一次就留下一条无人连接的管道。
 
 using AiMo.Common.Transport;

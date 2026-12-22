@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { DurableModels, ResolvedModelRole, ModelResolution } from '../models.js';
 import { BACKGROUND_CONTEXT } from '@earendil-works/chord/context';
 import { AgentDoc, LiveDoc, configure, defineDoc, type ConversationId, type ConversationInit, type Harness, type JsonObject, type Cursor } from '@earendil-works/pi-durable';

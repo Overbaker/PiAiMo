@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 export { startDurableHost, MissingTaskDefinitions } from './bootstrap.js';
 export type { DurableHost, DurableHostOptions } from './bootstrap.js';
 export { buildModels, validateModels, parseModelRoles, modelRoles, shippedModelRoles } from './models.js';

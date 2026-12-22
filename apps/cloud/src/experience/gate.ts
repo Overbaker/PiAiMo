@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { OrchestrationError, resolveWorkerModel, type ModelRef, type WorkerModelPolicy } from '@aimo/agent-orchestrator';
 import type { ModelRuntime } from '@earendil-works/pi-coding-agent';
 import { workerTierPreset } from '../subagents/config.js';

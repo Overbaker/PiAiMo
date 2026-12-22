@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 export function callbackLanguage(header: string | undefined): 'zh' | 'en' {
   for (const preference of (header ?? '').split(',')) {
     const tag = preference.split(';')[0]!.trim().toLowerCase();

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Test double of `AiMo.Compile.Service --gh-interface --format gh|ghx` for the browser e2e server.
 // It replays facts recorded from the real offline reader (AiMo.GhArchive over GH_IO) for the exact
 // sample bytes in gh-archive-facts.json and reports every other input as unreadable (exit 3), like

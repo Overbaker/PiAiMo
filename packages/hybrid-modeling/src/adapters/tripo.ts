@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { DefiniteFailure, HybridError, requireThat, type CoordinateFrame, type Json, type ModelingInput, type ModelingModule, type ModuleContext, type ModuleManifest, type ModuleOutput } from '../core/contracts.js';
 import { readGltfMesh } from '../core/glb.js';
 import { MESH_MEDIA_TYPE, bounds, encodeMesh, meshPoints, weldVertices, type MeshData } from '../core/mesh.js';

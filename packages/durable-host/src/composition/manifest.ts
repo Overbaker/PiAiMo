@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { CodingTools } from '@earendil-works/pi-durable/tools';
 import { createRegistry } from '@earendil-works/pi-durable';
 import type { Extension, JsonObject, Harness, ConversationId } from '@earendil-works/pi-durable';

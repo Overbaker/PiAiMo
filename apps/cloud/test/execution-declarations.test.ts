@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Task 7.2: optional plan / visual declarations on execution calls are validated together, committed once before
 // dispatch, recorded truthfully when refused, replayed by call identity and never accept a result by themselves.
 import test from 'node:test';

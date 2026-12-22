@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { visualObligationText } from './visual-obligation.text.js';
 import { createElement as h } from 'react';
 import type { VisualObligation } from '@aimo/contracts/web';

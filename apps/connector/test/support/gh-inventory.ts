@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { randomUUID } from 'node:crypto';
 import type { RouterPort } from '../../src/router.js';
 import { AIMO_GH_COMPONENT_TYPE_ID } from '../../src/gh-component-discovery.js';

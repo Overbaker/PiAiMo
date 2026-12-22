@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { join, resolve } from 'node:path';
 import { mkdirSync } from 'node:fs';
 import { JsonlPeer } from './stdio/index.js';

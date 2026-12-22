@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /**
  * Offline Tripo v3 stand-in: a real local HTTP server replaying response shapes recorded from the live API
  * (test/fixtures/tripo-v3-recorded.json). No request ever leaves the machine. Shared by package, Cloud and e2e tests.

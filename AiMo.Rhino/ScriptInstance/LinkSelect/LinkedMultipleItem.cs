@@ -1,4 +1,6 @@
-﻿// 文件概述: 多对象 Link 关联实现。
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: 多对象 Link 关联实现。
 // 评价: 批量读取与转换逻辑完整。
 // 建议: 可增加空对象过滤的统一封装。
 using AiMo.Rhino.ScriptInstance.CustomGetter;

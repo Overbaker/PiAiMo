@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /** Explicit section inclusion preserves domain contracts without importing local CLI policy. */
 export function renderCloudSkill(source, cloudEntry) {
   const sections = new Map();

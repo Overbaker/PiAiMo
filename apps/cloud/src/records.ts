@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { PlanDeclaration, TodoResult } from './task-progress.js';
 import type { ArtifactRef, SkillBundle } from '@aimo/contracts';
 import type { ConversationSummary, InputAnswer, ExecutionResult, ExecutionSnapshot, ExecutionSubmit, Run, TargetAddress } from '@aimo/contracts';

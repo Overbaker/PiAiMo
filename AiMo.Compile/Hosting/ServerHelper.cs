@@ -1,4 +1,6 @@
-﻿// 文件概述: 宿主运行期信息(Rhino 版本 / 用户名 / AiMo 版本),脚本属性与服务端调用共用。
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: 宿主运行期信息(Rhino 版本 / 用户名 / AiMo 版本),脚本属性与服务端调用共用。
 namespace AiMo.Compile.Hosting
 {
     /// <summary>

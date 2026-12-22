@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // 文件概述: 脚本结构与管理（ScriptSource）
 // 评价: 结构清晰
 // 建议: 可增加缓存与校验

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { requireThat } from './contracts.js';
 import { fingerprint } from './hash.js';
 import { nonempty, snapshot } from './validation.js';

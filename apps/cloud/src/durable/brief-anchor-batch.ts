@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { BACKGROUND_CONTEXT, RuntimeStatus, defineDoc, defineExtension, durableConversationId, guardedCommitContext, type DurableModels, type EntryId, type JsonObject, type TaskId, type Tx, type ConversationId } from '@aimo/durable-host';
 import { createWorkerBatchTasks, workerLimits, type WorkerBatchAnswer, type WorkerBatchInput, type WorkerBatchJobInput, type WorkerBatchSpec } from '@aimo/ext-aimo-workers';
 import { ReviewObligationsDoc } from '@aimo/ext-aimo-advisory-sidecar';

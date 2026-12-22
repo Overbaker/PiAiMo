@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { pick } from '../i18n.js';
 const zh = {
   suggestions: (n: number) => `IFC 建议 ${n}`, written: (n: number) => `IFC 已写入 ${n}`, tags: (n: number) => `IFC 标签 ${n}`,

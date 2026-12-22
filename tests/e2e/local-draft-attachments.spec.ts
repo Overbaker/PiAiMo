@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { test, expect, type Page } from '@playwright/test';
 import { canvasMenu, openScenarioProject, currentProjectId, submitIntent, useAsInput, cardMenu, projectArtifacts, selectCard } from './workflow-helpers.js';
 import { openDockReferences, twoPagePdf } from './canvas-helpers.js';

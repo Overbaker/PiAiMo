@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Lists interface source lines with Chinese characters outside copy tables, so new copy goes through pick().
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';

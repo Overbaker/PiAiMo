@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Writes the constants of piaimo.config.json into the web app, the Connector and the C# projects.
 // Usage: node scripts/apply-config.mjs [--check]
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -10,7 +12,7 @@ if (cloud.protocol !== 'https:' || cloud.origin !== config.cloudUrl) throw new E
 const repository = /^https:\/\/github\.com\/([A-Za-z0-9-]+\/[A-Za-z0-9._-]+)$/.exec(config.updateRepository);
 if (!repository) throw new Error('updateRepository must look like https://github.com/owner/name.');
 
-const header = '// Generated from piaimo.config.json by scripts/apply-config.mjs. Do not edit.\n';
+const header = '// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd\n// SPDX-License-Identifier: Apache-2.0\n// Generated from piaimo.config.json by scripts/apply-config.mjs. Do not edit.\n';
 const typescript = header + `export const CLOUD_URL = '${config.cloudUrl}';\nexport const UPDATE_REPOSITORY = '${config.updateRepository}';\n`;
 const outputs = {
   'apps/connector/src/product-config.ts': typescript,

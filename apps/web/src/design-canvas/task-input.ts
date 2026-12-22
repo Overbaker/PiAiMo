@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { taskInputText } from './task-input.text.js';
 import type { CanvasTaskArea, Run } from '@aimo/contracts/web';
 import { runStatus } from './run-status.js';

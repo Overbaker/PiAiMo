@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Splits the Playwright suite into shards; each shard starts its own test server on its own port,
 // so specs never share server state. Extra arguments are passed to `playwright test`.
 // Design workflows are enabled unless AIMO_E2E_DESIGN_WORKFLOWS is set; without them most canvas specs fail.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash, createPrivateKey, createPublicKey, sign, constants } from 'node:crypto';
 import { rejectFaultInjectionBuild } from './windows-setup-build-guard.mjs';

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { resolveWorkerModel } from '@aimo/agent-orchestrator';
 import { readFileSync } from 'node:fs';
 import { BACKGROUND_CONTEXT, defineExtension, defineTask, type Harness } from '@aimo/durable-host';

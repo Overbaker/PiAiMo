@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 export interface FastCanvasJobIndex {
   requests: Record<string, { taskId: number; terminal?: boolean; delivered?: boolean }>;
   active?: Record<string, number>;

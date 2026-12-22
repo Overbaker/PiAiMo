@@ -1,4 +1,6 @@
-﻿// 文件概述: Rhino 端本地化键值映射与语言判断。
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: Rhino 端本地化键值映射与语言判断。
 // 评价: 采用字典映射简单直接。
 // 建议: 可外置资源文件，便于多语言扩展。
 using System.Collections.Generic;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 export type CanvasSuggestionKind = 'inspect' | 'use_as_reference' | 'request_edit' | 'open_native';
 export interface CanvasIntentResource { resourceId: string; label: string; actions: CanvasSuggestionKind[] }
 export interface CanvasIntentAdviceInput { intent: string; resources: CanvasIntentResource[] }

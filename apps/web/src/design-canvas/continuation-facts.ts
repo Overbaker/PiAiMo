@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { continuationFactsText } from './continuation-facts.text.js';
 import { createElement as h, useState } from 'react';
 import type { ContinuationFact, ContinuationFactPage, Run } from '@aimo/contracts/web';

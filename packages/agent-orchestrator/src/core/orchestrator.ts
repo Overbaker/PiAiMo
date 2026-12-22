@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Queue/settle/pending-steer lifecycle adapted from tintinweb/pi-subagents agent-manager.ts.
 // See vendor/SOURCE-MANIFEST.json and vendor/pi-subagents.LICENSE.
 import { abortable } from '../vendor/abortable.js';

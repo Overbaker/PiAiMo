@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { CanvasPlacement, DesignResource, Run } from '@aimo/contracts/web';
 /** Containment changes only which canonical criterion identities are summarized, never their verdicts. */
 export function verificationTargets(nodeIds: readonly string[], placements: readonly CanvasPlacement[], resources: readonly DesignResource[], runs: readonly Run[]): string[] {

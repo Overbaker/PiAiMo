@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { documentStatusText } from './document-status.text.js';
 import { createElement as h, useEffect, useState } from 'react';
 import type { DesignDocumentStatus, DesignDocumentVersion, DesignDocumentVersionPage, DesignLiveDocumentIdentity, DesignResource } from '@aimo/contracts/web';

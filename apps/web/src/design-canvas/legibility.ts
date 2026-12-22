@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 /**
  * Legible zoom (aimo-legible-zoom): what a card shows follows how large its text is on screen, not fixed zoom tiers.
  * Three constants (D1), three states (D2), three width buckets (D3). Everything here is derived per frame and never

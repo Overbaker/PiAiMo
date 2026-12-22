@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { AimoExecutionInputSchema, AimoExecuteResultSchema, Type } from '@aimo/host-api';
 import type { CodemodeInnerTool, ExecuteInput, HostApi, JsonValue, OperationCatalogBinding } from '@aimo/host-api';
 import { validateToolArguments } from '@earendil-works/pi-ai';

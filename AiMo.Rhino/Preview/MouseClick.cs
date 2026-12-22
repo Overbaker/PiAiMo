@@ -1,4 +1,6 @@
-﻿// 文件概述: 预览 overlay 点击交互（关闭预览）。
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: 预览 overlay 点击交互（关闭预览）。
 // 评价: 交互逻辑清晰。
 // 建议: 可增加防抖与状态提示。
 using Rhino;

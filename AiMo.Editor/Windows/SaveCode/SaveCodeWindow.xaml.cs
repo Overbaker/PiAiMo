@@ -1,4 +1,6 @@
-﻿// 文件概述: WPF 窗口逻辑（SaveCodeWindow.xaml）
+﻿// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
+// 文件概述: WPF 窗口逻辑（SaveCodeWindow.xaml）
 // 评价: 界面职责明确
 // 建议: 可增加异常提示与状态控制
 using AiMo.Compile.CodeScripts.IO;

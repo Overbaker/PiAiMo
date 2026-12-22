@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { TaskRecord, TaskScope, TaskStore } from './types.js';
 import { sameScope, terminal } from './types.js';
 

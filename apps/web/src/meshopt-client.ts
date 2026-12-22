@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { locale } from './i18n.js';
 import { meshoptClientText as text } from './meshopt-client.text.js';
 /** WebAssembly is confined to a same-origin decoder worker with its own CSP. */

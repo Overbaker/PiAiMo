@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { TutorialBox, TutorialTarget } from './tutorial-steps.js';
 
 /** Measure the control in the replay DOM; never guess its click position from a whole-card rectangle. */

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { interfaceError } from './interface-error.js';
 import { advisoryReviewsText } from './advisory-reviews.text.js';
 import { createElement as h, useEffect, useState } from 'react';

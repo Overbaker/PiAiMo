@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Probe the packaged runtime with isolated state and an authenticated fixture device.
 // Never opens the production database, model configuration or a Windows pipe.
 import assert from 'node:assert/strict';

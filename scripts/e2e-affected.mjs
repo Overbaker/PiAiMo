@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // Picks the Playwright specs affected by the current change and runs them through e2e-shards.
 // Changed paths = committed diff against the merge base with --base (default origin/aimoaskill)
 // plus staged, unstaged and untracked files. Unmapped runtime paths fall back to the full suite,

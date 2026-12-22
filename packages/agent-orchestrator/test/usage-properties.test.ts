@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import { getCurrentTools } from '@earendil-works/pi-ai/utils/transcript';
 /**
  * Property tests for `aimo-harness-orchestration` H1, H4 and H8 (task 1.5, rewritten 2026-09-24: no token limit;

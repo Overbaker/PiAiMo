@@ -2,7 +2,7 @@
 // GENERATED Ajv standalone validators. Do not edit; npm run generate -w @aimo/contracts.
 export const validatorProvenance = {
   "schemaHash": "sha256:34475ed67f8bec39875ad875c669ead8a3b66561b1931645e921bee8da8455f8",
-  "generatorHash": "sha256:9e3861cccad7302dbb7bd7e3de6b14f082a4863a180e4032b1562594f7f4d0fd",
+  "generatorHash": "sha256:1ceaffde4106e0066e9f0898ce197d058d2546bc9ba6b723d3e9ac9946463488",
   "ajvVersion": "8.20.0",
   "formatsVersion": "3.0.1",
   "compilerOptions": {

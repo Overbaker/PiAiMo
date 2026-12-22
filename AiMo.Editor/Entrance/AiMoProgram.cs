@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 // 文件概述: 编辑器进程的应用服务:持有宿主会话、编译引用集与所有已打开窗口。
 using AiMo.Common.Paths;
 using AiMo.Compile;

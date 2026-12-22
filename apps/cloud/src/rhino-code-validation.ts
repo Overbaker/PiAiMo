@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import type { ExecutionResult, ExecutionSnapshot } from '@aimo/contracts';
 
 export const GH_RHINO_CODE = 'gh_types_in_rhino_lane';

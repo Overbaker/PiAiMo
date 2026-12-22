@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2025-2026 ShenZhen ZhaiZhai Tech Co.,Ltd
+// SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { drawInk, fitsInk, INK_MAX_EXTENT, inkBounds, inkHost, inkName, inkOrigin, inkPosition, inkStroke, isInkArtifact, joinsBatch, joinsInk, startsInk, INK_JOIN_GAP, type InkCanvas, type InkStroke } from '../src/design-canvas/canvas-ink.js';
