@@ -1,0 +1,641 @@
+{
+  "schemaVersion": "aimo.router-golden-baseline-provenance/v1",
+  "status": "recorded-and-independently-validated",
+  "draftPreparedUtc": "2026-09-06T03:06:21.985256+00:00",
+  "baseline": {
+    "repositoryPath": "AiMo.Router.Tests/TestData/router-golden-v3.json",
+    "candidateArtifactPath": "router-golden-v3.json",
+    "sha256": "cd7294c38b89425fc5e4d8aa0d7580b2b9eec6e07b17dd3e6ce760db6df62d45",
+    "metadata": {
+      "SchemaVersion": "aimo.router-golden/v3",
+      "RecordedCommit": "85f864c3f0dce271f067dadad6401fb876548306",
+      "HostVersion": "8.31.26126.13431",
+      "RecordedAtUtc": "2026-09-06T02:00:03.981273Z"
+    },
+    "recordedSkillSamples": 8,
+    "retainedOriginalComposerSamples": 4
+  },
+  "artifacts": {
+    "recordingArtifactRoot": "/path/to/aimo-p0-d3-20260905.P0N5yw/golden-recording-candidate-20260906",
+    "versionArtifactRoot": "/path/to/aimo-p0-d3-20260905.P0N5yw/golden-baseline-versions/cd7294c38b89425fc5e4d8aa0d7580b2b9eec6e07b17dd3e6ce760db6df62d45",
+    "comparisonArtifactRoot": "/path/to/aimo-p0-d3-20260905.P0N5yw/golden-compare-src",
+    "immutableArchiveUri": null,
+    "pathRule": "Recording paths below are relative to recordingArtifactRoot unless another root or repositoryPath is explicit. Absolute roots identify current Oracle artifacts; immutable archive URI remains to be assigned.",
+    "recordingManifest": {
+      "path": "recording-manifest.json",
+      "sha256": "59e20c6e897656d59493d8ffe4ac4b244366b0272e69fafdd142a288e843bdad",
+      "schemaVersion": "aimo.router-golden-recording/v1",
+      "inventoryFileCount": 492,
+      "inventoryPointer": "/files"
+    },
+    "sourceEvidenceManifest": {
+      "path": "source-evidence/manifest.json",
+      "sha256": "7a30e28d8fa5a428d9430da68ccb61a3445cd1372cc744036bebe3dbfd377d28",
+      "actualSamples": 16
+    },
+    "controllerArtifactRoot": "/path/to/aimo-p0-d3-20260905.P0N5yw"
+  },
+  "sourceBuild": {
+    "deployedSourceTree": "85f864c3f0dce271f067dadad6401fb876548306",
+    "observedRepositoryHeadAtDraft": "85f864c3f0dce271f067dadad6401fb876548306",
+    "deploymentManifestSha256": "0274677e19f66f1cc4c19802991762c5c1b79c0195e1280bbacc14256111038f",
+    "recordingHost": {
+      "hostInstanceId": "91fb3f37-c972-4569-8e1c-20a850618e30",
+      "rhinoDocumentId": "e8bf8210-095f-42b7-ba8e-85919d2a5feb",
+      "rhinoMajor": 8,
+      "processId": 34396,
+      "processStartUtc": "2026-09-05T21:52:29.1751253+00:00",
+      "fixtureEvidenceSha256": "2deaa595d39334a511980175aac8520867fc88b5a8e339dc3fa30fb662bdfd84"
+    },
+    "fullContextPointer": "/sourceBuild/recordingHostContext"
+  },
+  "recordingWindow": {
+    "startedUtc": "2026-09-06T02:00:03.981273Z",
+    "finishedUtc": "2026-09-06T02:16:57.259796Z",
+    "assembledUtc": "2026-09-06T02:25:20.327683+00:00",
+    "recordedAtMeaning": "Actual start of the selected recording window, preserving all original deadline polarities. Assembly time is separate."
+  },
+  "recordingProcedure": {
+    "baselinePath": "router-golden-v3.json",
+    "baselineSha256": "cd7294c38b89425fc5e4d8aa0d7580b2b9eec6e07b17dd3e6ce760db6df62d45",
+    "recordingRhinoMajor": 8,
+    "recordedSkillSamples": 8,
+    "retainedOriginalComposerSamples": 4,
+    "originalRecorderPath": "original-record-router-baseline.py",
+    "originalRecorderSha256": "b2d687b8850655685d05d7bc060af0f00b6a25d0e71805b664a057eb53b3ca1f",
+    "extensionPath": "record-p0-golden-candidate.py",
+    "extensionSha256": "275d6a3706c004550b1ef8ef94802f92a443a4600221aa6a5ee61acea81cb098",
+    "originalRecorderExecutedUnmodified": false,
+    "procedure": "Read-only extension: use the independently captured reference-client first-hop raw requests/reports from Rhino 8; retain original composer subtrees with their original provenance."
+  },
+  "sourceBaseline": {
+    "path": "source-evidence/b/router-golden-v3.json",
+    "sha256": "505020eeebef00d23a8cabf8fae270ccb216c4b8867b7ce66235162f26caad55",
+    "recordedCommit": "5a87947",
+    "hostVersion": "8.30.26103.11001",
+    "recordedAtUtc": "2026-08-06T13:46:02Z"
+  },
+  "recordedSkillSamples": [
+    {
+      "sampleName": "rhino-code-success",
+      "rhinoMajor": 8,
+      "bridgeRequestId": "070fd248-7821-41c3-ac28-3f6f77c18f23",
+      "bridgeLeaseId": "59ad4bde-0656-4328-82fe-4aaa14c1178c",
+      "runId": "4f3e636c-51fb-434a-a738-52a59a552301",
+      "artifact": {
+        "path": "source-evidence/r8/070fd248-7821-41c3-ac28-3f6f77c18f23/golden-evidence/rhino-code-success.evidence.json",
+        "sha256": "1a9ff18c3b4773f3c8700fc9335017e5c084837687fba0afb48a871c1214bf7d"
+      },
+      "request": {
+        "path": "source-evidence/r8/070fd248-7821-41c3-ac28-3f6f77c18f23/golden-evidence/02-replay.request.raw.json",
+        "sha256": "eb8ca0144f9da855710b420ce4f1809a4ef136e8cf0c0724d55a567badbf5e9d",
+        "sourcePointer": "/execute/run",
+        "baselinePointer": "/Samples/0/Request"
+      },
+      "report": {
+        "path": "source-evidence/r8/070fd248-7821-41c3-ac28-3f6f77c18f23/golden-evidence/02-replay.response.raw.json",
+        "sha256": "0dc5c8cf0f1b7c635819db863cee8197aeb093bd03d9d824517f4fa9ca48cd7b",
+        "sourcePointer": "/Execution",
+        "baselinePointer": "/Samples/0/Report"
+      },
+      "sampleMetadata": {
+        "path": "source-evidence/b/router-golden-v3.json",
+        "sha256": "505020eeebef00d23a8cabf8fae270ccb216c4b8867b7ce66235162f26caad55",
+        "sourcePointer": "/Samples/0"
+      },
+      "mapping": "Exact JSON subtree equality; no request or report field synthesized."
+    },
+    {
+      "sampleName": "rhino-code-compile-failed",
+      "rhinoMajor": 8,
+      "bridgeRequestId": "e9edcc5d-0477-4880-aaea-33f57f851851",
+      "bridgeLeaseId": "16e97017-143a-4a60-b667-100b2634e490",
+      "runId": "b727f3b8-a713-4a91-8dce-8432208c8f57",
+      "artifact": {
+        "path": "source-evidence/r8/e9edcc5d-0477-4880-aaea-33f57f851851/golden-evidence/rhino-code-compile-failed.evidence.json",
+        "sha256": "0df211a4da90ec8675ff1298444c8a1b5b763f34345b707223eac0d56514ddc8"
+      },
+      "request": {
+        "path": "source-evidence/r8/e9edcc5d-0477-4880-aaea-33f57f851851/golden-evidence/02-replay.request.raw.json",
+        "sha256": "48da895fba95cbb9b27822859d523dcf399d6588d83fc6e6a94c2feb62308e0c",
+        "sourcePointer": "/execute/run",
+        "baselinePointer": "/Samples/1/Request"
+      },
+      "report": {
+        "path": "source-evidence/r8/e9edcc5d-0477-4880-aaea-33f57f851851/golden-evidence/02-replay.response.raw.json",
+        "sha256": "868a487b73ae40bc2711ca8cbf0839c749183bc87490a21d0fde5f3055d19f4f",
+        "sourcePointer": "/Execution",
+        "baselinePointer": "/Samples/1/Report"
+      },
+      "sampleMetadata": {
+        "path": "source-evidence/b/router-golden-v3.json",
+        "sha256": "505020eeebef00d23a8cabf8fae270ccb216c4b8867b7ce66235162f26caad55",
+        "sourcePointer": "/Samples/1"
+      },
+      "mapping": "Exact JSON subtree equality; no request or report field synthesized."
+    },
+    {
+      "sampleName": "gh-code-success",
+      "rhinoMajor": 8,
+      "bridgeRequestId": "4a04a019-a23c-4352-9ff7-13b58ec570ec",
+      "bridgeLeaseId": "300429e0-d2e1-4a18-8c00-d38da525b233",
+      "runId": "688aaa1e-d6d3-4d02-bba0-e7521d705131",
+      "artifact": {
+        "path": "source-evidence/r8/4a04a019-a23c-4352-9ff7-13b58ec570ec/golden-evidence/gh-code-success.evidence.json",
+        "sha256": "fc651031c521b6ca2c65ff650db7586426562548cb5c059967d9ed8ad8260c14"
+      },
+      "request": {
+        "path": "source-evidence/r8/4a04a019-a23c-4352-9ff7-13b58ec570ec/golden-evidence/02-replay.request.raw.json",
+        "sha256": "14905120a7d2c82cfb8a710650d016a4d5183eb902d923d937373274985224e8",
+        "sourcePointer": "/execute/run",
+        "baselinePointer": "/Samples/2/Request"
+      },
+      "report": {
+        "path": "source-evidence/r8/4a04a019-a23c-4352-9ff7-13b58ec570ec/golden-evidence/02-replay.response.raw.json",
+        "sha256": "938e6809b934752189e514a4a89999ee9ed9c903db6cab97d3dbbbb587528898",
+        "sourcePointer": "/Execution",
+        "baselinePointer": "/Samples/2/Report"
+      },
+      "sampleMetadata": {
+        "path": "source-evidence/b/router-golden-v3.json",
+        "sha256": "505020eeebef00d23a8cabf8fae270ccb216c4b8867b7ce66235162f26caad55",
+        "sourcePointer": "/Samples/2"
+      },
+      "mapping": "Exact JSON subtree equality; no request or report field synthesized."
+    },
+    {
+      "sampleName": "gh-code-compile-failed",
+      "rhinoMajor": 8,
+      "bridgeRequestId": "0e643249-e173-464e-a9fe-ba603b76007c",
+      "bridgeLeaseId": "ad27cc91-7fe8-484d-a839-f0b352612ae5",
+      "runId": "bfb7e0bf-027e-40ab-8d79-daacfaa304e7",
+      "artifact": {
+        "path": "source-evidence/r8/0e643249-e173-464e-a9fe-ba603b76007c/golden-evidence/gh-code-compile-failed.evidence.json",
+        "sha256": "e50bf96c34b5135ab2bcf31f2848cae955365fd78cd7f6babf542caf19c53c29"
+      },
+      "request": {
+        "path": "source-evidence/r8/0e643249-e173-464e-a9fe-ba603b76007c/golden-evidence/02-replay.request.raw.json",
+        "sha256": "3371114bf9957a3811249ae3eba21bd52cea10775bf48d21e381d9e5b5441ef5",
+        "sourcePointer": "/execute/run",
+        "baselinePointer": "/Samples/3/Request"
+      },
+      "report": {
+        "path": "source-evidence/r8/0e643249-e173-464e-a9fe-ba603b76007c/golden-evidence/02-replay.response.raw.json",
+        "sha256": "e080879e7392ff443596f22bec7af27c91472c7a990c51c9b3e9f8d677d056ad",
+        "sourcePointer": "/Execution",
+        "baselinePointer": "/Samples/3/Report"
+      },
+      "sampleMetadata": {
+        "path": "source-evidence/b/router-golden-v3.json",
+        "sha256": "505020eeebef00d23a8cabf8fae270ccb216c4b8867b7ce66235162f26caad55",
+        "sourcePointer": "/Samples/3"
+      },
+      "mapping": "Exact JSON subtree equality; no request or report field synthesized."
+    },
+    {
+      "sampleName": "operation-success",
+      "rhinoMajor": 8,
+      "bridgeRequestId": "58256269-4f3d-4cce-8467-b34e0f4846d5",
+      "bridgeLeaseId": "9c318dc1-b8c1-4704-8977-1f6c3c78ab40",
+      "runId": "76bca72b-9426-40ad-9fec-24cb79fc4010",
+      "artifact": {
+        "path": "source-evidence/r8/58256269-4f3d-4cce-8467-b34e0f4846d5/golden-evidence/operation-success.evidence.json",
+        "sha256": "9cc17d32030660f0e29325d047bc5079a6a76373111be76cd931fc33251ea74f"
+      },
+      "request": {
+        "path": "source-evidence/r8/58256269-4f3d-4cce-8467-b34e0f4846d5/golden-evidence/02-replay.request.raw.json",
+        "sha256": "5448f4f7e02e5fd848622669fd37e4137c0add9c8b8f8e39bd8f81ffb53b3d73",
+        "sourcePointer": "/execute/run",
+        "baselinePointer": "/Samples/4/Request"
+      },
+      "report": {
+        "path": "source-evidence/r8/58256269-4f3d-4cce-8467-b34e0f4846d5/golden-evidence/02-replay.response.raw.json",
+        "sha256": "0c6f1614384b52b0ed466bd8fcbab43367fc0c3b6a0a141e97470829aff45ad6",
+        "sourcePointer": "/Execution",
+        "baselinePointer": "/Samples/4/Report"
+      },
+      "sampleMetadata": {
+        "path": "source-evidence/b/router-golden-v3.json",
+        "sha256": "505020eeebef00d23a8cabf8fae270ccb216c4b8867b7ce66235162f26caad55",
+        "sourcePointer": "/Samples/4"
+      },
+      "mapping": "Exact JSON subtree equality; no request or report field synthesized."
+    },
+    {
+      "sampleName": "operation-not-found",
+      "rhinoMajor": 8,
+      "bridgeRequestId": "c9d42f7c-e243-4cd2-8f58-ddc6816676cd",
+      "bridgeLeaseId": "1aac5b76-2fdb-4e13-bc0d-0441e760f6f6",
+      "runId": "c7459360-0d26-4efc-acd2-8e72c96c3253",
+      "artifact": {
+        "path": "source-evidence/r8/c9d42f7c-e243-4cd2-8f58-ddc6816676cd/golden-evidence/operation-not-found.evidence.json",
+        "sha256": "a437344f9c34f8c38bd9690c49cf00f4e3cc419b017859ed078edc2b05141d79"
+      },
+      "request": {
+        "path": "source-evidence/r8/c9d42f7c-e243-4cd2-8f58-ddc6816676cd/golden-evidence/02-replay.request.raw.json",
+        "sha256": "c518f7610b8914ad8f2a585245ab93cec963c94f436c4467ecee5ad0584372fd",
+        "sourcePointer": "/execute/run",
+        "baselinePointer": "/Samples/5/Request"
+      },
+      "report": {
+        "path": "source-evidence/r8/c9d42f7c-e243-4cd2-8f58-ddc6816676cd/golden-evidence/02-replay.response.raw.json",
+        "sha256": "595409337d23359d6f3ef5e500b1566ae93e9492506c1bf98e8d1d4d688e62a4",
+        "sourcePointer": "/Execution",
+        "baselinePointer": "/Samples/5/Report"
+      },
+      "sampleMetadata": {
+        "path": "source-evidence/b/router-golden-v3.json",
+        "sha256": "505020eeebef00d23a8cabf8fae270ccb216c4b8867b7ce66235162f26caad55",
+        "sourcePointer": "/Samples/5"
+      },
+      "mapping": "Exact JSON subtree equality; no request or report field synthesized."
+    },
+    {
+      "sampleName": "gh-code-target-busy",
+      "rhinoMajor": 8,
+      "bridgeRequestId": "a494ce1d-5b5e-41be-b2a4-bfe4c19385b2",
+      "bridgeLeaseId": "c158fd45-9fc2-4500-9a00-c23b571816d1",
+      "runId": "926eac31-1e3e-4e9b-b05a-e0ee8ca454f4",
+      "artifact": {
+        "path": "source-evidence/r8/a494ce1d-5b5e-41be-b2a4-bfe4c19385b2/golden-evidence/gh-code-target-busy.evidence.json",
+        "sha256": "5ca26d41d0eac89ec79c4f4ad52baa58b35670dd6e281ae7a693d74748322e2a"
+      },
+      "request": {
+        "path": "source-evidence/r8/a494ce1d-5b5e-41be-b2a4-bfe4c19385b2/golden-evidence/03-replay.request.raw.json",
+        "sha256": "53f5efad3931f548c75048f8c2d568ccf5d37869ca4d9f134dca3b521b765e07",
+        "sourcePointer": "/execute/run",
+        "baselinePointer": "/Samples/6/Request"
+      },
+      "report": {
+        "path": "source-evidence/r8/a494ce1d-5b5e-41be-b2a4-bfe4c19385b2/golden-evidence/03-replay.response.raw.json",
+        "sha256": "91bab5be3a8e07107b5768fac9b9770744e94f026777d274e64179b20781d423",
+        "sourcePointer": "/Execution",
+        "baselinePointer": "/Samples/6/Report"
+      },
+      "sampleMetadata": {
+        "path": "source-evidence/b/router-golden-v3.json",
+        "sha256": "505020eeebef00d23a8cabf8fae270ccb216c4b8867b7ce66235162f26caad55",
+        "sourcePointer": "/Samples/6"
+      },
+      "mapping": "Exact JSON subtree equality; no request or report field synthesized."
+    },
+    {
+      "sampleName": "gh-code-target-changed",
+      "rhinoMajor": 8,
+      "bridgeRequestId": "df915558-da39-4b4e-97fc-53a717230c8c",
+      "bridgeLeaseId": "9da87c5a-5e71-4cfb-9b1b-121bbfcd8245",
+      "runId": "45070ed8-5eeb-4ddc-98c1-c8a3a693bebb",
+      "artifact": {
+        "path": "source-evidence/r8/df915558-da39-4b4e-97fc-53a717230c8c/golden-evidence/gh-code-target-changed.evidence.json",
+        "sha256": "45b8bcfaa5dc9ce3ed8fb699887311c6b019406dcdedb596a4ea853f53427dea"
+      },
+      "request": {
+        "path": "source-evidence/r8/df915558-da39-4b4e-97fc-53a717230c8c/golden-evidence/02-replay.request.raw.json",
+        "sha256": "13734d1884b6bbdd8221f88766e47680cb1680d4562b4e8486a999cf4cf96f0b",
+        "sourcePointer": "/execute/run",
+        "baselinePointer": "/Samples/7/Request"
+      },
+      "report": {
+        "path": "source-evidence/r8/df915558-da39-4b4e-97fc-53a717230c8c/golden-evidence/02-replay.response.raw.json",
+        "sha256": "ab0ee13c1160c5b05f5f1e421032c227164a0ca92d8ef43d3db2fa22481fafcd",
+        "sourcePointer": "/Execution",
+        "baselinePointer": "/Samples/7/Report"
+      },
+      "sampleMetadata": {
+        "path": "source-evidence/b/router-golden-v3.json",
+        "sha256": "505020eeebef00d23a8cabf8fae270ccb216c4b8867b7ce66235162f26caad55",
+        "sourcePointer": "/Samples/7"
+      },
+      "mapping": "Exact JSON subtree equality; no request or report field synthesized."
+    }
+  ],
+  "retainedComposerSamples": [
+    {
+      "sampleName": "composer-scaffold-success",
+      "mode": "retained-original-composer",
+      "sourcePath": "source-evidence/b/router-golden-v3.json",
+      "sourcePointer": "/Samples/8",
+      "targetPointer": "/Samples/8",
+      "recordedCommit": "5a87947",
+      "hostVersion": "8.30.26103.11001",
+      "recordedAtUtc": "2026-08-06T13:46:02Z",
+      "newComposerExecutionPerformed": false,
+      "sourceSha256": "505020eeebef00d23a8cabf8fae270ccb216c4b8867b7ce66235162f26caad55",
+      "canonicalSampleSha256": "4b3c2b4a9237877831310773712269f34e7ac513cb7180c827e00e7952f3ce1b"
+    },
+    {
+      "sampleName": "composer-scaffold-invalid-spec",
+      "mode": "retained-original-composer",
+      "sourcePath": "source-evidence/b/router-golden-v3.json",
+      "sourcePointer": "/Samples/9",
+      "targetPointer": "/Samples/9",
+      "recordedCommit": "5a87947",
+      "hostVersion": "8.30.26103.11001",
+      "recordedAtUtc": "2026-08-06T13:46:02Z",
+      "newComposerExecutionPerformed": false,
+      "sourceSha256": "505020eeebef00d23a8cabf8fae270ccb216c4b8867b7ce66235162f26caad55",
+      "canonicalSampleSha256": "23cd0ca4a8cca9dd230cb86ef9888f4e0ea5cef13314c465f1fcda5bd29f7995"
+    },
+    {
+      "sampleName": "composer-apply-success",
+      "mode": "retained-original-composer",
+      "sourcePath": "source-evidence/b/router-golden-v3.json",
+      "sourcePointer": "/Samples/10",
+      "targetPointer": "/Samples/10",
+      "recordedCommit": "5a87947",
+      "hostVersion": "8.30.26103.11001",
+      "recordedAtUtc": "2026-08-06T13:46:02Z",
+      "newComposerExecutionPerformed": false,
+      "sourceSha256": "505020eeebef00d23a8cabf8fae270ccb216c4b8867b7ce66235162f26caad55",
+      "canonicalSampleSha256": "dd7fc33fa2698814a86d37e3b280624f79c3136615ffdf5b9db5fe830a45cda2"
+    },
+    {
+      "sampleName": "composer-apply-empty-body",
+      "mode": "retained-original-composer",
+      "sourcePath": "source-evidence/b/router-golden-v3.json",
+      "sourcePointer": "/Samples/11",
+      "targetPointer": "/Samples/11",
+      "recordedCommit": "5a87947",
+      "hostVersion": "8.30.26103.11001",
+      "recordedAtUtc": "2026-08-06T13:46:02Z",
+      "newComposerExecutionPerformed": false,
+      "sourceSha256": "505020eeebef00d23a8cabf8fae270ccb216c4b8867b7ce66235162f26caad55",
+      "canonicalSampleSha256": "801b6733f390b012acfb9ac8e5917b5ae5d08f70e1be4624cee7b5fdb5dda2d4"
+    }
+  ],
+  "composerCanonicalHashRule": "SHA-256 of UTF-8 json.dumps(sample, ensure_ascii=False, sort_keys=True, separators=(',', ':')); this supplements original full-file SHA plus JSON Pointer, and is not a raw byte-range hash.",
+  "adjudication": {
+    "originalComparisonSummary": {
+      "generations": [
+        7,
+        8
+      ],
+      "samplesPerGeneration": 8,
+      "matchingPerGeneration": 6,
+      "differentPerGeneration": 2,
+      "changedSampleTypes": [
+        "operation-success",
+        "gh-code-target-busy"
+      ]
+    },
+    "adjudicatedDifferences": {
+      "operation-success": [
+        {
+          "Path": "Payload.CatalogHash",
+          "Expected": "d88e4ef6ca88ed6f068ddb5f2dac46c4083c7f09c6f1c1f4815abcf7e7d82d94",
+          "Actual": "cbbd6c2fd676057a47ab177ce7ade2761cbda3ae459f0deb024a926cf15c4349"
+        },
+        {
+          "Path": "Payload.Count",
+          "Expected": "71",
+          "Actual": "77"
+        },
+        {
+          "Path": "Payload.Operations.Length",
+          "Expected": "71",
+          "Actual": "77"
+        }
+      ],
+      "gh-code-target-busy": [
+        {
+          "Path": "CompileSucceeded",
+          "Expected": "False",
+          "Actual": "True"
+        },
+        {
+          "Path": "TargetHandle.Shape",
+          "Expected": "absent",
+          "Actual": "Grasshopper/document=True/component=True"
+        },
+        {
+          "Path": "TargetInfo",
+          "Expected": "null",
+          "Actual": "present"
+        }
+      ]
+    },
+    "generationsAgreeOnDifferences": true,
+    "catalogReason": "Existing object introspection, operation lane policy, wire graph and operation surface changes since 5a87947; seven added versioned keys, one removed, eleven changed schemas, and revised catalog fingerprint. Full sources are preserved in reviews.",
+    "busyReason": "A real first-hop request completes compilation and carries its frozen component identity before second-hop lease rejection. Failed/TargetAiMoGHBusy remains unchanged. Both actual normal-OnLoad held-lease captures prove refusal before normal release, true termination and zero final lease.",
+    "comparisonRulesChanged": false,
+    "originalCaptureBytesChanged": false,
+    "productCodeChangedForRecording": false,
+    "reviewArtifacts": [
+      {
+        "path": "reviews/golden-independent-audits/dual-generation-original-golden-audit.json",
+        "sha256": "8d2da4722b0463b4030e4a87e7b58688dd9d220bf0f83a53f592f1a5a62f0666"
+      },
+      {
+        "path": "reviews/golden-known-catalog-and-busy-review.json",
+        "sha256": "b1ec37dbaeb678202f4f3a4b301a0a9896adbacd5d9fd849494bf669eeb2cb37"
+      },
+      {
+        "path": "reviews/router-baseline-recording-scope-review.md",
+        "sha256": "cedbabc7563a7a7c9098857b90e029ba9b65934c61ec6472257593876c0c21c6"
+      }
+    ]
+  },
+  "comparisonTool": {
+    "name": "GoldenCompare",
+    "modifiedForCandidate": false,
+    "artifactRootKey": "comparisonArtifactRoot",
+    "files": [
+      {
+        "path": "Program.cs",
+        "sha256": "552554d9e0ab1d912b1b5722f46cb057976f88669fc8682a2c0419d0f7b122bd"
+      },
+      {
+        "path": "GoldenCompare.csproj",
+        "sha256": "6e9871eac8dede84a1736beee8542c4f3a746ea101d782bdbbd7f13340060220"
+      },
+      {
+        "path": "bin/Release/net8.0/GoldenCompare.dll",
+        "sha256": "d0d03a054dfc7edf411f48f6336297dc3c4cbc2de6cfd7e502e1076b068092f2"
+      },
+      {
+        "path": "bin/Release/net8.0/GoldenCompare.deps.json",
+        "sha256": "d472291786639f2e7d7d989ca166e6fb22d4d8821be6a79d9207a27bdd10188a"
+      },
+      {
+        "path": "bin/Release/net8.0/GoldenCompare.runtimeconfig.json",
+        "sha256": "97c9700542b659150b230c3578b29530fd76ab01ec66a92cd16945e0245713df"
+      },
+      {
+        "path": "bin/Release/net8.0/AiMo.Common.dll",
+        "sha256": "0979504d9905607d09b34e92f5ef130ad5394ca5e00b8c3c7f2e02776529716f"
+      },
+      {
+        "path": "bin/Release/net8.0/Newtonsoft.Json.dll",
+        "sha256": "22c649f75fce5be7c7ccda8880473b634ef69ecf33f5d1ab8ad892caf47d5a07"
+      }
+    ],
+    "linkedRepositorySources": [
+      {
+        "repositoryPath": "AiMo.Router.Tests/Golden/ExecutionReportComparer.cs",
+        "sha256": "586f8574d5bf5b440346a6bfbd22182a7c1d20cf4128d22bbd9b5cf2bce6b8a8",
+        "actualLinkedSourcePath": "/path/to/aimo-p0-d3-20260905.P0N5yw/build/AiMo.Router.Tests/Golden/ExecutionReportComparer.cs",
+        "pdbDocumentSha256": "586f8574d5bf5b440346a6bfbd22182a7c1d20cf4128d22bbd9b5cf2bce6b8a8",
+        "currentRepositoryBytesEqualLinkedSource": true,
+        "lineEndings": "LF; zero CRLF sequences in both source copies"
+      },
+      {
+        "repositoryPath": "AiMo.Router.Tests/Golden/RouterGoldenBaseline.cs",
+        "sha256": "e7fb8fb5d63c2981258fa6a296724fe6040cba7c233bb8957c200a15986b6595",
+        "actualLinkedSourcePath": "/path/to/aimo-p0-d3-20260905.P0N5yw/build/AiMo.Router.Tests/Golden/RouterGoldenBaseline.cs",
+        "pdbDocumentSha256": "e7fb8fb5d63c2981258fa6a296724fe6040cba7c233bb8957c200a15986b6595",
+        "currentRepositoryBytesEqualLinkedSource": true,
+        "lineEndings": "LF; zero CRLF sequences in both source copies"
+      },
+      {
+        "repositoryPath": "TestSupport/RepoLayout.cs",
+        "sha256": "37781afb1cd741195127db64b8b6e1168fdd11a17e0f46a6779ed093bc7fe24b",
+        "actualLinkedSourcePath": "/path/to/aimo-p0-d3-20260905.P0N5yw/build/TestSupport/RepoLayout.cs",
+        "pdbDocumentSha256": "37781afb1cd741195127db64b8b6e1168fdd11a17e0f46a6779ed093bc7fe24b",
+        "currentRepositoryBytesEqualLinkedSource": true,
+        "lineEndings": "LF; zero CRLF sequences in both source copies"
+      }
+    ],
+    "sourceTree": "85f864c3f0dce271f067dadad6401fb876548306",
+    "rule": "Use the unchanged report and target comparison rules. The old captured-first-hop Windows diagnostic remains bound to the original baseline and is not evidence that this new candidate passed that diagnostic.",
+    "linkedSourceHashProvenance": {
+      "draftV1HashReadLocation": "/path/to/Project/aimo skill",
+      "actualCompiledLinkedSourceRoot": "/path/to/aimo-p0-d3-20260905.P0N5yw/build",
+      "verification": "The portable PDB Document table names the three isolated build paths and records SHA-256 checksums equal to their current bytes and the corresponding repository files. repositoryPath is a source correspondence, not the physical compiler input path.",
+      "portablePdb": {
+        "path": "bin/Release/net8.0/GoldenCompare.pdb",
+        "rootKey": "comparisonArtifactRoot",
+        "sha256": "fe1fc77a9b276cafc5c0f31e0a5ee854aa0d1b1f6eb955e12289af62f07d5ffc"
+      },
+      "pdbDocumentHashAlgorithm": "SHA-256",
+      "pdbDocumentHashAlgorithmGuid": "8829d00f-11b8-4213-878b-770e8597ac16"
+    }
+  },
+  "independentValidation": {
+    "status": "passed",
+    "baselineSha256": "cd7294c38b89425fc5e4d8aa0d7580b2b9eec6e07b17dd3e6ce760db6df62d45",
+    "requiredRhinoMajors": [
+      7,
+      8
+    ],
+    "requiredSamplesPerGeneration": 8,
+    "requiredTotalSamples": 16,
+    "recordingSourceSelfComparisonCountsAsValidation": false,
+    "identityExclusion": {
+      "recordingManifestPointer": "/excludedOriginalIdentities",
+      "domainCounts": {
+        "bridgeRequestIds": 16,
+        "bridgeLeaseIds": 16,
+        "submittedRunIds": 32,
+        "firstHopRequestIds": 48
+      },
+      "totalOriginalIdentities": 112,
+      "requireNewCaptureAndReadinessIdentitiesDisjoint": true
+    },
+    "rhino7": {
+      "status": "passed",
+      "replayed": 8,
+      "matching": 8,
+      "differences": 0,
+      "aggregate": {
+        "path": "golden-comparison-rhino7.json",
+        "rootKey": "versionArtifactRoot",
+        "sha256": "c15ed34f49dd0f40c80b3acf7dd98acde7c9598ae85d38513a4bf81b3533431c"
+      },
+      "independentReview": {
+        "path": "golden-independent-audits/rhino7-generation-review.json",
+        "rootKey": "versionArtifactRoot",
+        "sha256": "3863b82909360a3955939cebb360dcdbc2469bde52acd5b46ae26e3cfa31ddea"
+      }
+    },
+    "rhino8": {
+      "status": "passed",
+      "replayed": 8,
+      "matching": 8,
+      "differences": 0,
+      "aggregate": {
+        "path": "golden-comparison-rhino8.json",
+        "rootKey": "versionArtifactRoot",
+        "sha256": "23dfddd1ba4af5cebcc93950573774a07e359db6294a69248fd7e8260c028577"
+      },
+      "independentReview": {
+        "path": "golden-independent-audits/rhino8-generation-review.json",
+        "rootKey": "versionArtifactRoot",
+        "sha256": "8186b30c26d0d826a1196d40386aafb35aa3081df707332ea1413922d0a63103"
+      }
+    },
+    "finalDualGenerationAudit": {
+      "path": "golden-independent-audits/dual-generation-candidate-golden-audit.json",
+      "rootKey": "versionArtifactRoot",
+      "sha256": "9dc3aeaebe60ddc4e920019f9a31c7302fca4f538de4db3213324b38c77b0dfe"
+    },
+    "finalCaptureManifest": {
+      "path": "golden-independent-audits/dual-generation-candidate-golden-audit.json",
+      "rootKey": "versionArtifactRoot",
+      "sha256": "9dc3aeaebe60ddc4e920019f9a31c7302fca4f538de4db3213324b38c77b0dfe",
+      "inventoryPointer": "/files",
+      "fileCount": 1400
+    },
+    "overallPassed": true,
+    "requiredCompletionEvidence": [
+      "Exactly eight independently captured new requests per Rhino generation against this candidate SHA; all eight original comparator outcomes match.",
+      "Fresh request, lease, submitted RunId and first-hop RequestId identities are disjoint from the old recording; complete request/report fidelity and runtime/source lineage remain verified.",
+      "Real Busy terminal refusal precedes normal owner release; Changed uses a real minted handle whose component-identity t segment is replaced with deadbeef, with all other handle segments preserved, and remaps the request target to kind Grasshopper with no explicit document/component selectors; real termination fences and final zero lease/depth are audited.",
+      "Both wrappers fully exited and final dual-generation raw evidence/identity audit is complete; immutable capture manifest and checksums are recorded."
+    ],
+    "actualCounts": {
+      "generations": 2,
+      "skillSamples": 16,
+      "archivedOriginalFiles": 402,
+      "originalRawFrames": 96,
+      "submittedRunIds": 32,
+      "firstHopRequestIds": 48,
+      "bridgeRequestIds": 16,
+      "bridgeLeaseIds": 16,
+      "uniqueCrossDomainNewIds": 112,
+      "originalExcludedIds": 112,
+      "newReadinessExcludedIds": 6,
+      "captureDirectoryFilesIncludingWrapperArchiveComparisonAndRaw": 770
+    }
+  },
+  "promotion": {
+    "status": "applied-to-working-tree",
+    "repositoryBaselineSha256ObservedAtDraft": "bfd99333d9ae4dcad86a5c58258480458578d772192aa3870d72760075031a58",
+    "appliedCandidateSha256": "cd7294c38b89425fc5e4d8aa0d7580b2b9eec6e07b17dd3e6ce760db6df62d45",
+    "appliedUtc": "2026-09-06T03:18:35.016255+00:00",
+    "recordingCommit": null,
+    "targetedRepositoryTests": {
+      "status": "passed",
+      "filter": "FullyQualifiedName~AiMo.Router.Tests.RouterGoldenOutputTests",
+      "resultArtifact": {
+        "path": "golden-output-after-promotion/result.json",
+        "rootKey": "controllerArtifactRoot",
+        "sha256": "84e3f93782ae50f1515b2c303280a7a577d3a7a2353827d0494829fc254092be"
+      },
+      "passed": 29,
+      "skipped": 0,
+      "failed": 0,
+      "trxSha256": "3cfbf9b76d3a2f620cffd2ee93d87d3d5d11132148b9890c69d2af92c257cf3b"
+    },
+    "finalizedUtc": "2026-09-06T03:21:26.243962+00:00",
+    "applicationRecord": {
+      "path": "repository-baseline-promotion.json",
+      "rootKey": "controllerArtifactRoot",
+      "sha256": "bdc67463d44d1c3a97d507ba0790af5460f7702b2fd508c99ecdfb1bb9ca1561"
+    }
+  },
+  "sourceDraftVerification": {
+    "scope": "Read-only local provenance checks only; no tests, remote calls, captures, baseline promotion or mutation of frozen sources.",
+    "recordedRequestReportMappingsChecked": 8,
+    "retainedComposerSubtreeEqualitiesChecked": 4,
+    "originalArtifactBaselineSha256Rewritten": false,
+    "full492FileInventoryCopiedIntoSidecar": false
+  },
+  "finalVerification": {
+    "allReferencedFinalInventoryFilesRehashed": 1400,
+    "sourceDraftSha256": "0b2084f30375ec5bd79dfeeb208a06361beea7cd263cd14a3aabe412cccbd99f",
+    "originalWindowsDiagnosticResultPreserved": "1 Failed / 0 skipped against original baseline, not reclassified",
+    "originalLiveFactExecuted": false,
+    "productSourceUnchangedByRecording": true,
+    "commitPerformed": false
+  }
+}

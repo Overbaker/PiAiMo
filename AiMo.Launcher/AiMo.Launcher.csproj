@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>AiMo.Launcher</AssemblyName>
+    <RootNamespace>AiMo.Launcher</RootNamespace>
+    <ApplicationIcon>Aimo.ico</ApplicationIcon>
+    <!-- 与其它工程一致：产物集中到仓库根的 AiMoOutput，而不是各自的 bin。
+         注意用 MSBuildThisFileDirectory 而不是 $(SolutionDir)：后者只在经 .sln 构建时有定义，
+         单独构建本工程时会解析成**项目目录**，产物落到 AiMo.Launcher\AiMoOutput\ 而没人去那儿找，
+         **且构建照样报 0 错误**。这个坑在 AiMo.Rhino 上真踩过一次，改动看起来完全无效。 -->
+    <OutputPath>$(MSBuildThisFileDirectory)..\AiMoOutput\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <!-- 🔴 **任何 PackageReference 都必须 ExcludeAssets="runtime"。**
+       本工程的产物落在 AiMoOutput\ 根目录，与两个宿主插件同级（M5 起是 AiMo.Rhino.rhp / AiMo.Grasshopper.gha），
+       任何第三方程序集都会落在插件旁边。而进 Rhino 进程的包必须等于宿主自带版本
+       （Newtonsoft 13.0.3）——同名不同版本互相覆盖过一次，症状是装载即 MissingMethodException。
+
+       ⚠️ 只写「不加 PackageReference」是**不够**的，这一条是 2026-08-20 真机构建撞出来的：
+       本工程是 WinExe，MSBuild 会把**传递依赖**的运行时资产一并复制出来，
+       于是 AiMo.Common 直接引用的 Newtonsoft.Json 照样落到了插件旁边。
+       所以这里显式把它的 runtime 资产排掉：启动器只用 RouterLaunch*/ControlPipeNames，
+       走不到任何 JSON 路径，不需要在自己身边放一份。
+       由 LauncherProjectGuardTests 钉死「没有任何包贡献 runtime 资产」。 -->
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" ExcludeAssets="runtime" />
+    <ProjectReference Include="..\AiMo.Common\AiMo.Common.csproj" />
+    <Resource Include="Aimo.ico" />
+  </ItemGroup>
+
+</Project>

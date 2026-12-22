@@ -1,0 +1,110 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	
+  <PropertyGroup>
+    <TargetFrameworks>net48;net8.0-windows</TargetFrameworks>
+    <!-- 不设则 net48 会被 SDK 默认降到 C# 7.3。 -->
+    <LangVersion>latest</LangVersion>
+    <!-- PrinterForm / 组件右键菜单用 WinForms;SDK 从 WindowsDesktop 换成 Microsoft.NET.Sdk 后需显式开启 -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <Version>1.0</Version>
+    <Title>AiMo.Grasshopper</Title>
+    <Description>Description of AiMo.Grasshopper</Description>
+    <TargetExt>.gha</TargetExt>
+    <!-- 显式指定：默认取工程名，而工程名要到 M5 的目录改名那一步才动。 -->
+    <AssemblyName>AiMo.Grasshopper</AssemblyName>
+    <Configurations>Debug;Release;DebugGH</Configurations>
+    <!-- 用 MSBuildThisFileDirectory 而不是 $(SolutionDir)：后者只在经 .sln 构建时有定义，
+         单独构建本工程时解析成**项目目录**，产物落到 AiMo.Grasshopper\AiMoOutput\ 而没人去那儿找，
+         **且构建照样报 0 错误**。2026-08-30 交叉构建 Windows apphost 时又踩了一次。 -->
+    <!-- 双产物目录:两个 TFM 必须分开落盘,理由同 AiMo.Rhino.csproj。 -->
+    <OutputPath Condition="'$(TargetFramework)' == 'net48'">$(MSBuildThisFileDirectory)..\AiMoOutput\net48\</OutputPath>
+    <OutputPath Condition="'$(TargetFramework)' == 'net8.0-windows'">$(MSBuildThisFileDirectory)..\AiMoOutput\net8\</OutputPath>
+    <!-- 🔴 `AppendTargetFrameworkToOutputPath=false` **同时也去掉了中间目录的 TFM 层**,
+         于是两个 TFM 共用 obj\$(Configuration)\ —— net48 会读到 net8 生成的 AssemblyInfo.cs
+         并以 CS0234(TargetPlatformAttribute 不存在)炸掉，反之亦然。
+         症状与产物冲突同类:顺序相关、清过 obj 就消失，因此极易被"再构建一次就好了"掩盖。
+         这里把中间目录显式按 TFM 分开;最终产物目录仍由上面的 OutputPath 条件决定。 -->
+    <IntermediateOutputPath>obj\$(Configuration)\$(TargetFramework)\</IntermediateOutputPath>
+    <GenerateDependencyFile Condition="'$(TargetFramework)' == 'net48'">false</GenerateDependencyFile>
+	<!-- 禁止添加目标框架名称到输出路径 -->
+	<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+	<!-- 禁止添加运行时标识符到输出路径 -->
+	<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
+  </PropertyGroup>
+	
+  
+  <ItemGroup>
+    <!-- 钉死版本：浮动版本会拉到比安装的 Rhino 更新的 SDK，
+         插件于是引用了宿主提供不了的 RhinoCommon 版本（CS1705，2026-07-26 e2e 实测）。
+         按“构建对最低支持的 Rhino 8”的惯例钉到 8.0 GA，任何 8.x 宿主均可加载。 -->
+    <PackageReference Include="Grasshopper" Version="8.0.23304.9001" IncludeAssets="compile;build" Condition="'$(TargetFramework)' == 'net8.0-windows'" />
+    <!-- net48 目标构建对 Rhino 7 / GH 1.0；7.38 是 windows-test-host 上装的那个 SR。 -->
+    <PackageReference Include="Grasshopper" Version="7.38.24338.17001" IncludeAssets="compile;build" Condition="'$(TargetFramework)' == 'net48'" />
+    <!-- 只有 net8 需要，理由见 AiMo.Rhino.csproj 与 AiMo.Core/Pipeline/ControlPipeServerBase.cs。 -->
+    <PackageReference Include="System.IO.Pipes.AccessControl" Version="5.0.0" Condition="'$(TargetFramework)' == 'net8.0-windows'" />
+    <PackageReference Include="System.Resources.Extensions" Version="8.0.0" />
+  </ItemGroup>
+  
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  
+  <ItemGroup>
+    <ProjectReference Include="..\AiMo.Common\AiMo.Common.csproj" />
+    <ProjectReference Include="..\AiMo.Canvas\AiMo.Canvas.csproj" />
+    <ProjectReference Include="..\AiMo.Operations\AiMo.Operations.csproj" />
+    <ProjectReference Include="..\AiMo.Host.Runtime\AiMo.Host.Runtime.csproj" />
+    <ProjectReference Include="..\AiMo.Core\AiMo.Core.csproj" />
+  </ItemGroup>
+  
+  <!--
+    DebugGH:把 .gha 放到一个固定位置供 GH 调试挂载。
+
+    两处随双目标/契约层拆分而必须改动的地方:
+    ① **目的地按 TFM 分开** —— 否则两个 TFM 都写 bin\Debug\AiMo.Grasshopper.gha,与 4.5 是同一个坑
+       (构建成功、产物只剩一份、谁最后写完谁赢)。
+    ② **不能只拷 .gha** —— 契约层已从一个程序集拆成四个,再加宿主共享核 AiMo.Core。
+       只拷 .gha 的话 GH 在装载期解析不到它们,症状是"插件坏了"而不是"少拷了文件"。
+  -->
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent" Condition="'$(ConfigurationName)' == 'DebugGH'">
+    <PropertyGroup>
+      <DebugGhDrop>$(ProjectDir)bin\Debug\$(TargetFramework)\</DebugGhDrop>
+    </PropertyGroup>
+    <ItemGroup>
+      <DebugGhPayload Include="$(TargetDir)AiMo.*.dll" />
+      <DebugGhPayload Include="$(TargetDir)AiMo.*.pdb" />
+    </ItemGroup>
+    <MakeDir Directories="$(DebugGhDrop)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(DebugGhDrop)AiMo.Grasshopper.gha" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(TargetDir)AiMo.Grasshopper.pdb" DestinationFiles="$(DebugGhDrop)AiMo.Grasshopper.pdb" SkipUnchangedFiles="true" Condition="Exists('$(TargetDir)AiMo.Grasshopper.pdb')" />
+    <Copy SourceFiles="@(DebugGhPayload)" DestinationFolder="$(DebugGhDrop)" SkipUnchangedFiles="true" />
+  </Target>
+  
+  <!--
+    这段是 Windows cmd 专用语法(%date:~0,4% 之类),在 Linux 上 sh 直接语法错,
+    于是**编译根本没开始** —— 插件的任何编译期验证都被迫上 Windows 才能做。
+    Version.cs 已入库,Release 时由这一步刷新时间戳;非 Windows 上跳过它,
+    用仓里那份即可。Windows 行为一字未变。
+  -->
+  <!-- 只在一个 TFM 上跑，理由见 AiMo.Rhino.csproj。 -->
+  <Target Name="PreBuild" BeforeTargets="PreBuildEvent" Condition="'$(OS)' == 'Windows_NT' AND '$(TargetFramework)' == 'net8.0-windows'">
+    <Exec Command="set time=%25date:~0,4%25.%25date:~5,2%25.%25date:~8,2%25.%25time:~0,2%25%25time:~3,2%25&#xD;&#xA;If $(ConfigurationName) == Release echo namespace $(RootNamespace) { internal class Version { internal const string version = &quot;%25time: =0%25&quot;; } }&gt; $(ProjectDir)Version.cs" />
+  </Target>
+
+</Project>

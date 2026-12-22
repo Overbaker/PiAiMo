@@ -1,0 +1,51 @@
+{
+  "scope": "independent-immutable-release-one-round",
+  "trials": 10,
+  "passed": 10,
+  "pairs": [
+    {
+      "caseId": "move",
+      "astraMs": 15421.179952000002,
+      "candidateMs": 3443.169771,
+      "speedup": 4.478774204479969,
+      "provider": "Together"
+    },
+    {
+      "caseId": "fold",
+      "astraMs": 16485.901835000004,
+      "candidateMs": 1582.8474229999993,
+      "speedup": 10.415344900239328,
+      "provider": "Together"
+    },
+    {
+      "caseId": "rename",
+      "astraMs": 17141.181241,
+      "candidateMs": 1125.6230520000026,
+      "speedup": 15.228171820525187,
+      "provider": "Together"
+    },
+    {
+      "caseId": "ask-move",
+      "astraMs": 17021.824500000002,
+      "candidateMs": 915.4300159999984,
+      "speedup": 18.594348232514186,
+      "provider": "Together"
+    },
+    {
+      "caseId": "protected-move",
+      "astraMs": 14640.373657000004,
+      "candidateMs": 1417.7214609999937,
+      "speedup": 10.326692555442714,
+      "provider": "Together"
+    }
+  ],
+  "pairedMedianSpeedup": 10.415344900239328,
+  "pairsBelowTenfold": 1,
+  "pooledSpeedup": 9.512367989683895,
+  "runtimeUnchanged": true,
+  "sourceCommit": "2adfe2a2b4fc8f9d9a2e602b913e7fdd42010b79",
+  "fullWorkspaceDistDigest": "d01048f31cf95b118f09a3a7c40d5854f2baac7100123d623f7aac01a1d1f741",
+  "mergedWithPriorRounds": false,
+  "mergeReason": "Earlier rounds only captured four artifact hashes, not full workspace/models.js. Four recorded artifacts match this release but complete historical identity cannot be reconstructed.",
+  "qualificationAccepted": false
+}

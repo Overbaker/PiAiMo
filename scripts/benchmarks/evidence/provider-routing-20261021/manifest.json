@@ -1,0 +1,20 @@
+{
+  "files": [
+    {
+      "path": "scripts/benchmarks/evidence/provider-routing-20261021/report.json",
+      "sha256": "7e58a51ffab0a03e1cf6c075b661c1cf59d204aa2d1dd7caa081d14fd4f9976c"
+    },
+    {
+      "path": "scripts/benchmarks/evidence/provider-routing-20261021/summary.json",
+      "sha256": "69462958c880ba07bbc1c43b888f7b2b0f797fc66fe6c3c1a9ced4fde8474ce2"
+    },
+    {
+      "path": "scripts/benchmark-canvas-provider-routing.ts",
+      "sha256": "d59335af0d432ff5f9cbc2a6862f04cc76968a5de269ee5c3c37b87247c7f241"
+    },
+    {
+      "path": "scripts/benchmarks/CANVAS-PROVIDER-ROUTING.md",
+      "sha256": "1bf6654ab56b79ae8083ebe3320d2ae31d923096b6b222f36d63e2b809fa80a5"
+    }
+  ]
+}

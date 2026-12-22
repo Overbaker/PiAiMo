@@ -1,0 +1,32 @@
+{
+  "files": [
+    {
+      "path": "scripts/benchmarks/evidence/canvas-e2e-latency-20261021/round-1.json",
+      "sha256": "424bf4f76b13d60c6abb7e757d22cda02c263dc52a4164f2944cf8c66e644776"
+    },
+    {
+      "path": "scripts/benchmarks/evidence/canvas-e2e-latency-20261021/round-2.json",
+      "sha256": "96a072ee213791b24215313008216c2240fa0c36aa3179305d679e1e80428967"
+    },
+    {
+      "path": "scripts/benchmarks/evidence/canvas-e2e-latency-20261021/round-3.json",
+      "sha256": "633cb0dc59e217b2485a8e99ccc691387160bb1bb6cf1135523bfb90c8d20ce5"
+    },
+    {
+      "path": "scripts/benchmarks/evidence/canvas-e2e-latency-20261021/runtime-write-window.json",
+      "sha256": "14fe383884f390f3510c7b36f9ddf8000ce30cdfcd383f8c13b830f564281bac"
+    },
+    {
+      "path": "scripts/benchmarks/evidence/canvas-e2e-latency-20261021/summary.json",
+      "sha256": "19784ef0e2fffc5c30d4056af6fc88baa330eb5828499597218aa30ffe1b776f"
+    },
+    {
+      "path": "scripts/benchmark-canvas-end-to-end.mjs",
+      "sha256": "5a22edbe688f55e0bb489923502940c168eb19d048cee8ada10249f8ad706029"
+    },
+    {
+      "path": "scripts/benchmarks/CANVAS-END-TO-END-LATENCY.md",
+      "sha256": "203552173ba1a2fbb40433de0aea6eb7c287c98cd0e4818e905be335a5373bca"
+    }
+  ]
+}

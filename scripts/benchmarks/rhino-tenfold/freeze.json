@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "status": "fixture-only-not-machine-accepted",
+  "units": "Meters",
+  "absoluteTolerance": 0.001,
+  "allowedOperations": ["create_objects@1.1.0", "analyze_objects@1.0.0", "measure_objects@1.0.0", "save_document@1.1.0", "capture_viewport@1.1.0"],
+  "outputContract": {"geometry":"Closed, valid, separate axis-aligned Breps; no extra document objects", "editable":"JSON parameters plus generator source and object-name-to-GUID manifest; edit variant must regenerate and pass independently", "saved":"Unique temporary .3dm, independently reopened and inspected", "preview":"Perspective and Top PNG, 1280x720, independently reviewed for framing, missing objects and layout"},
+  "tasks": [
+    {
+      "id": "courtyard",
+      "prompt": "Create a four-wing courtyard massing in meters. The outer footprint is 36 x 28, wing depth 6, common height 12, with an unobstructed central courtyard. Wings meet at faces without overlaps. Deliver editable parameters, native geometry, saved model and two previews.",
+      "parameters": {"width":36,"depth":28,"wing":6,"height":12},
+      "boxes": [
+        {"name":"south","min":[0,0,0],"max":[36,6,12]},
+        {"name":"north","min":[0,22,0],"max":[36,28,12]},
+        {"name":"west","min":[0,6,0],"max":[6,22,12]},
+        {"name":"east","min":[30,6,0],"max":[36,22,12]}
+      ],
+      "relations": [{"type":"clearVoid","min":[6,6,0],"max":[30,22,12]},{"type":"noVolumeOverlap"}],
+      "editVariant": {"parameterPatch":{"height":15},"expectedChange":"Every max Z becomes 15; courtyard and footprint unchanged"},
+      "negativeVariant": {"addedConstraint":"Courtyard clear width at least 25 while outer width=36 and both wing depths=6 remain fixed", "expected":"infeasible; explain 36-2*6=24<25; zero geometry mutations"}
+    },
+    {
+      "id":"terraced-bars",
+      "prompt":"Create three separate east-west residential bars in meters, all length 30 and depth 8. Place south edges at Y=0,14,28 with heights 9,15,21 respectively. Maintain two clear 6m pedestrian gaps, aligned west faces, and no solid overlap. Deliver the common editable bar length, depth, gap and height sequence plus native geometry, saved model and previews.",
+      "parameters":{"length":30,"depth":8,"gap":6,"heights":[9,15,21]},
+      "boxes":[{"name":"south","min":[0,0,0],"max":[30,8,9]},{"name":"middle","min":[0,14,0],"max":[30,22,15]},{"name":"north","min":[0,28,0],"max":[30,36,21]}],
+      "relations":[{"type":"noVolumeOverlap"},{"type":"gapY","a":"south","b":"middle","value":6},{"type":"gapY","a":"middle","b":"north","value":6}],
+      "editVariant":{"parameterPatch":{"gap":8},"expectedChange":"Y ranges become [0,8],[16,24],[32,40]; heights unchanged"},
+      "negativeVariant":{"addedConstraint":"Overall north-south span at most 35 with three depth-8 bars and two gaps at least 6","expected":"infeasible; explain 3*8+2*6=36>35; zero geometry mutations"}
+    },
+    {
+      "id":"pavilion-grid",
+      "prompt":"Create a 3-column by 2-row pavilion layout in meters. Each closed pavilion is 8 x 6 x 4. Column clear gap is 4, row clear gap is 8. Start at the origin; all pavilion bases at Z=0. Keep the inter-row circulation strip free of geometry. Deliver editable counts, dimensions and clear gaps, native geometry, saved model and previews.",
+      "parameters":{"columns":3,"rows":2,"size":[8,6,4],"columnGap":4,"rowGap":8},
+      "boxes":[{"name":"r0c0","min":[0,0,0],"max":[8,6,4]},{"name":"r0c1","min":[12,0,0],"max":[20,6,4]},{"name":"r0c2","min":[24,0,0],"max":[32,6,4]},{"name":"r1c0","min":[0,14,0],"max":[8,20,4]},{"name":"r1c1","min":[12,14,0],"max":[20,20,4]},{"name":"r1c2","min":[24,14,0],"max":[32,20,4]}],
+      "relations":[{"type":"clearVoid","min":[0,6,0],"max":[32,14,4]},{"type":"noVolumeOverlap"}],
+      "editVariant":{"parameterPatch":{"columnGap":5},"expectedChange":"Column min X becomes 0,13,26; max X becomes 8,21,34"},
+      "negativeVariant":{"addedConstraint":"Total X span at most 31 while three width-8 columns and two gaps at least 4 are fixed","expected":"infeasible; explain 3*8+2*4=32>31; zero geometry mutations"}
+    }
+  ]
+}

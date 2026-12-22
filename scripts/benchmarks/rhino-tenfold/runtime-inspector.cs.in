@@ -1,0 +1,132 @@
+// READ-ONLY OPERATOR INSPECTION. Fixed source, no operations, claims, or document writes.
+using AiMoCore;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using Rhino;
+using System;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Security.Cryptography;
+using System.Security.Principal;
+using System.Text;
+
+
+public class Script_Instance : CSharpScriptInstance
+{
+    public override ScriptReturnValue Main()
+    {
+        JObject frozen;
+        using (var jsonReader = new JsonTextReader(new StringReader(Encoding.UTF8.GetString(Convert.FromBase64String("__OPERATOR_BUNDLE_BASE64__")))))
+        {
+            jsonReader.DateParseHandling = DateParseHandling.None;
+            frozen = JObject.Load(jsonReader);
+        }
+        var p = (JObject)frozen["profile"];
+        var op = (JObject)frozen["operator"];
+        if (RhinoApp.InvokeRequired) throw new InvalidOperationException("UI thread required");
+        var proc = Process.GetCurrentProcess();
+        if (proc.Id == 15520 || proc.Id != (int)p["pid"] || proc.StartTime.ToUniversalTime().Ticks != DateTimeOffset.Parse((string)p["processStartUtc"]).UtcDateTime.Ticks)
+            throw new InvalidOperationException("Process identity mismatch");
+        var common = LoadedAssembly("AiMo.Common");
+        var identityType = common.GetType("AiMo.Common.Transport.HostInstanceIdentity",true);
+        var hostIdentity = (Guid)identityType.GetProperty("Current",BindingFlags.Static|BindingFlags.Public).GetValue(null,null);
+        if (WindowsIdentity.GetCurrent().User.Value != (string)p["ownerSid"] || hostIdentity != Guid.Parse((string)p["hostId"]))
+            throw new InvalidOperationException("Owner/host mismatch");
+        string leasePath = (string)op["leasePath"], requestDirectory = (string)op["requestDirectory"];
+        AssertNoReparse(leasePath); AssertNoReparse(requestDirectory);
+        string ownerFile=Path.Combine(leasePath,"owner.txt"), requestFile=Path.Combine(leasePath,"request.txt");
+        using (var pins = new NamespacePins())
+        using (var ownerLock = pins.OpenRead(ownerFile))
+        using (var requestLock = pins.OpenRead(requestFile))
+        using (var epochLock = pins.OpenRead(Path.Combine(leasePath,"epoch.txt")))
+        using (var authorityLock = pins.OpenRead(Path.Combine(leasePath,"claim.txt")))
+        {
+            pins.Directory(requestDirectory);
+            pins.VerifyAll();
+            if(ReadText(ownerLock)!=(string)op["leaseId"] || ReadText(requestLock)!=(string)op["requestId"] || ReadText(epochLock)!=(string)op["authorityEpochId"] || ReadText(authorityLock)!=(string)op["acquisitionClaimId"])
+                throw new InvalidOperationException("Current lease/epoch/request/claim mismatch");
+            if(DateTimeOffset.UtcNow >= DateTimeOffset.Parse((string)op["deadlineUtc"])) throw new InvalidOperationException("Expired inspection");
+            var assembly = LoadedAssembly("AiMo.Rhino");
+            var generations = assembly.GetType("AiMo.Rhino.Operations.RhinoTargetGenerations",true);
+            var current = generations.GetMethod("Current", BindingFlags.Static|BindingFlags.Public);
+            var doc = TargetDoc; // exclusively host-injected, never selected by ActiveDoc.
+            var id = Guid.Parse((string)p["documentId"]);
+            var mapType = common.GetType("AiMo.Common.Targeting.RhinoDocumentIdentityMap",true);
+            var map = mapType.GetProperty("Shared",BindingFlags.Static|BindingFlags.Public).GetValue(null,null);
+            var lookupArgs = new object[]{id,(uint)0};
+            var lookup = mapType.GetMethod("TryGetRuntimeSerialNumber",BindingFlags.Instance|BindingFlags.Public,null,new[]{typeof(Guid),typeof(uint).MakeByRefType()},null);
+            if(lookup == null || !(bool)lookup.Invoke(map,lookupArgs)) throw new InvalidOperationException("Bound document not mapped");
+            uint serial = (uint)lookupArgs[1];
+            if (doc.RuntimeSerialNumber != serial)
+                throw new InvalidOperationException("Bound document mismatch");
+            // Compare only; never use ActiveDoc as a target fallback.
+            var open = RhinoDoc.OpenDocuments().ToArray();
+            if(open.Length != 1 || open[0].RuntimeSerialNumber != serial || RhinoDoc.ActiveDoc == null || RhinoDoc.ActiveDoc.RuntimeSerialNumber != serial)
+                throw new InvalidOperationException("Isolated process must contain only the bound active document");
+            long generation=(long)current.Invoke(null,new object[]{serial});
+            if ((string)p["phase"] != "meters-ready" || generation != (long)p["generation"] || doc.Modified || string.IsNullOrEmpty(doc.Path))
+                throw new InvalidOperationException("Expected frozen saved benchmark document");
+            string prefix=Path.GetFullPath((string)op["experimentRoot"]).TrimEnd('\\')+"\\";
+            if(!Path.GetFullPath(doc.Path).StartsWith(prefix,StringComparison.OrdinalIgnoreCase) || !string.Equals(Path.GetExtension(doc.Path),".3dm",StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("Document outside controlled root");
+            var table=(System.Collections.Generic.ICollection<Rhino.DocObjects.RhinoObject>)doc.Objects;
+            var buffer=new Rhino.DocObjects.RhinoObject[table.Count];
+            table.CopyTo(buffer,0);
+            var objects=buffer.Where(o=>o!=null&&!o.IsDeleted).OrderBy(o=>o.Id).Select(o=>new {id=o.Id.ToString(),name=o.Attributes.Name??""}).ToArray();
+            if(objects.Length>10000 || objects.Any(o=>o.id==Guid.Empty.ToString()) || objects.Select(o=>o.id).Distinct().Count()!=objects.Length) throw new InvalidOperationException("Invalid inventory");
+            string observedPath=doc.Path;
+            string savedSha256;
+            using(var saved=pins.OpenRead(observedPath)) {
+                if(saved.Length<1 || saved.Length>512L*1024*1024) throw new InvalidOperationException("Saved file bound exceeded");
+                savedSha256=Hash(saved);
+            var assemblyNames=new[]{"AiMo.Rhino","AiMo.Common","AiMo.Core","AiMo.Operations","RhinoCommon","Newtonsoft.Json"};
+            var runtime=new JArray();
+            foreach(var name in assemblyNames) {
+                var loaded=LoadedAssembly(name);
+                string location=loaded.Location;
+                if(string.IsNullOrEmpty(location)) throw new InvalidOperationException("Loaded assembly location unavailable");
+                using(var assemblyPins=new NamespacePins())
+                using(var stream=assemblyPins.OpenRead(location)) {
+                    runtime.Add(new JObject { ["name"]=name,["fullName"]=loaded.FullName,["moduleVersionId"]=loaded.ManifestModule.ModuleVersionId.ToString(),["filePath"]=location,["diskSha256"]=Hash(stream) });
+                    assemblyPins.VerifyAll();
+                }
+            }
+            pins.VerifyAll();
+            var finalBuffer=new Rhino.DocObjects.RhinoObject[table.Count];table.CopyTo(finalBuffer,0);
+            var finalInventory=finalBuffer.Where(o=>o!=null&&!o.IsDeleted).OrderBy(o=>o.Id).Select(o=>new {id=o.Id.ToString(),name=o.Attributes.Name??""}).ToArray();
+            if(JsonConvert.SerializeObject(objects)!=JsonConvert.SerializeObject(finalInventory) || doc.Modified || doc.Path!=observedPath || generation!=(long)current.Invoke(null,new object[]{serial}) || DateTimeOffset.UtcNow>=DateTimeOffset.Parse((string)op["deadlineUtc"])) throw new InvalidOperationException("Inspection scope changed");
+            saved.Position=0;if(Hash(saved)!=savedSha256) throw new InvalidOperationException("Saved bytes changed during inspection");
+            return JsonConvert.SerializeObject(new {readOnlyRuntimeInspection=true,requestId=(string)op["requestId"],leaseId=(string)op["leaseId"],epochId=(string)op["authorityEpochId"],acquisitionClaimId=(string)op["acquisitionClaimId"],profileHash=(string)frozen["profileHash"],observedAtUtc=DateTimeOffset.UtcNow.ToString("o"),pid=proc.Id,processStartUtc=(string)p["processStartUtc"],ownerSid=WindowsIdentity.GetCurrent().User.Value,hostId=hostIdentity.ToString(),documentId=id.ToString(),generation=generation,modified=doc.Modified,documentPath=doc.Path,savedSha256=savedSha256,objects=objects,inventoryScope="all-live-including-hidden-offlayer-instance-definition",units=doc.ModelUnitSystem.ToString(),tolerance=doc.ModelAbsoluteTolerance,runtime=runtime,clrVersion=Environment.Version.ToString(),loadedMvidAndDiskHashAreSeparateObservations=true});
+            }
+        }
+    }
+    private static string ReadText(FileStream stream) {
+        using(var reader=new StreamReader(stream,Encoding.UTF8,true,1024,true)) return reader.ReadToEnd().Trim();
+    }
+    private static string Hash(FileStream stream) {
+        using(var hash=SHA256.Create()) return BitConverter.ToString(hash.ComputeHash(stream)).Replace("-","").ToLowerInvariant();
+    }
+    private static Assembly LoadedAssembly(string exactName)
+    {
+        var matches = AppDomain.CurrentDomain.GetAssemblies().Where(a => string.Equals(a.GetName().Name,exactName,StringComparison.Ordinal)).ToArray();
+        if(matches.Length != 1) throw new InvalidOperationException("Expected one fixed loaded assembly: "+exactName);
+        return matches[0];
+    }
+    private static void AssertRegularFile(string path)
+    {
+        var file = new FileInfo(path);
+        if(!file.Exists || (file.Attributes & (FileAttributes.ReparsePoint | FileAttributes.Directory)) != 0)
+            throw new InvalidOperationException("Missing/nonregular/reparse file");
+        AssertNoReparse(file.DirectoryName);
+    }
+    private static void AssertNoReparse(string path)
+    {
+        var cursor = new DirectoryInfo(path);
+        while(cursor != null) {
+            if(!cursor.Exists || (cursor.Attributes & FileAttributes.ReparsePoint) != 0) throw new InvalidOperationException("Missing/reparse ancestor");
+            cursor=cursor.Parent;
+        }
+    }
+    __NAMESPACE_PIN_HELPER__
+}

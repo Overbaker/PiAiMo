@@ -1,0 +1,4376 @@
+{
+  "provenance": "Captured from unmodified server/parser/UI before shared grouping extraction.",
+  "sourceHashes": {
+    "packages/contracts/src/browser.ts": "f528a3feafe5892917813fd02b837746b349dd99ffaa366b85d0d4c0654c3197",
+    "packages/contracts/src/web.ts": "1a8a72e3850b8c9b251c73cc0a21cecaf684d1e7beb3855a4df0d7423cc05c31",
+    "apps/cloud/src/canvas/agent-edits.ts": "9f882681f07f99d1c0718aae17eeb70f4eea95c4e32a966599f1b49ad2b4728f",
+    "apps/cloud/src/canvas/fast-planner.ts": "7f1857575e4aa13ccaeca7ae95927eef20c71f37480f3babfce6760321b6508d",
+    "apps/web/src/design-canvas/group-model.ts": "309a3c06e6f73a2eb70aa5586e2d07139ddeec4f79be985afdcdccce0fa832e9",
+    "openspec/changes/aimo-task-latency-and-recall/specs/task-service-performance/spec.md": "f1cf22dab077b80360c416324f1de42bb46c2f4db7d99a8252ebc4f952cdfb60",
+    "openspec/changes/aimo-task-latency-and-recall/tasks.md": "d372b752d6172e8a9fb1ac406ddf2f07169ed633430e385b758e06063077a325"
+  },
+  "rows": [
+    {
+      "id": "matrix-0",
+      "server": {
+        "status": "translated",
+        "digest": "15961eafbe9d17c0c791e779850fab9017af5a7cc4fc8cb13c15c319cf30b24e"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-1",
+      "server": {
+        "status": "translated",
+        "digest": "c47d9ef62435649cefadc19cce974828af64ddf99d4ca28a56b1783046f13950"
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-2",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-3",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-4",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-5",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-6",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Locked cards cannot be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-7",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Locked cards cannot be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-8",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-9",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-10",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Locked cards cannot be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-11",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Locked cards cannot be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-12",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Locked cards cannot be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-13",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Locked cards cannot be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-14",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-15",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-16",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Locked cards cannot be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-17",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Locked cards cannot be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-18",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Locked cards cannot be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-19",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Locked cards cannot be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-20",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-21",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-22",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Locked cards cannot be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-23",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Locked cards cannot be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-24",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-25",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-26",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-27",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-28",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-29",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-30",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-31",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-32",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-33",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-34",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-35",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-36",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-37",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-38",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-39",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-40",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-41",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-42",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-43",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-44",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-45",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-46",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-47",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-48",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-49",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-50",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-51",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-52",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-53",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-54",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-55",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-56",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-57",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-58",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-59",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-60",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-61",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-62",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-63",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-64",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-65",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-66",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-67",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-68",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-69",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-70",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-71",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-72",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-73",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-74",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-75",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-76",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-77",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-78",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-79",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-80",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-81",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-82",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-83",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-84",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-85",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-86",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-87",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-88",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-89",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-90",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-91",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-92",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-93",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-94",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-95",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-96",
+      "server": {
+        "status": "translated",
+        "digest": "01b021c007cf9288339845cf5775622987c101d98ca354cbd908a18b3ceb0711"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-97",
+      "server": {
+        "status": "translated",
+        "digest": "113a08e55042a612fcae9ba57d32504d7e248c364157c15ce042b102196b9705"
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-98",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-99",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-100",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-101",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-102",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Locked cards cannot be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-103",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Locked cards cannot be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-104",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-105",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-106",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Locked cards cannot be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-107",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Locked cards cannot be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-108",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Locked cards cannot be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-109",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Locked cards cannot be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-110",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-111",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-112",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Locked cards cannot be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-113",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Locked cards cannot be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-114",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Locked cards cannot be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-115",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Locked cards cannot be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-116",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-117",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-118",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Locked cards cannot be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-119",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Locked cards cannot be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-120",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-121",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-122",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-123",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-124",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-125",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-126",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-127",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-128",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-129",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-130",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-131",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-132",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-133",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-134",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-135",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-136",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-137",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-138",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-139",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-140",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-141",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-142",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-143",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-144",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-145",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-146",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-147",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-148",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-149",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-150",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-151",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-152",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-153",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-154",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-155",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-156",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-157",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-158",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-159",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-160",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-161",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-162",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-163",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-164",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-165",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-166",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-167",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-168",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-169",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-170",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-171",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-172",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-173",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-174",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-175",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-176",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-177",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-178",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-179",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-180",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-181",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-182",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-183",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-184",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-185",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-186",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-187",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-188",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-189",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-190",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-191",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-192",
+      "server": {
+        "status": "translated",
+        "digest": "55c0cd5fc02ba42d805f56811958e7057199c355a05b5e6dbd3ab530e10f15de"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-193",
+      "server": {
+        "status": "translated",
+        "digest": "e48d2e251baf5feb07a6e55cb17b785f8188adb1e39d3a939b839798d573d0b9"
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-194",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-195",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-196",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-197",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-198",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Locked cards cannot be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-199",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Locked cards cannot be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-200",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-201",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-202",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Locked cards cannot be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-203",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Locked cards cannot be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-204",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Locked cards cannot be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-205",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Locked cards cannot be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-206",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-207",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-208",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Locked cards cannot be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-209",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Locked cards cannot be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-210",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Locked cards cannot be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-211",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "b",
+          "a"
+        ],
+        "disabledReason": "Locked cards cannot be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_group"
+      }
+    },
+    {
+      "id": "matrix-212",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "A group needs at least two members."
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "matrix-213",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a"
+        ],
+        "disabledReason": "Select at least two cards that can be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-214",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: missing"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Locked cards cannot be grouped.",
+        "skipped": [
+          "missing"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "matrix-215",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Supply unique placement ids in targets (at most 150)."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Locked cards cannot be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "invalid_answer"
+      }
+    },
+    {
+      "id": "local-nested",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: draft-visible"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "draft-visible"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "local-mixed",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: draft-visible"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "draft-visible"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "local-stale-container",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: draft-visible"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "draft-visible"
+        ]
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "local-locked",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "target_unknown: draft-visible"
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "draft-visible"
+        ],
+        "disabledReason": "Locked cards cannot be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "unknown_target"
+      }
+    },
+    {
+      "id": "limit",
+      "server": {
+        "status": "error",
+        "name": "ContractValidationError",
+        "code": "invalid_contract",
+        "message": "Invalid CanvasTaskAreaUpdate."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "The task area has reached its card limit. A group cannot be added."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "incomplete_or_ineligible_snapshot"
+      }
+    },
+    {
+      "id": "limit-before-locked",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Locked cards cannot be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "incomplete_or_ineligible_snapshot"
+      }
+    },
+    {
+      "id": "limit-before-parent",
+      "server": {
+        "status": "error",
+        "name": "Error",
+        "message": "Group members must be unlocked and in the same container."
+      },
+      "ui": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "disabledReason": "Only cards on the same level can be grouped."
+      },
+      "planner": {
+        "status": "defer",
+        "reason": "incomplete_or_ineligible_snapshot"
+      }
+    }
+  ]
+}

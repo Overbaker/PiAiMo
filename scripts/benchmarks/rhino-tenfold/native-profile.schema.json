@@ -1,0 +1,89 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Operator-only frozen native benchmark profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "pid",
+    "processStartUtc",
+    "ownerSid",
+    "hostId",
+    "documentId",
+    "generation",
+    "clientPath",
+    "clientSha256",
+    "nodePath",
+    "nodeSha256",
+    "ownedOutputRoot",
+    "templatePath",
+    "templateSha256",
+    "phase"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "pid": {
+      "type": "integer",
+      "minimum": 1,
+      "not": {
+        "const": 15520
+      }
+    },
+    "processStartUtc": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ownerSid": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hostId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "documentId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "clientPath": {
+      "type": "string",
+      "minLength": 1
+    },
+    "clientSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "nodePath": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nodeSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "ownedOutputRoot": {
+      "type": "string",
+      "minLength": 1
+    },
+    "templatePath": {
+      "type": "string",
+      "minLength": 1
+    },
+    "templateSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "phase": {
+      "enum": [
+        "initial-empty-mm",
+        "meters-ready"
+      ]
+    }
+  }
+}

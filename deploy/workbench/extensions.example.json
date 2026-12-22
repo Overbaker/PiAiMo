@@ -1,0 +1,76 @@
+{
+  "installed": [
+    {
+      "package": "@aimo/ext-aimo-core",
+      "version": "0.1.0",
+      "manifest": {
+        "name": "aimo-core",
+        "version": "0.1.0",
+        "order": 0
+      }
+    },
+    {
+      "package": "@aimo/ext-aimo-knowledge",
+      "version": "0.1.0",
+      "manifest": {
+        "name": "aimo-knowledge",
+        "version": "0.1.0",
+        "order": 10,
+        "dependsOn": [
+          "aimo-core"
+        ]
+      }
+    },
+    {
+      "package": "@aimo/ext-aimo-experience",
+      "version": "0.1.0",
+      "manifest": {
+        "name": "aimo-experience",
+        "version": "0.1.0",
+        "order": 20,
+        "dependsOn": [
+          "aimo-core"
+        ]
+      }
+    },
+    {
+      "package": "@aimo/ext-aimo-advisory-sidecar",
+      "version": "0.1.0",
+      "manifest": {
+        "name": "advisory-sidecar",
+        "version": "0.1.0",
+        "order": 40,
+        "dependsOn": [
+          "aimo-core"
+        ]
+      }
+    },
+    {
+      "package": "@aimo/ext-aimo-workers",
+      "version": "0.1.0",
+      "manifest": {
+        "name": "workers",
+        "version": "0.1.0",
+        "order": 30,
+        "dependsOn": [
+          "aimo-core"
+        ]
+      }
+    },
+    {
+      "package": "@aimo/ext-aimo-design-workflows",
+      "version": "0.1.0",
+      "manifest": {
+        "name": "design-workflows",
+        "version": "0.1.0",
+        "order": 40,
+        "dependsOn": [
+          "aimo-core"
+        ]
+      }
+    }
+  ],
+  "defaultProfile": [
+    "aimo-core"
+  ]
+}

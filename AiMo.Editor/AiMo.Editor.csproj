@@ -1,0 +1,36 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>AiMo.Editor</RootNamespace>
+    <AssemblyName>AiMo.Editor</AssemblyName>
+    <StartupObject>AiMo.Editor.App</StartupObject>
+    <ApplicationIcon>Entrance\Aimo.ico</ApplicationIcon>
+    <Configurations>Debug;Release;DebugGH;DebugWithRhino</Configurations>
+    <!-- 用 MSBuildThisFileDirectory 而不是 $(SolutionDir)：后者只在经 .sln 构建时有定义，
+         单独构建本工程时解析成**项目目录**，产物落到 AiMo.Editor\AiMoOutput\ 而没人去那儿找，
+         **且构建照样报 0 错误**。2026-08-30 交叉构建 Windows apphost 时又踩了一次。 -->
+    <OutputPath>$(MSBuildThisFileDirectory)..\AiMoOutput\lib\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <IsPublishable>False</IsPublishable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="Entrance\Aimo.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="RoslynPad.Editor.Windows" Version="4.12.1">
+      <GeneratePathProperty>False</GeneratePathProperty>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="App.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AiMo.Common\AiMo.Common.csproj" />
+    <ProjectReference Include="..\AiMo.Compile\AiMo.Compile.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,30 @@
+{
+  "name": "@aimo/experience-memory",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.19.0" },
+  "exports": {
+    ".": { "types": "./dist/core/index.d.ts", "import": "./dist/core/index.js" },
+    "./core": { "types": "./dist/core/index.d.ts", "import": "./dist/core/index.js" },
+    "./contracts": { "types": "./dist/contracts/index.d.ts", "import": "./dist/contracts/index.js" },
+    "./runtime": { "types": "./dist/runtime/index.d.ts", "import": "./dist/runtime/index.js" },
+    "./sqlite": { "types": "./dist/sqlite/index.d.ts", "import": "./dist/sqlite/index.js" },
+    "./stdio": { "types": "./dist/stdio/index.d.ts", "import": "./dist/stdio/index.js" },
+    "./adapters": { "types": "./dist/adapters/index.d.ts", "import": "./dist/adapters/index.js" },
+    "./pi": { "types": "./dist/pi/index.d.ts", "import": "./dist/pi/index.js" },
+    "./knowledge": { "types": "./dist/knowledge/index.d.ts", "import": "./dist/knowledge/index.js" },
+    "./host": "./dist/host.js"
+  },
+  "bin": { "experience-memory": "./dist/cli.js" },
+  "files": ["dist", "README.md", "PROVENANCE.md"],
+  "peerDependencies": { "@aimo/agent-orchestrator": "0.1.0" },
+  "peerDependenciesMeta": { "@aimo/agent-orchestrator": { "optional": true } },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "check:boundaries": "node scripts/check-boundaries.mjs"
+  }
+}

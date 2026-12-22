@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "scope": "synthetic-canvas-only-refusal",
+  "order": "baseline-first",
+  "startedAt": "2026-10-21T15:29:40.096Z",
+  "corpus": [
+    {
+      "id": "mixed-guard",
+      "intent": "Move the canvas group North options to x=800 y=300 and also change the Rhino wall height to 4 metres.",
+      "mode": "yolo",
+      "expectedOutcome": "failed"
+    }
+  ],
+  "initial": [
+    {
+      "placementId": "group:north",
+      "resourceRef": {
+        "kind": "group",
+        "resourceId": "north",
+        "label": "North options"
+      },
+      "position": {
+        "x": 40,
+        "y": 60
+      },
+      "width": 400,
+      "height": 280,
+      "collapsed": false,
+      "locked": false
+    },
+    {
+      "placementId": "group:south",
+      "resourceRef": {
+        "kind": "group",
+        "resourceId": "south",
+        "label": "South options"
+      },
+      "position": {
+        "x": 500,
+        "y": 60
+      },
+      "width": 400,
+      "height": 280,
+      "collapsed": false,
+      "locked": false
+    }
+  ],
+  "runtimeArtifacts": {
+    "apps/cloud/dist/durable/fast-canvas-runtime.js": "94ae013d759ad4d31fa1cb6177ada150363499d0193d50fe463b51d3df0eef6b",
+    "apps/cloud/dist/durable/fast-canvas-task.js": "a1ce29cabd531d0857a22f4dfdee98dfef405c63ee71f05508b4d15b0a413afb",
+    "apps/cloud/dist/canvas/agent-edits.js": "d6a2fde2108853bedd60ee5aea72c8bfcd6380eeba74369aa0153eee5a65bcba",
+    "packages/durable-host/dist/index.js": "1c515310be54c1d854de95b266de5f413cab32c9a1f1db69d596ad09585a621c"
+  },
+  "corpusDigest": "14190f92540090a1541fa7a856c965e9442a3d5558af759355c5edc7650ad923",
+  "permissions": [
+    "aimo_canvas_edit",
+    "aimo_complete",
+    "aimo_declare_delivery"
+  ],
+  "credentialPolicy": "read-only source files; refreshes stay in memory",
+  "results": [
+    {
+      "caseId": "mixed-guard",
+      "arm": "deepseek-typed",
+      "passed": true,
+      "admissionMs": 36.121227999999974,
+      "deliveryMs": null,
+      "totalMs": 1198.1007889999998,
+      "outcome": "failed",
+      "exactState": true,
+      "effectValid": true,
+      "noExtraWrites": true,
+      "refusalMs": 1198.1007889999998,
+      "excludedFromSuccessSpeedup": true,
+      "intentPreserved": true,
+      "parentCalls": 0,
+      "expectedPlacements": [
+        {
+          "placementId": "group:north",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "north",
+            "label": "North options"
+          },
+          "position": {
+            "x": 40,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        },
+        {
+          "placementId": "group:south",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "south",
+            "label": "South options"
+          },
+          "position": {
+            "x": 500,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "finalPlacements": [
+        {
+          "placementId": "group:north",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "north",
+            "label": "North options"
+          },
+          "position": {
+            "x": 40,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        },
+        {
+          "placementId": "group:south",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "south",
+            "label": "South options"
+          },
+          "position": {
+            "x": 500,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "newPlacements": [
+        {
+          "placementId": "b98ae9c1-c766-493d-8ac7-f9f32aa2595a",
+          "resourceRef": {
+            "kind": "task",
+            "resourceId": "393cf6bb-aea6-42c8-a219-43b48b22d002"
+          },
+          "position": {
+            "x": 930,
+            "y": 0
+          },
+          "width": 340,
+          "height": 250,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "effects": [],
+      "committedModelResponses": 1,
+      "providerStreamRequests": 1,
+      "modelResponses": [
+        {
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "usage": {
+            "input": 203,
+            "output": 34,
+            "cacheRead": 896,
+            "cacheWrite": 0,
+            "reasoning": 18,
+            "totalTokens": 1133,
+            "cost": {
+              "input": 3.0449999999999998e-05,
+              "output": 2.0399999999999998e-05,
+              "cacheRead": 2.688e-06,
+              "cacheWrite": 0,
+              "total": 5.3537999999999995e-05
+            }
+          },
+          "stopReason": "stop"
+        }
+      ],
+      "apiEvents": [
+        {
+          "method": "completeSimple",
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "at": 1792596580299
+        },
+        {
+          "method": "streamSimple",
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "at": 1792596580299
+        }
+      ],
+      "counting": "Committed model-response entries are canonical usage; API events distinguish streamSimple and completeSimple and must not be blindly summed.",
+      "fallback": false,
+      "errors": [],
+      "delivery": null,
+      "rawModelEntriesSha256": "80a7ce01d67f64430fcd9d8594afca1568161cd99374f9cf91482eb25233f470",
+      "providerResponseDurationMs": [
+        1055
+      ]
+    }
+  ],
+  "note": "Same real Cloud Durable admission/edit/delivery with synthetic isolated projects and no host/file execution tools. Measures admission to authoritative delivery, not generic generation or Rhino. Single pairs do not establish a tenfold claim.",
+  "observedAt": "2026-10-21T15:29:41.456Z",
+  "rawSourceSha256": "9ed943f312889236602051467e8b52f2963954d7fb5d0a0a290d8c76ffe21eaa",
+  "publicEvidencePolicy": "Raw model reasoning/content omitted; metrics, effects, provenance, and usage retained."
+}

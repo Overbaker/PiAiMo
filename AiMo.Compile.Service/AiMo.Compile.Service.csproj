@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>AiMo.Compile.Service</RootNamespace>
+    <AssemblyName>AiMo.Compile.Service</AssemblyName>
+    <Deterministic>true</Deterministic>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!--
+      纯运行时侧车：只做 Roslyn 编译到内存流，不落盘、不 Assembly.Load、不碰宿主。
+      引用集从 -\-references 目录按文件名装载，与宿主 RhinoBridgeInfo 上报的集合同源
+      （RhinoCommon / Rhino.UI / Eto + 脚本基类链），版本由发布物固化、由 SOURCE.json 记录。
+    -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AiMo.Compile\AiMo.Compile.csproj" />
+    <!--
+      One-shot gh-interface mode only: reads archived GH definition facts offline (GH_IO, no Rhino).
+      The resident compile mode never touches it. runtimeconfig.template.json enables
+      System.Drawing.EnableUnixSupport, which GH_IO needs on Linux (see AiMo.GhArchive.csproj).
+    -->
+    <ProjectReference Include="..\AiMo.GhArchive\AiMo.GhArchive.csproj" />
+  </ItemGroup>
+
+</Project>

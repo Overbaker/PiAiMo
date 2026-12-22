@@ -1,0 +1,6 @@
+build.sh
+firewall.sh
+*.service
+README.md
+VERSION
+OPENSPEC_VERSION

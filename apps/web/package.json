@@ -1,0 +1,40 @@
+{
+  "name": "@aimo/web",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json --noEmit && node build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx --import ./test/locale-zh.setup.ts --test test/*.test.ts",
+    "dev": "node dev.mjs"
+  },
+  "dependencies": {
+    "@aimo/contracts": "0.1.0",
+    "@xyflow/react": "12.11.6",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "elkjs": "0.12.0",
+    "marked": "18.0.11",
+    "mermaid": "12.1.0",
+    "monaco-editor": "0.56.0",
+    "pdfjs-dist": "6.3.289",
+    "radix-ui": "1.6.7",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "tailwind-merge": "3.7.0",
+    "three": "0.185.1"
+  },
+  "devDependencies": {
+    "@aimo/experience-memory": "0.1.0",
+    "@material-symbols/svg-400": "0.47.5",
+    "@material/material-color-utilities": "0.4.0",
+    "@tailwindcss/cli": "4.3.3",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.185.4",
+    "esbuild": "0.28.2",
+    "tailwindcss": "4.3.3"
+  }
+}

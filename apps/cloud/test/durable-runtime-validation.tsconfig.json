@@ -1,0 +1,86 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "../../..",
+    "paths": {
+      "@aimo/agent-orchestrator": [
+        "../../../packages/agent-orchestrator/src/core/index.ts"
+      ],
+      "@aimo/agent-orchestrator/core": [
+        "../../../packages/agent-orchestrator/src/core/index.ts"
+      ],
+      "@aimo/agent-orchestrator/pi": [
+        "../../../packages/agent-orchestrator/src/pi/index.ts"
+      ],
+      "@aimo/experience-memory": [
+        "../../../packages/experience-memory/src/core/index.ts"
+      ],
+      "@aimo/experience-memory/core": [
+        "../../../packages/experience-memory/src/core/index.ts"
+      ],
+      "@aimo/experience-memory/contracts": [
+        "../../../packages/experience-memory/src/contracts/index.ts"
+      ],
+      "@aimo/experience-memory/runtime": [
+        "../../../packages/experience-memory/src/runtime/index.ts"
+      ],
+      "@aimo/experience-memory/sqlite": [
+        "../../../packages/experience-memory/src/sqlite/index.ts"
+      ],
+      "@aimo/experience-memory/stdio": [
+        "../../../packages/experience-memory/src/stdio/index.ts"
+      ],
+      "@aimo/experience-memory/adapters": [
+        "../../../packages/experience-memory/src/adapters/index.ts"
+      ],
+      "@aimo/experience-memory/pi": [
+        "../../../packages/experience-memory/src/pi/index.ts"
+      ],
+      "@aimo/experience-memory/knowledge": [
+        "../../../packages/experience-memory/src/knowledge/index.ts"
+      ],
+      "@aimo/experience-memory/host": [
+        "../../../packages/experience-memory/src/host.ts"
+      ],
+      "@aimo/hybrid-modeling": [
+        "../../../packages/hybrid-modeling/src/core/index.ts"
+      ],
+      "@aimo/hybrid-modeling/adapters": [
+        "../../../packages/hybrid-modeling/src/adapters/index.ts"
+      ],
+      "@aimo/hybrid-modeling/runtime": [
+        "../../../packages/hybrid-modeling/src/runtime/index.ts"
+      ],
+      "@aimo/hybrid-modeling/benchmarks": [
+        "../../../packages/hybrid-modeling/src/benchmarks/index.ts"
+      ],
+      "@aimo/contracts": [
+        "../../../packages/contracts/src/index.ts"
+      ],
+      "@aimo/contracts/web": [
+        "../../../packages/contracts/src/web.ts"
+      ],
+      "@aimo/contracts/events": [
+        "../../../packages/contracts/src/events.ts"
+      ],
+      "@aimo/contracts/executor": [
+        "../../../packages/contracts/src/executor.ts"
+      ],
+      "@aimo/contracts/conformance": [
+        "../../../packages/contracts/src/conformance.ts"
+      ],
+      "@aimo/durable-host": [
+        "../../../packages/durable-host/src/index.ts"
+      ],
+      "@aimo/host-api": [
+        "../../../packages/host-api/src/index.ts"
+      ],
+      "@aimo/ext-aimo-core": [
+        "../../../packages/ext-aimo-core/src/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "../src/**/*.ts"
+  ]
+}

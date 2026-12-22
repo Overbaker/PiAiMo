@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.0" />
+    <PackageReference Include="CsCheck" Version="4.7.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="xunit" Version="2.5.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AiMo.Common\AiMo.Common.csproj" />
+    <ProjectReference Include="..\AiMo.Host.Runtime\AiMo.Host.Runtime.csproj" />
+    <ProjectReference Include="..\AiMo.Router.Core\AiMo.Router.Core.csproj" />
+    <ProjectReference Include="..\AiMo.Router.Dispatch\AiMo.Router.Dispatch.csproj" />
+    <ProjectReference Include="..\AiMo.Router.NamedPipes\AiMo.Router.NamedPipes.csproj" />
+    <ProjectReference Include="..\AiMo.Router\AiMo.Router.csproj" />
+    <ProjectReference Include="..\AiMo.Compile\AiMo.Compile.csproj" />
+    <!-- PathManager.TempDllFolder:重放要把产物落在与 router 相同的目录。 -->
+  </ItemGroup>
+
+
+  <!--
+    仓库布局的唯一来源。四个测试工程共享同一份 —— 工程改名时只改 RepoLayout 的映射表,
+    而不是让十几个源码扫描型守卫同时变红。
+  -->
+  <ItemGroup>
+    <Compile Include="..\TestSupport\RepoLayout.cs" Link="Support\RepoLayout.cs" />
+  </ItemGroup>
+
+</Project>

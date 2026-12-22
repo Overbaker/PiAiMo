@@ -1,0 +1,49 @@
+[Unit]
+Description=AiMo cloud session service
+After=network-online.target
+Wants=network-online.target
+# Stop repeated fatal Session/startup failures instead of looping indefinitely.
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=aimo-cloud
+Group=aimo-cloud
+WorkingDirectory=/opt/aimo/current
+EnvironmentFile=/etc/aimo/cloud.env
+# Optional paid Tripo generation credentials (root:aimo-cloud 0640); see README.md.
+# EnvironmentFile=-/etc/aimo/tripo.env
+ExecStart=/usr/bin/node apps/cloud/dist/main.js
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=60
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/aimo-cloud
+
+# 候选编译检查的侧车（AiMo.Compile.Service）是本服务 **fork 出来的 stdio 子进程**，
+# 因而落在同一个 cgroup 里：它的常驻内存计入下面的 MemoryMax，systemd 层面没有办法
+# 单独给它配额（独立 unit 需要把 stdio 换成套接字，那是传输层改动，不是配置项）。
+#
+# 2026-09-21 India 实测：侧车加载 189 个引用后 RSS 198 MB（170 MB 匿名 + 28 MB 映射文件），
+# 编译期峰值约 300 MB；16 并发编译只多 5～20 MB（Roslyn 跨编译共享引用元数据）。
+# 主服务当前 cgroup 占用 142 MB、node 堆上限 384 MB，合计峰值约 500 MB。
+# 1536M 本已够用，这里留到 2G 是余量：两者同处一个 cgroup 时，OOM 杀掉哪一个是不可预测的。
+# MemoryHigh 让内核在触顶前先回收，而不是直接 OOM。
+MemoryMax=2G
+MemoryHigh=1536M
+MemorySwapMax=0
+# 侧车不写任何文件（只 Emit 到内存流），所以它不需要额外的 ReadWritePaths；
+# PrivateTmp 已经给了它一个隔离的 /tmp。
+#
+# 网络：侧车是子进程，和主服务共用网络命名空间，因此 `PrivateNetwork=yes` 不能只加给它——
+# 主服务要连模型提供方。可验证的替代是「它根本不开套接字」：`DOTNET_EnableDiagnostics=0`
+# 关掉运行时自己的诊断 IPC 之后，整次编译的 strace 里 socket/connect 计数为 0，
+# 由 `tests/integration/compile-sidecar-isolation.test.ts` 持续把这一点当断言守住。
+
+[Install]
+WantedBy=multi-user.target

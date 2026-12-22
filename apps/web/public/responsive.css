@@ -1,0 +1,10 @@
+/* The project canvas fills the viewport below any notice; the canvas manages its own panels. */
+#app { min-width: 0; }
+#app:has(.workspace) { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+.workspace {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.dialog-content > p, .dialog .input { font-size: .8125rem; }

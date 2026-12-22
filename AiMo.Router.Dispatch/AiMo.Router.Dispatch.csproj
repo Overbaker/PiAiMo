@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>AiMo.Router.Dispatch</RootNamespace>
+    <AssemblyName>AiMo.Router.Dispatch</AssemblyName>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      帧 ↔ IAiMoRouter 的翻译层,**与承载无关**:命名管道与反向远程链路共用这一份。
+      它先前住在 AiMo.Router.NamedPipes 里 —— 逻辑上没有管道代码,物理上却绑在管道工程上,
+      于是第二种承载只能整份复制。复制出来的两份会各自演化,那是最难查的一类缺陷。
+
+      **不能并入 AiMo.Router.Core**:守卫 RouterGuardTests.RouterCore_DoesNotReferenceTransport
+      的 forbidden 列表里就有 RouterRequestFrame / RouterResponseFrame / RouterStatus,
+      而本工程正是靠这些帧类型工作的。所以它必须是核心之外、两种承载之上的中立层。
+    -->
+    <ProjectReference Include="..\AiMo.Common\AiMo.Common.csproj" />
+    <ProjectReference Include="..\AiMo.Router.Core\AiMo.Router.Core.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,14 @@
+{
+  "fileBinding": {
+    "id": "aimo/file-binding/v1",
+    "ruleDigest": "sha256:6a9b3238c04ee7e3e049dc748e25361767cebaf56c07bed3e2114158d5eeeebf"
+  },
+  "managedOutput": {
+    "id": "aimo/managed-output/v1",
+    "ruleDigest": "sha256:4324d2a7f78e2d587a0ced19c3b730ad14b32918b924877be47c0f1635df5696"
+  },
+  "documentSave": {
+    "id": "aimo/document-save/v1",
+    "ruleDigest": "sha256:867662caa5b5ea40e134702d5f97dbe57ae34e9c9569606cbbe6a109e4ccf119"
+  }
+}

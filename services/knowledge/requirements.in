@@ -1,0 +1,5 @@
+# Medix knowledge-only dependency subset; no agent, Redis, Mem0 or Qdrant runtime.
+pymilvus[milvus-lite]==2.6.3
+sentence-transformers==5.3.0
+PyYAML==6.0.3
+torch==2.8.0+cpu

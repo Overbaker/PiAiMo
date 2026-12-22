@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>AiMo.GhArchive</RootNamespace>
+    <AssemblyName>AiMo.GhArchive</AssemblyName>
+    <Deterministic>true</Deterministic>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- Grasshopper 包只提供 lib/net48。GH_IO 是纯 .NET Framework 程序集，在 net8.0 下实测可正常加载。 -->
+    <NoWarn>NU1701</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      只取 GH_IO.dll 一个文件。ExcludeAssets="all" 让 Grasshopper 包只被还原、不引入任何编译或运行时资产,
+      RhinoCommon 因而不会被传递进来 —— 本工程的立身之本就是"离线读归档不需要 Rhino",
+      一旦整包引用,那条性质当场失效且不会有任何编译错误提醒你。
+      版本必须与 AiMo.Grasshopper.csproj 逐字一致;漂移会在装载期炸 MissingMethodException(仓内已有先例),
+      编译期全绿。GrasshopperVersionGuardTests 守着这一条。
+    -->
+    <PackageReference Include="Grasshopper" Version="8.0.23304.9001" ExcludeAssets="all" GeneratePathProperty="true" />
+    <Reference Include="GH_IO">
+      <HintPath>$(PkgGrasshopper)/lib/net48/GH_IO.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+
+    <!--
+      ⛔ 不要"顺手升级"到 7.0/8.0。那会让离线路径在 Linux 上直接不可用(PlatformNotSupportedException),
+      而报错指向 GDI+,极易误诊成缺 native 库去装 libgdiplus —— 装了没用,这是 .NET 7+ 的策略性移除。
+      只有 6.x 认 System.Drawing.EnableUnixSupport 开关。
+
+      这个依赖躲不开:GH_Item.ReadBinaryData 在 Deserialize_Binary 当场就要它,与是否读缩略图无关。
+      🔴 开关是 runtimeconfig 属性,类库的 template 不会传播给宿主 ——
+         **每个走离线路径的可执行宿主都要各自配**,否则库测试全绿、换个宿主一跑就炸。
+    -->
+    <PackageReference Include="System.Drawing.Common" Version="6.0.0" />
+
+    <ProjectReference Include="../AiMo.Common/AiMo.Common.csproj" />
+    <ProjectReference Include="../AiMo.Canvas/AiMo.Canvas.csproj" />
+    <ProjectReference Include="../AiMo.Operations/AiMo.Operations.csproj" />
+  </ItemGroup>
+
+</Project>

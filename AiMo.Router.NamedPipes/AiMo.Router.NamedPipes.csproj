@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>AiMo.Router.NamedPipes</RootNamespace>
+    <AssemblyName>AiMo.Router.NamedPipes</AssemblyName>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- NamedPipeServerStreamAcl:显式 ACL 建管道。**Windows 专属** —— 编译跨平台可行,
+         调用点以 [SupportedOSPlatform("windows")] 标注,故非 Windows 上根本走不到。 -->
+    <PackageReference Include="System.IO.Pipes.AccessControl" Version="5.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AiMo.Common\AiMo.Common.csproj" />
+    <ProjectReference Include="..\AiMo.Router.Core\AiMo.Router.Core.csproj" />
+    <ProjectReference Include="..\AiMo.Router.Dispatch\AiMo.Router.Dispatch.csproj" />
+    <ProjectReference Include="..\AiMo.Compile\AiMo.Compile.csproj" />
+  </ItemGroup>
+
+</Project>

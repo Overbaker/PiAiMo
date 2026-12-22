@@ -1,0 +1,130 @@
+// OPERATOR ONLY. Generated from fixed local source + operator profile, never model code.
+using AiMoCore;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using Rhino;
+using System;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Security.Cryptography;
+using System.Security.Principal;
+using System.Text;
+using System.Threading;
+
+public class Script_Instance : CSharpScriptInstance
+{
+    public override ScriptReturnValue Main()
+    {
+        JObject frozen;
+        using (var jsonReader = new JsonTextReader(new StringReader(Encoding.UTF8.GetString(Convert.FromBase64String("__OPERATOR_BUNDLE_BASE64__")))))
+        {
+            jsonReader.DateParseHandling = DateParseHandling.None;
+            frozen = JObject.Load(jsonReader);
+        }
+        var p = (JObject)frozen["profile"];
+        var op = (JObject)frozen["operator"];
+        if (RhinoApp.InvokeRequired) throw new InvalidOperationException("UI thread required");
+        var proc = Process.GetCurrentProcess();
+        if (proc.Id == 15520 || proc.Id != (int)p["pid"] || proc.StartTime.ToUniversalTime().Ticks != DateTimeOffset.Parse((string)p["processStartUtc"]).UtcDateTime.Ticks)
+            throw new InvalidOperationException("Process identity mismatch");
+        var common = LoadedAssembly("AiMo.Common");
+        var identityType = common.GetType("AiMo.Common.Transport.HostInstanceIdentity",true);
+        var hostIdentity = (Guid)identityType.GetProperty("Current",BindingFlags.Static|BindingFlags.Public).GetValue(null,null);
+        if (WindowsIdentity.GetCurrent().User.Value != (string)p["ownerSid"] || hostIdentity != Guid.Parse((string)p["hostId"]))
+            throw new InvalidOperationException("Owner/host mismatch");
+        string leasePath = (string)op["leasePath"], requestDirectory = (string)op["requestDirectory"];
+        AssertNoReparse(leasePath); AssertNoReparse(requestDirectory);
+        string ownerFile=Path.Combine(leasePath,"owner.txt"), requestFile=Path.Combine(leasePath,"request.txt");
+        AssertRegularFile(ownerFile); AssertRegularFile(requestFile); AssertRegularFile((string)p["templatePath"]);
+        // CreateNew is permanent for this request: no retry/cleanup path in this fixture.
+        using (var pins = new NamespacePins())
+        using (var ownerLock = pins.OpenRead(ownerFile))
+        using (var requestLock = pins.OpenRead(requestFile))
+        using (var claim = pins.CreateClaim(Path.Combine(requestDirectory,"operator-setup.claim")))
+        using (var template = pins.OpenRead((string)p["templatePath"]))
+        {
+            pins.Directory(requestDirectory);
+            pins.VerifyAll();
+            // Locks alone do not secure path aliases: reject leaf reparses as well as ancestors.
+            // Root must separately prove these paths/ancestors are not replaceable via their ACLs.
+            AssertRegularFile(ownerFile); AssertRegularFile(requestFile); AssertRegularFile((string)p["templatePath"]);
+            using (var ownerReader=new StreamReader(ownerLock,Encoding.UTF8,true,1024,true))
+            using (var requestReader=new StreamReader(requestLock,Encoding.UTF8,true,1024,true))
+                if(ownerReader.ReadToEnd().Trim() != (string)op["leaseId"] || requestReader.ReadToEnd().Trim() != (string)op["requestId"])
+                    throw new InvalidOperationException("Locked global lease identity mismatch");
+            AssertNoReparse(Path.GetDirectoryName((string)p["templatePath"]));
+            if(DateTimeOffset.UtcNow >= DateTimeOffset.Parse((string)op["deadlineUtc"])) throw new InvalidOperationException("Expired operator setup");
+            using (var hash = SHA256.Create())
+                if (BitConverter.ToString(hash.ComputeHash(template)).Replace("-","").ToLowerInvariant() != (string)p["templateSha256"])
+                    throw new InvalidOperationException("Template hash mismatch");
+            using(var model = Rhino.FileIO.File3dm.Read((string)p["templatePath"]))
+                if(model == null || model.Settings.ModelUnitSystem != UnitSystem.Meters || model.Settings.ModelAbsoluteTolerance != 0.001 || model.Objects.Count != 0)
+                    throw new InvalidOperationException("Template must be empty meters/tolerance 0.001");
+            var assembly = LoadedAssembly("AiMo.Rhino");
+            var generations = assembly.GetType("AiMo.Rhino.Operations.RhinoTargetGenerations",true);
+            var current = generations.GetMethod("Current", BindingFlags.Static|BindingFlags.Public);
+            var executionType = common.GetType("AiMo.Common.Execution.ExecutionRequest",true);
+            var execute = assembly.GetType("AiMo.Rhino.Operations.RhinoOperations",true).GetMethod("Execute",BindingFlags.Static|BindingFlags.Public,null,new[]{executionType,typeof(CancellationToken)},null);
+            if(execute == null) throw new InvalidOperationException("Fixed standard host signature unavailable");
+            var doc = TargetDoc; // exclusively host-injected, never selected by ActiveDoc.
+            var id = Guid.Parse((string)p["documentId"]);
+            var mapType = common.GetType("AiMo.Common.Targeting.RhinoDocumentIdentityMap",true);
+            var map = mapType.GetProperty("Shared",BindingFlags.Static|BindingFlags.Public).GetValue(null,null);
+            var lookupArgs = new object[]{id,(uint)0};
+            var lookup = mapType.GetMethod("TryGetRuntimeSerialNumber",BindingFlags.Instance|BindingFlags.Public,null,new[]{typeof(Guid),typeof(uint).MakeByRefType()},null);
+            if(lookup == null || !(bool)lookup.Invoke(map,lookupArgs)) throw new InvalidOperationException("Bound document not mapped");
+            uint serial = (uint)lookupArgs[1];
+            if (doc.RuntimeSerialNumber != serial)
+                throw new InvalidOperationException("Bound document mismatch");
+            // Create replaces the active Windows document. Compare only; never use active as fallback.
+            var open = RhinoDoc.OpenDocuments().ToArray();
+            if(open.Length != 1 || open[0].RuntimeSerialNumber != serial || RhinoDoc.ActiveDoc == null || RhinoDoc.ActiveDoc.RuntimeSerialNumber != serial)
+                throw new InvalidOperationException("Isolated process must contain only the bound active document");
+            if ((string)p["phase"] != "initial-empty-mm" || (long)current.Invoke(null,new object[]{serial}) != (long)p["generation"] || doc.Objects.Count != 0 || doc.Modified || !string.IsNullOrEmpty(doc.Path))
+                throw new InvalidOperationException("Original document is no longer empty/unmodified/pathless at frozen generation");
+            AssertNoReparse(leasePath); AssertNoReparse(requestDirectory);
+            AssertRegularFile(ownerFile); AssertRegularFile(requestFile); AssertRegularFile((string)p["templatePath"]);
+            pins.VerifyAll();
+            // No await, UI pumping, event callbacks or intermediate client request between checks and typed call.
+            // Json.NET binds fixed names into the actual loaded request type; no Common compile reference.
+            var requestJson = new JObject {
+                ["RunId"]=(string)op["requestId"], ["Kind"]="Operation",
+                ["Target"]=new JObject { ["Kind"]="Rhino",["RhinoDocumentId"]=id.ToString() },
+                ["Scope"]="RhinoDocument", ["ExpectedGeneration"]=(long)p["generation"],
+                ["OperationName"]="new_document", ["OperationVersion"]="1.0.0",
+                ["Parameters"]=new JObject { ["TemplatePath"]=(string)p["templatePath"] },
+                ["GroundingMode"]="None",["DeadlineUtc"]=(string)op["deadlineUtc"]
+            };
+            object request = JsonConvert.DeserializeObject(requestJson.ToString(Formatting.None),executionType);
+            if(request == null) throw new InvalidOperationException("Request binding failed");
+            // Uses existing standard OperationHost; never PreparedOperation.Invoke or direct RhinoDoc.Create.
+            var report = execute.Invoke(null,new object[]{request,CancellationToken.None});
+            // Outer script/old-doc finalization can still fail after mutation. Any missing receipt is UNKNOWN.
+            return JsonConvert.SerializeObject(new {operatorSetup=true,requestId=(string)op["requestId"],leaseId=(string)op["leaseId"],profileHash=(string)frozen["profileHash"],report=report});
+        }
+    }
+    private static Assembly LoadedAssembly(string exactName)
+    {
+        var matches = AppDomain.CurrentDomain.GetAssemblies().Where(a => string.Equals(a.GetName().Name,exactName,StringComparison.Ordinal)).ToArray();
+        if(matches.Length != 1) throw new InvalidOperationException("Expected one fixed loaded assembly: "+exactName);
+        return matches[0];
+    }
+    private static void AssertRegularFile(string path)
+    {
+        var file = new FileInfo(path);
+        if(!file.Exists || (file.Attributes & (FileAttributes.ReparsePoint | FileAttributes.Directory)) != 0)
+            throw new InvalidOperationException("Missing/nonregular/reparse file");
+        AssertNoReparse(file.DirectoryName);
+    }
+    private static void AssertNoReparse(string path)
+    {
+        var cursor = new DirectoryInfo(path);
+        while(cursor != null) {
+            if(!cursor.Exists || (cursor.Attributes & FileAttributes.ReparsePoint) != 0) throw new InvalidOperationException("Missing/reparse ancestor");
+            cursor=cursor.Parent;
+        }
+    }
+    __NAMESPACE_PIN_HELPER__
+}

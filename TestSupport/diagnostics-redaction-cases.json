@@ -1,0 +1,87 @@
+{
+  "comment": "Shared by the Launcher (C#) and Connector (TS) redactors. `home` is the user profile the redactor is given; `marker` replaces secret values. Besides key-based rules, any standalone run of 24+ characters of [A-Za-z0-9_-] that mixes upper case, lower case and digits is treated as a token even without its key (split lines, truncated tails, nested escapes); pure hex such as hashes and UUIDs is kept.",
+  "marker": "[redacted]",
+  "home": "C:\\Users\\alice",
+  "cases": [
+    {
+      "name": "bearer token",
+      "input": "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.abc_DEF-123",
+      "expected": "Authorization: [redacted]"
+    },
+    {
+      "name": "lowercase bearer in prose",
+      "input": "retry with bearer abcdefghijklmnop0123456789",
+      "expected": "retry with bearer [redacted]"
+    },
+    {
+      "name": "cookie header",
+      "input": "Cookie: aimo_session=s3cr3t; theme=dark",
+      "expected": "Cookie: [redacted]"
+    },
+    {
+      "name": "pairing code",
+      "input": "pair failed for code Zx9_aB3-cD4eF5gH6iJ7kL8mN9oP0qR1sT2uV3wX4yZ",
+      "expected": "pair failed for code [redacted]"
+    },
+    {
+      "name": "credential json fields",
+      "input": "{\"deviceId\":\"d-1\",\"deviceSecret\":\"abc\",\"refreshToken\":\"r\",\"accessToken\":\"a\",\"password\":\"p\",\"uploadTicket\":\"t\"}",
+      "expected": "{\"deviceId\":\"d-1\",\"deviceSecret\":\"[redacted]\",\"refreshToken\":\"[redacted]\",\"accessToken\":\"[redacted]\",\"password\":\"[redacted]\",\"uploadTicket\":\"[redacted]\"}"
+    },
+    {
+      "name": "ticket query parameter",
+      "input": "GET https://aimo.example/api/v1/uploads/u1?ticket=AbCdEf0123456789&part=2",
+      "expected": "GET https://aimo.example/api/v1/uploads/u1?ticket=[redacted]&part=2"
+    },
+    {
+      "name": "home directory",
+      "input": "opened C:\\Users\\alice\\Documents\\site.3dm",
+      "expected": "opened %USERPROFILE%\\Documents\\site.3dm"
+    },
+    {
+      "name": "home directory forward slashes, any case",
+      "input": "cache c:/users/Alice/AppData/Local/AiMo",
+      "expected": "cache %USERPROFILE%/AppData/Local/AiMo"
+    },
+    {
+      "name": "snake_case credential json field",
+      "input": "{\"refresh_token\":\"refresh-private-value\",\"access_token\":\"a1\",\"device_secret\":\"s1\"}",
+      "expected": "{\"refresh_token\":\"[redacted]\",\"access_token\":\"[redacted]\",\"device_secret\":\"[redacted]\"}"
+    },
+    {
+      "name": "unquoted credential assignment",
+      "input": "connect failed deviceCredential=device-private-value retry=2",
+      "expected": "connect failed deviceCredential=[redacted] retry=2"
+    },
+    {
+      "name": "json-escaped credential inside a string",
+      "input": "{\"message\":\"{\\\"deviceCredential\\\":\\\"private-value\\\"}\"}",
+      "expected": "{\"message\":\"{\\\"deviceCredential\\\":\\\"[redacted]\\\"}\"}"
+    },
+    {
+      "name": "set-cookie header",
+      "input": "Set-Cookie: aimo_session=s3cr3t; Path=/; HttpOnly",
+      "expected": "Set-Cookie: [redacted]"
+    },
+    {
+      "name": "token value on a continuation line",
+      "input": "    \"Rk2Lx9QwErTy7UiOp3AsDfGh\",",
+      "expected": "    \"[redacted]\","
+    },
+    {
+      "name": "token nested inside an escaped JSON object",
+      "input": "{\"message\":\"{\\\"session\\\":{\\\"nested\\\":\\\"pV7tQ2mN8xL4kJ6hG3fD9sA1\\\"}}\"}",
+      "expected": "{\"message\":\"{\\\"session\\\":{\\\"nested\\\":\\\"[redacted]\\\"}}\"}"
+    },
+    {
+      "name": "hashes, file names and identifiers stay",
+      "input": "sha256 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08 file AiMo.Launcher.deps.json in ConnectorSupervisorCollectDiagnostics",
+      "expected": "sha256 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08 file AiMo.Launcher.deps.json in ConnectorSupervisorCollectDiagnostics"
+    },
+    {
+      "name": "ordinary diagnostics stay",
+      "input": "Router listener gave up after 3 attempts (traceId 7f3c2a10-1b2c-4d5e-8f90-0123456789ab)",
+      "expected": "Router listener gave up after 3 attempts (traceId 7f3c2a10-1b2c-4d5e-8f90-0123456789ab)"
+    }
+  ]
+}

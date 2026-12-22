@@ -1,0 +1,49 @@
+/* Tailwind without preflight, scanning only src/ui so existing class names never pick up utilities. Theme colors map to the generated M3 tokens. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../src/ui";
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-background: var(--md-sys-color-surface-container-lowest);
+  --color-foreground: var(--md-sys-color-on-surface);
+  --color-card: var(--md-sys-color-surface-container-lowest);
+  --color-card-foreground: var(--md-sys-color-on-surface);
+  --color-popover: var(--md-sys-color-surface-container-lowest);
+  --color-popover-foreground: var(--md-sys-color-on-surface);
+  --color-primary: var(--md-sys-color-primary);
+  --color-primary-foreground: var(--md-sys-color-on-primary);
+  --color-secondary: var(--md-sys-color-secondary-container);
+  --color-secondary-foreground: var(--md-sys-color-on-secondary-container);
+  --color-muted: var(--md-sys-color-surface-container);
+  --color-muted-foreground: var(--md-sys-color-on-surface-variant);
+  --color-accent: var(--md-sys-color-surface-container-high);
+  --color-accent-foreground: var(--md-sys-color-on-surface);
+  --color-destructive: var(--md-sys-color-error);
+  --color-destructive-foreground: var(--md-sys-color-on-error);
+  --color-border: var(--md-sys-color-outline-variant);
+  --color-input: var(--md-sys-color-outline-variant);
+  --color-ring: var(--md-sys-color-primary);
+  --color-success: var(--md-sys-color-success);
+  --color-success-foreground: var(--md-sys-color-on-success);
+  --color-warning: var(--md-sys-color-warning);
+  --color-warning-foreground: var(--md-sys-color-on-warning);
+  --font-sans: var(--md-sys-typescale-body-font);
+  --font-heading: var(--md-sys-typescale-headline-font);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --shadow-sm: var(--md-sys-elevation-level1);
+  --shadow-md: var(--md-sys-elevation-level2);
+  --shadow-lg: var(--md-sys-elevation-level3);
+}
+
+/* The home hero settles in once on load; reduced-motion users get it in place (motion-safe). */
+@keyframes landing-rise {
+  from { opacity: 0; transform: translateY(12px); }
+}

@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net48;net8.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>AiMo.Core</RootNamespace>
+    <AssemblyName>AiMo.Core</AssemblyName>
+    <Deterministic>true</Deterministic>
+    <!-- RhinoCommon 这个版本的包只带 net48 资产，引用它必然 NU1701。宿主进程提供运行时实现，
+         此处只要编译期签名，故降级为提示而非警告。 -->
+    <NoWarn>$(NoWarn);NU1701</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      宿主共享核。Rhino 与 Grasshopper 各自持有一份的东西在这里合成一份。
+
+      **为什么必须引 RhinoCommon**：Bake/Preview/Select 的方法签名全是 Rhino.Geometry 类型，
+      绕不开（AiMo 2 的 D2 论证过同一件事）。`IncludeAssets="compile;build"` —— 只要编译期签名，
+      运行时由宿主进程提供，不复制 DLL。
+
+      **为什么 TFM 是 net8.0 而不是 net8.0-windows**：共享部分只用到
+      `Rhino.Display` / `Rhino.Geometry` / `System.Drawing.Color`，没有一个是 Windows 独有 API。
+      WinForms 只出现在 `PreviewForm`，那是 Rhino 侧独有的 UI，不进本工程。
+      单目标 net8.0 让它能被 net8.0 的测试工程**直接引用**，而不必像今天那样靠源码链接。
+    -->
+    <PackageReference Include="RhinoCommon" Version="8.0.23304.9001" IncludeAssets="compile;build" Condition="'$(TargetFramework)' == 'net8.0'" />
+    <PackageReference Include="RhinoCommon" Version="7.38.24338.17001" IncludeAssets="compile;build" Condition="'$(TargetFramework)' == 'net48'" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" Condition="'$(TargetFramework)' == 'net48'" />
+    <ProjectReference Include="..\AiMo.Common\AiMo.Common.csproj" />
+    <ProjectReference Include="..\AiMo.Host.Runtime\AiMo.Host.Runtime.csproj" />
+  </ItemGroup>
+
+</Project>

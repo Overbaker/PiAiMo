@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>AiMo.Router.Core</RootNamespace>
+    <AssemblyName>AiMo.Router.Core</AssemblyName>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- composer 的 GH 脚本模板是**内嵌 .cs 资源**:保留 .cs 扩展名以便阅读与高亮,
+         但不参与本工程编译(它们是要送进 Grasshopper 编译的脚本,不是 router 的代码)。 -->
+    <Compile Remove="Composer\Templates\**" />
+    <EmbeddedResource Include="Composer\Templates\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      核心只认这两个:契约(报告/请求/稳定码/目标)与运行时(编译器/上下文/产物回收)。
+      **SHALL NOT** 引用 AiMo.Router.NamedPipes、System.IO.Pipes 或任何第一跳线上 DTO ——
+      将来加 MCP 只是多一个引用本工程的适配器工程,核心零源码改动。
+      守卫 RouterCore_DoesNotReferenceTransport 直接读编译产物的 TypeRef 表来验这一条。
+    -->
+    <ProjectReference Include="..\AiMo.Common\AiMo.Common.csproj" />
+    <ProjectReference Include="..\AiMo.Compile\AiMo.Compile.csproj" />
+    <ProjectReference Include="..\AiMo.Operations\AiMo.Operations.csproj" />
+  </ItemGroup>
+
+</Project>

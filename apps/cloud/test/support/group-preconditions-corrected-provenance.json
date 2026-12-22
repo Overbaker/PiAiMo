@@ -1,0 +1,22 @@
+{
+  "baselineSource": ".aimo-build/group-preconditions-before",
+  "locale": "en",
+  "files": {
+    "apps/cloud/src/canvas/agent-edits.ts": {
+      "savedSha256": "9f882681f07f99d1c0718aae17eeb70f4eea95c4e32a966599f1b49ad2b4728f",
+      "committed5e11Sha256": "9f882681f07f99d1c0718aae17eeb70f4eea95c4e32a966599f1b49ad2b4728f",
+      "committedBlobMatchesSaved": true
+    },
+    "apps/cloud/src/canvas/fast-planner.ts": {
+      "savedSha256": "7f1857575e4aa13ccaeca7ae95927eef20c71f37480f3babfce6760321b6508d",
+      "committed5e11Sha256": "7f1857575e4aa13ccaeca7ae95927eef20c71f37480f3babfce6760321b6508d",
+      "committedBlobMatchesSaved": true
+    },
+    "apps/web/src/design-canvas/group-model.ts": {
+      "savedSha256": "309a3c06e6f73a2eb70aa5586e2d07139ddeec4f79be985afdcdccce0fa832e9",
+      "committed5e11Sha256": "309a3c06e6f73a2eb70aa5586e2d07139ddeec4f79be985afdcdccce0fa832e9",
+      "committedBlobMatchesSaved": true
+    }
+  },
+  "harnessSha256": "a774faf23b9da7b9d85e504c093c9ee33ed2f9d7764012d72592d93af4627b53"
+}

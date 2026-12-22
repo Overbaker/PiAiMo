@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "evidence": { "kind": "fixture", "datasetId": "example-not-production-evidence" },
+  "tasks": [
+    { "runId": "example-run", "pairId": "case-a", "configurationId": "current", "workloadId": "example", "taskClass": "short", "inputDigest": "example-input", "environmentDigest": "example-machine", "modelDigest": "example-model", "policyDigest": "example-policy", "acceptedAtMs": 1000, "finishedAtMs": 61000, "outcome": "succeeded", "qualityPassed": true, "completionReceiptId": "example-completion", "batches": [ { "batchId": "first", "deliveredAtMs": 31000, "verified": true, "receiptId": "example-receipt", "artifactRefs": [{ "artifactId": "example-artifact", "version": 1 }] } ] }
+  ],
+  "recall": {
+    "corpus": { "digest": "example-corpus-digest", "indexVersion": "example-index", "sourceTaskIds": ["source-task"] },
+    "labels": { "kind": "fixture", "reviewerId": "fixture", "digest": "example-label-digest" },
+    "cases": [
+      { "queryId": "q1", "taskId": "independent-example-1", "familyId": "f1", "stratum": "exact", "relevant": [{ "memoryId": "example-memory", "revision": 1 }] },
+      { "queryId": "q2", "taskId": "independent-example-2", "familyId": "f2", "stratum": "paraphrase", "relevant": [{ "memoryId": "example-memory", "revision": 1 }] },
+      { "queryId": "negative", "taskId": "unrelated-example", "familyId": "f3", "stratum": "negative", "relevant": [] }
+    ],
+    "results": [
+      { "queryId": "q1", "status": "ok", "durationMs": 12, "candidates": [{ "memoryId": "example-memory", "revision": 1, "usable": true }] },
+      { "queryId": "q2", "status": "ok", "durationMs": 15, "candidates": [{ "memoryId": "example-memory", "revision": 1, "usable": true }] },
+      { "queryId": "negative", "status": "ok", "durationMs": 10, "candidates": [] }
+    ]
+  },
+  "observedAtMs": 100000,
+  "recovery": [
+    { "evidenceId": "example-source-1", "intakeAtMs": 1000, "searchableAtMs": 6000, "state": "searchable" },
+    { "evidenceId": "example-source-2", "intakeAtMs": 90000, "state": "pending" }
+  ]
+}

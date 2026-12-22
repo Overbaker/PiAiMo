@@ -1,0 +1,76 @@
+###############################################################################
+# Set default behavior to automatically normalize line endings.
+###############################################################################
+* text=auto
+
+###############################################################################
+# Set default behavior for command prompt diff.
+#
+# This is need for earlier builds of msysgit that does not have it on by
+# default for csharp files.
+# Note: This is only used by command line
+###############################################################################
+#*.cs     diff=csharp
+
+###############################################################################
+# Set the merge driver for project and solution files
+#
+# Merging from the command prompt will add diff markers to the files if there
+# are conflicts (Merging from VS is not affected by the settings below, in VS
+# the diff markers are never inserted). Diff markers may cause the following 
+# file extensions to fail to load in VS. An alternative would be to treat
+# these files as binary and thus will always conflict and require user
+# intervention with every merge. To do so, just uncomment the entries below
+###############################################################################
+#*.sln       merge=binary
+#*.csproj    merge=binary
+#*.vbproj    merge=binary
+#*.vcxproj   merge=binary
+#*.vcproj    merge=binary
+#*.dbproj    merge=binary
+#*.fsproj    merge=binary
+#*.lsproj    merge=binary
+#*.wixproj   merge=binary
+#*.modelproj merge=binary
+#*.sqlproj   merge=binary
+#*.wwaproj   merge=binary
+
+###############################################################################
+# behavior for image files
+#
+# image files are treated as binary by default.
+###############################################################################
+#*.jpg   binary
+#*.png   binary
+#*.gif   binary
+
+###############################################################################
+# diff behavior for common document formats
+# 
+# Convert binary document formats to text before diffing them. This feature
+# is only available from the command line. Turn it on by uncommenting the 
+# entries below.
+###############################################################################
+#*.doc   diff=astextplain
+#*.DOC   diff=astextplain
+#*.docx  diff=astextplain
+#*.DOCX  diff=astextplain
+#*.dot   diff=astextplain
+#*.DOT   diff=astextplain
+#*.pdf   diff=astextplain
+#*.PDF   diff=astextplain
+#*.rtf   diff=astextplain
+#*.RTF   diff=astextplain
+
+# 冻结的上游基线必须逐字节等同于从上游取回的那一份 —— 它的 sha256 就是"对等"这件事的锚。
+# 上面的 `* text=auto` 会在 Windows 检出时把它转成 CRLF,字节一变哈希就对不上,
+# 于是完整性校验在 Windows 上必然失败(2026-07-27 在 han 上实测到)。
+openspec/changes/**/baseline/** -text
+openspec/baselines/** -text
+
+# 同一条理由,压在 GH 归档语料上。`.gh` 是二进制、`.ghx` 是带 UTF-8 BOM 的 XML(GH 写出来是 CRLF)。
+# 二者的 ContentHash 是 SHA-256 覆盖**文件原始字节**,而那个哈希被当作内容寻址的新鲜度键 ——
+# 让 `* text=auto` 去改行尾,等于同一份文件在 Linux 检出与 Windows 检出上得到两个不同的身份。
+# `.gh` 靠 git 的二进制探测通常也能幸免,但那是探测不是保证,一并写死。
+*.gh -text
+*.ghx -text

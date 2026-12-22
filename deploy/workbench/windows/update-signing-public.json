@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "aimo.release-public-key/v1",
+  "keyId": "197b82f7fa53f048d48040323b9e85310e9ee4a84922386794ecb09e36ac4148",
+  "algorithm": "RSA-PSS-SHA256",
+  "bits": 4096,
+  "publicKeyFile": "update-public.pem",
+  "releaseRepository": "https://github.com/Overbaker/PiAiMo",
+  "automaticPromotion": false
+}

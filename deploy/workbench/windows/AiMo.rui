@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RhinoUI major_ver="2" minor_ver="0" guid="9b73c37e-cb41-47f6-9afb-73740fefb03d" localize="False" default_language_id="1033">
+  <tool_bars>
+    <tool_bar guid="0b3b7051-11c0-4f80-9ad3-453ad330e0a1" item_display_style="text_only">
+      <text><locale_1033>AiMo</locale_1033></text>
+      <tool_bar_item guid="a69dba40-a54b-49ea-8b23-9524cc4cfdb4">
+        <left_macro_id>8ee602ba-23b7-439b-bd73-25ba53cb3890</left_macro_id>
+      </tool_bar_item>
+    </tool_bar>
+  </tool_bars>
+  <macros>
+    <macro_item guid="8ee602ba-23b7-439b-bd73-25ba53cb3890">
+      <macro>
+        <text><locale_1033>AiMoSend</locale_1033></text>
+        <script>! _AiMoSend</script>
+        <tooltip><locale_1033>AiMoSend</locale_1033></tooltip>
+        <button_text><locale_1033>AiMoSend</locale_1033></button_text>
+        <menu_text><locale_1033>AiMoSend</locale_1033></menu_text>
+      </macro>
+    </macro_item>
+  </macros>
+</RhinoUI>

@@ -1,0 +1,17 @@
+{
+  "upstream": "https://github.com/tintinweb/pi-subagents",
+  "commit": "e955e29c51b7a6cce37e1108cd2d6c57a77e151c",
+  "version": "0.19.0",
+  "license": "pi-subagents.LICENSE",
+  "sources": [
+    {"source":"src/abortable.ts","sha256":"3bdbbdd2a6faee9f4b908184bc66d0fb4fc1419e820c7fcdba45a073540035a0","target":"src/vendor/abortable.ts","mode":"verbatim","tests":["test/upstream.test.ts"]},
+    {"source":"src/usage.ts","sha256":"7937e296f611dac2163baf5940884cbe831742b1d09a8f039436eda74eeb899a","target":"src/vendor/usage.ts","mode":"verbatim","tests":["test/upstream.test.ts","test/pi.test.ts"]},
+    {"source":"src/agent-runner.ts","sha256":"88e61481fd627254ff3ac0a27e1991136c41e103fac847dd06444c8ac3d3eab1","target":"src/pi/session-output.ts","mode":"adapted","symbols":["collectResponseText","getLastAssistantText","finalTurnError","forwardAbortSignal"],"changes":"Exports and strict indexing; all length stops are incomplete candidates; abort handles pre-aborted signals and rejection.","tests":["test/upstream.test.ts","test/pi.test.ts"]},
+    {"source":"src/agent-runner.ts","sha256":"88e61481fd627254ff3ac0a27e1991136c41e103fac847dd06444c8ac3d3eab1","target":"src/pi/runner.ts","mode":"adapted","symbols":["runAgent"],"changes":"Explicit Pi ModelRuntime, managed environment and tools; no ExtensionContext/global skill discovery; per-task model and thinking, caller-scoped image tools.","tests":["test/pi.test.ts"]},
+    {"source":"src/structured-output.ts","sha256":"64b494173caa3c68ad1fd672280f07d29fda497a7187a52f789dabb1e81bccc1","target":"src/pi/structured-output.ts","mode":"adapted","changes":"CompiledSchema interface is local; no workflow host dependency.","tests":["test/upstream.test.ts"]},
+    {"source":"src/agent-manager.ts","sha256":"20c753c13636dc5a2e31f51a4da8144aed04a97e0ad48cc99c7ad988e4451a2a","target":"src/core/orchestrator.ts","mode":"adapted","symbols":["spawn","drainQueue","steer","abort"],"changes":"Single pool and durable TaskStore port; scoped control, batch validation, pending steering, physical slot accounting; no mentions/worktrees/workflow owner.","tests":["test/core.test.ts"]},
+    {"source":"test/abortable.test.ts","sha256":"005779f511d704062f5e0f62312dc6a4636dae4fd8e44368b287558a63470736","target":"test/upstream.test.ts","mode":"test-port","changes":"node:test equivalents of cancelled wait/late rejection/listener cleanup, plus usage/runner regression cases.","tests":[]}
+  ],
+  "notLoaded": ["src/index.ts", "workflow runtime", "schedule", "ui", "worktree", "memory", "nested-tools"],
+  "knowledgeReference": {"repository":"https://gitea.aimo3d.org/han/medix-agent-swarm.git","commit":"81bffb44dc7f1041277567061878d7cdeb1411f5","implementation":"services/knowledge (separate adapter, tracked by OpenSpec tasks 4.x)"}
+}

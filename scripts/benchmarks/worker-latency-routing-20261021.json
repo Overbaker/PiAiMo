@@ -1,0 +1,2393 @@
+{
+  "schemaVersion": 1,
+  "scope": "single approved real-model SDK1.1 worker/DAG synthetic matched experiment",
+  "sourceCommit": "993b310bbf8cf439f83a165f94492fe15f1d1a9e",
+  "startedAt": "2026-10-21T17:54:41.494Z",
+  "finishedAt": "2026-10-21T17:56:33.204Z",
+  "executionExitCode": 0,
+  "newBaseline": true,
+  "attemptedTrials": 18,
+  "qualityPassedTrials": 18,
+  "qualityPassedWorkerOutputs": 42,
+  "logicalModelStarts": 42,
+  "configuredClientMaxRetries": 0,
+  "logicalRetriesObserved": 0,
+  "physicalTransportAttempts": "unknown; SDK transport fallback/reconnect attempts were not independently instrumented",
+  "actualUpstreamProvider": null,
+  "upstreamStatus": "unknown; gateway/model identity is not an authenticated backend-provider receipt",
+  "workspaceIntegrity": {
+    "fileEntries": 3259,
+    "preDigest": "23cddeeb044126bee47c08d1694f412a5f4e4729bc3537b321d05e6c9fd49438",
+    "postDigest": "23cddeeb044126bee47c08d1694f412a5f4e4729bc3537b321d05e6c9fd49438",
+    "unchanged": true
+  },
+  "allFrozenInputsUnchanged": true,
+  "frozenHashes": {
+    "sourceFileSha256": "b76292fdf2ab6deef7a72178a4d4866004781dc5af3721ab2dda8006a28d647c",
+    "runnerSha256": "4627830d4e19eb65405c487c7f5320f87cb26411d1511f7d8e576feb9384be6d",
+    "originalRunnerSha256": "eada4c2b0860e55b58f8a739aca81e85da77de8aa587b97054529818d10afa07",
+    "fixturesSha256": "66b7d7ed57db45b53d3d017353d21851939ebbd45c5a8472614c49b99ea5579a",
+    "concurrencyHelperSha256": "221675640cd6b5a033b541dd35bbe6f7895cfb9b7de239481a4d79ed75cd9c45",
+    "configSha256": "8b80b746937a7623bae82c5ab390bb0f187369b48e2d51463eada7ee567793f1",
+    "fixtureInputDigest": "54bef2ec8c293ebecdee470cf06dfa071f1c27fa9863b2878fa09c1db1a29e4e",
+    "scorerGoldenDigest": "49cc84ffe62ca7dbf81beb7592077aa3002832913ae853bbb4f65dfe5d859a23"
+  },
+  "sdkVersions": {
+    "pi-ai": "1.1.0",
+    "pi-durable": "1.1.0",
+    "pi-codemode": "1.1.0"
+  },
+  "nodeVersion": "v22.22.1",
+  "rawSha256": "64bb07c8b5c2d65f0c58815cb3e8f1f206f7c9ebff78f70cc85c54a927f771e2",
+  "protocolSha256": "daf456a2c3bf4f8ad3e7aca057b3c8b91b6c3f95c75bb9d7989baa50b3f9a548",
+  "pairs": [
+    {
+      "fixtureId": "single-bill",
+      "round": 1,
+      "astraWallMs": 6674,
+      "deepseekLatencyWallMs": 1510,
+      "speedup": 4.419867549668874,
+      "astraWorkerWallMs": 6639,
+      "deepseekWorkerWallMs": 1465,
+      "bothQualityPassed": true
+    },
+    {
+      "fixtureId": "single-bill",
+      "round": 2,
+      "astraWallMs": 7404,
+      "deepseekLatencyWallMs": 796,
+      "speedup": 9.301507537688442,
+      "astraWorkerWallMs": 7394,
+      "deepseekWorkerWallMs": 786,
+      "bothQualityPassed": true
+    },
+    {
+      "fixtureId": "single-bill",
+      "round": 3,
+      "astraWallMs": 7823,
+      "deepseekLatencyWallMs": 828,
+      "speedup": 9.448067632850242,
+      "astraWorkerWallMs": 7815,
+      "deepseekWorkerWallMs": 820,
+      "bothQualityPassed": true
+    },
+    {
+      "fixtureId": "parallel-constraints",
+      "round": 1,
+      "astraWallMs": 6205,
+      "deepseekLatencyWallMs": 1142,
+      "speedup": 5.433450087565674,
+      "astraWorkerWallMs": 6196,
+      "deepseekWorkerWallMs": 1132,
+      "bothQualityPassed": true
+    },
+    {
+      "fixtureId": "parallel-constraints",
+      "round": 2,
+      "astraWallMs": 5961,
+      "deepseekLatencyWallMs": 999,
+      "speedup": 5.966966966966967,
+      "astraWorkerWallMs": 5950,
+      "deepseekWorkerWallMs": 993,
+      "bothQualityPassed": true
+    },
+    {
+      "fixtureId": "parallel-constraints",
+      "round": 3,
+      "astraWallMs": 7552,
+      "deepseekLatencyWallMs": 1176,
+      "speedup": 6.421768707482993,
+      "astraWorkerWallMs": 7541,
+      "deepseekWorkerWallMs": 1165,
+      "bothQualityPassed": true
+    },
+    {
+      "fixtureId": "dependency-chain",
+      "round": 1,
+      "astraWallMs": 19453,
+      "deepseekLatencyWallMs": 5978,
+      "speedup": 3.2540983606557377,
+      "astraWorkerWallMs": 19433,
+      "deepseekWorkerWallMs": 5970,
+      "bothQualityPassed": true
+    },
+    {
+      "fixtureId": "dependency-chain",
+      "round": 2,
+      "astraWallMs": 15893,
+      "deepseekLatencyWallMs": 3072,
+      "speedup": 5.173502604166667,
+      "astraWorkerWallMs": 15884,
+      "deepseekWorkerWallMs": 3062,
+      "bothQualityPassed": true
+    },
+    {
+      "fixtureId": "dependency-chain",
+      "round": 3,
+      "astraWallMs": 16811,
+      "deepseekLatencyWallMs": 1959,
+      "speedup": 8.58141909137315,
+      "astraWorkerWallMs": 16802,
+      "deepseekWorkerWallMs": 1952,
+      "bothQualityPassed": true
+    }
+  ],
+  "fixtureMedianPairedSpeedups": {
+    "single-bill": 9.301507537688442,
+    "parallel-constraints": 5.966966966966967,
+    "dependency-chain": 5.173502604166667
+  },
+  "allNineMedianPairedSpeedup": 5.966966966966967,
+  "pooledWallSpeedup": 5.3709049255441,
+  "arms": [
+    {
+      "candidate": "astra-high",
+      "passedTrials": 9,
+      "modelCalls": 21,
+      "totalWallMs": 93776,
+      "tokens": {
+        "input": 3729,
+        "output": 1090,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 517,
+        "totalTokens": 4819
+      },
+      "estimatedSdkCostUsd": 0.09179000000000001
+    },
+    {
+      "candidate": "deepseek-low-latency",
+      "passedTrials": 9,
+      "modelCalls": 21,
+      "totalWallMs": 17460,
+      "tokens": {
+        "input": 3787,
+        "output": 1951,
+        "cacheRead": 512,
+        "cacheWrite": 0,
+        "reasoning": 1444,
+        "totalTokens": 6250
+      },
+      "estimatedSdkCostUsd": 0.001740186
+    }
+  ],
+  "trials": [
+    {
+      "candidate": "astra-high",
+      "fixtureId": "single-bill",
+      "round": 1,
+      "passed": true,
+      "wallMs": 6674,
+      "workerWallMs": 6639,
+      "setupMs": 35,
+      "modelWindowMs": 6584,
+      "sumModelCallDurationMs": 6584,
+      "observedModelConcurrency": 1,
+      "expectedModelCalls": 1,
+      "modelCalls": 1,
+      "logicalRetriesObserved": 0,
+      "timedOut": false,
+      "registryUnchanged": true,
+      "quality": [
+        {
+          "packageId": "bill",
+          "state": "completed",
+          "passed": true
+        }
+      ],
+      "reservationTiming": [
+        {
+          "packageId": "bill",
+          "reservationToRunningMs": 0,
+          "runningToReleaseMs": 6618
+        }
+      ],
+      "calls": [
+        {
+          "globalCallOrdinal": 1,
+          "packageId": "bill",
+          "durationMs": 6584,
+          "stopReason": "stop",
+          "returnedModel": "gpt-6-astra",
+          "usage": {
+            "input": 160,
+            "output": 63,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 31,
+            "totalTokens": 223,
+            "cost": {
+              "input": 0.0016,
+              "output": 0.00315,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.00475
+            }
+          },
+          "inputTranscriptDigest": "763f405d50fbb2880a5284e249d8510764876a7ac0db7e06e675adb73a99fdc0",
+          "wirePayloadDigest": "c076e10a7cb0b33a25a4d7cc50438e876af5edb62e5e109ef8a9912117a6b5a2",
+          "wireMessagesDigest": "26a89cd5b6f03148c21ae13dc373981c316fb4b932b3e75c6e5d603b5aff01d5",
+          "providerRouting": null,
+          "reasoning": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "actualUpstreamProvider": null
+        }
+      ],
+      "inputDigest": "fd7ddc441e5c8034676c5072dad0aba1f616e1ce222d9e45edda457c8c9a8cd4",
+      "qualityDigest": "cace3f7353209c85bec851bdfcef96b0b41b59a0184e50e40226620aa4b811a8"
+    },
+    {
+      "candidate": "deepseek-low-latency",
+      "fixtureId": "single-bill",
+      "round": 1,
+      "passed": true,
+      "wallMs": 1510,
+      "workerWallMs": 1465,
+      "setupMs": 45,
+      "modelWindowMs": 1425,
+      "sumModelCallDurationMs": 1425,
+      "observedModelConcurrency": 1,
+      "expectedModelCalls": 1,
+      "modelCalls": 1,
+      "logicalRetriesObserved": 0,
+      "timedOut": false,
+      "registryUnchanged": true,
+      "quality": [
+        {
+          "packageId": "bill",
+          "state": "completed",
+          "passed": true
+        }
+      ],
+      "reservationTiming": [
+        {
+          "packageId": "bill",
+          "reservationToRunningMs": 0,
+          "runningToReleaseMs": 1460
+        }
+      ],
+      "calls": [
+        {
+          "globalCallOrdinal": 2,
+          "packageId": "bill",
+          "durationMs": 1425,
+          "stopReason": "stop",
+          "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+          "usage": {
+            "input": 186,
+            "output": 124,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 95,
+            "totalTokens": 310,
+            "cost": {
+              "input": 2.7899999999999997e-05,
+              "output": 7.439999999999999e-05,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.00010229999999999999
+            }
+          },
+          "inputTranscriptDigest": "4d7e3d4ee70fcb57aad32206c096a8ad711f1f575de72c0a79860bd5e65c8829",
+          "wirePayloadDigest": "461881e597ded81047dbe81447fca47b9f8b7810bfaa410a714f7d11a7984e64",
+          "wireMessagesDigest": "4924bf521218f6df8e5d4107d0def56d2139dc2f5869d16bbddbda8140c3bc66",
+          "providerRouting": {
+            "sort": "latency"
+          },
+          "reasoning": {
+            "effort": "low"
+          },
+          "actualUpstreamProvider": null
+        }
+      ],
+      "inputDigest": "fd7ddc441e5c8034676c5072dad0aba1f616e1ce222d9e45edda457c8c9a8cd4",
+      "qualityDigest": "cace3f7353209c85bec851bdfcef96b0b41b59a0184e50e40226620aa4b811a8"
+    },
+    {
+      "candidate": "deepseek-low-latency",
+      "fixtureId": "parallel-constraints",
+      "round": 1,
+      "passed": true,
+      "wallMs": 1142,
+      "workerWallMs": 1132,
+      "setupMs": 10,
+      "modelWindowMs": 1116,
+      "sumModelCallDurationMs": 2948,
+      "observedModelConcurrency": 3,
+      "expectedModelCalls": 3,
+      "modelCalls": 3,
+      "logicalRetriesObserved": 0,
+      "timedOut": false,
+      "registryUnchanged": true,
+      "quality": [
+        {
+          "packageId": "area",
+          "state": "completed",
+          "passed": true
+        },
+        {
+          "packageId": "egress",
+          "state": "completed",
+          "passed": true
+        },
+        {
+          "packageId": "spacing",
+          "state": "completed",
+          "passed": true
+        }
+      ],
+      "reservationTiming": [
+        {
+          "packageId": "area",
+          "reservationToRunningMs": 0,
+          "runningToReleaseMs": 770
+        },
+        {
+          "packageId": "egress",
+          "reservationToRunningMs": 0,
+          "runningToReleaseMs": 1092
+        },
+        {
+          "packageId": "spacing",
+          "reservationToRunningMs": 0,
+          "runningToReleaseMs": 1129
+        }
+      ],
+      "calls": [
+        {
+          "globalCallOrdinal": 3,
+          "packageId": "area",
+          "durationMs": 756,
+          "stopReason": "stop",
+          "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+          "usage": {
+            "input": 166,
+            "output": 102,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 80,
+            "totalTokens": 268,
+            "cost": {
+              "input": 2.49e-05,
+              "output": 6.12e-05,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 8.609999999999999e-05
+            }
+          },
+          "inputTranscriptDigest": "d430b62d59750b12c7792b7f861a42261908e65c0ca007c50dfe7c6b95815b88",
+          "wirePayloadDigest": "e47c7615a2283c98cd726d11ebdb627007ec2b6f24e4ce342076396a9273a8b8",
+          "wireMessagesDigest": "a046a164add17d1cd8f81af5470938207dfe45a2623e97d8b3f3abdc4c4ad40b",
+          "providerRouting": {
+            "sort": "latency"
+          },
+          "reasoning": {
+            "effort": "low"
+          },
+          "actualUpstreamProvider": null
+        },
+        {
+          "globalCallOrdinal": 4,
+          "packageId": "egress",
+          "durationMs": 1077,
+          "stopReason": "stop",
+          "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+          "usage": {
+            "input": 161,
+            "output": 80,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 60,
+            "totalTokens": 241,
+            "cost": {
+              "input": 2.4149999999999997e-05,
+              "output": 4.8e-05,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 7.214999999999999e-05
+            }
+          },
+          "inputTranscriptDigest": "abcd37475036139c3ed62c9a3e939d6077e90ffe3958ba76b3970dd93e45055d",
+          "wirePayloadDigest": "981cc3c0833750554020ef5a42e4be1807dd14cf3541b91c66e196ffb89f8e31",
+          "wireMessagesDigest": "e6fa77b379710000aad3d2d7d724213c511c260a8070b4e4b709c865f951dd98",
+          "providerRouting": {
+            "sort": "latency"
+          },
+          "reasoning": {
+            "effort": "low"
+          },
+          "actualUpstreamProvider": null
+        },
+        {
+          "globalCallOrdinal": 5,
+          "packageId": "spacing",
+          "durationMs": 1115,
+          "stopReason": "stop",
+          "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+          "usage": {
+            "input": 170,
+            "output": 111,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 76,
+            "totalTokens": 281,
+            "cost": {
+              "input": 2.55e-05,
+              "output": 6.659999999999999e-05,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 9.209999999999999e-05
+            }
+          },
+          "inputTranscriptDigest": "dc5f29cf63adba980f98c62516b72b10ed62c695bccf963e8f3eb13dc8b9cba0",
+          "wirePayloadDigest": "b76b80ac21cbc1f9eb043c8ea8db7efdcb0578f5639de6c28dedf73299a5d733",
+          "wireMessagesDigest": "6bb786ebc54d65197e959b5e939b99b94286e5666621ac358c4ee96b403aa095",
+          "providerRouting": {
+            "sort": "latency"
+          },
+          "reasoning": {
+            "effort": "low"
+          },
+          "actualUpstreamProvider": null
+        }
+      ],
+      "inputDigest": "fd616ec62847d60cdc4cfe05ef555875e87bafd2ed849773517214c312712c02",
+      "qualityDigest": "f8de58fbfbc85e77a3da374da0aea816378ab6377d0f22b2cae40ee40579162c"
+    },
+    {
+      "candidate": "astra-high",
+      "fixtureId": "parallel-constraints",
+      "round": 1,
+      "passed": true,
+      "wallMs": 6205,
+      "workerWallMs": 6196,
+      "setupMs": 9,
+      "modelWindowMs": 6184,
+      "sumModelCallDurationMs": 15747,
+      "observedModelConcurrency": 3,
+      "expectedModelCalls": 3,
+      "modelCalls": 3,
+      "logicalRetriesObserved": 0,
+      "timedOut": false,
+      "registryUnchanged": true,
+      "quality": [
+        {
+          "packageId": "area",
+          "state": "completed",
+          "passed": true
+        },
+        {
+          "packageId": "egress",
+          "state": "completed",
+          "passed": true
+        },
+        {
+          "packageId": "spacing",
+          "state": "completed",
+          "passed": true
+        }
+      ],
+      "reservationTiming": [
+        {
+          "packageId": "area",
+          "reservationToRunningMs": 0,
+          "runningToReleaseMs": 6194
+        },
+        {
+          "packageId": "egress",
+          "reservationToRunningMs": 0,
+          "runningToReleaseMs": 5094
+        },
+        {
+          "packageId": "spacing",
+          "reservationToRunningMs": 0,
+          "runningToReleaseMs": 4491
+        }
+      ],
+      "calls": [
+        {
+          "globalCallOrdinal": 6,
+          "packageId": "area",
+          "durationMs": 6184,
+          "stopReason": "stop",
+          "returnedModel": "gpt-6-astra",
+          "usage": {
+            "input": 141,
+            "output": 45,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 20,
+            "totalTokens": 186,
+            "cost": {
+              "input": 0.00141,
+              "output": 0.0022500000000000003,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.00366
+            }
+          },
+          "inputTranscriptDigest": "fd26497117273c526eb4d817ffca9c898c7292cb85c9cb8a03bdb00f926beb19",
+          "wirePayloadDigest": "a9e901d5369346b2f40866625fee62ab36fdd5fec3325f1b38a978c5095b268c",
+          "wireMessagesDigest": "df6fd3bfa59151e2fd310d1eef583e1ac6be0c54753a6008b5bdeb58e275516c",
+          "providerRouting": null,
+          "reasoning": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "actualUpstreamProvider": null
+        },
+        {
+          "globalCallOrdinal": 7,
+          "packageId": "egress",
+          "durationMs": 5083,
+          "stopReason": "stop",
+          "returnedModel": "gpt-6-astra",
+          "usage": {
+            "input": 135,
+            "output": 43,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 20,
+            "totalTokens": 178,
+            "cost": {
+              "input": 0.00135,
+              "output": 0.00215,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.0035
+            }
+          },
+          "inputTranscriptDigest": "51f8c2fb8725e070cfb0893cdc7d5d6845b3f0ea38b84345aed5ed74146a943b",
+          "wirePayloadDigest": "0e7ee64e97b59de810dee6c66b60dde92677c28932ad2d956867fdfeb9dda547",
+          "wireMessagesDigest": "5e833846b18fc4f0c15ba46eb5869161bbdc25116d48c6886d8e86e407db191e",
+          "providerRouting": null,
+          "reasoning": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "actualUpstreamProvider": null
+        },
+        {
+          "globalCallOrdinal": 8,
+          "packageId": "spacing",
+          "durationMs": 4480,
+          "stopReason": "stop",
+          "returnedModel": "gpt-6-astra",
+          "usage": {
+            "input": 143,
+            "output": 64,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 27,
+            "totalTokens": 207,
+            "cost": {
+              "input": 0.00143,
+              "output": 0.0032,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.0046300000000000004
+            }
+          },
+          "inputTranscriptDigest": "034220157041c89e193846c2665dfdc9c2c09b15afd6c406930737f3e5aab4ad",
+          "wirePayloadDigest": "cc5b2342346b556329ed5b5e683e79f3e66c39cace790e1062cc562806f1d89b",
+          "wireMessagesDigest": "97f8b0e67a22cab455de08862072ff65d234e0415f5648cf969565ff382267cd",
+          "providerRouting": null,
+          "reasoning": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "actualUpstreamProvider": null
+        }
+      ],
+      "inputDigest": "fd616ec62847d60cdc4cfe05ef555875e87bafd2ed849773517214c312712c02",
+      "qualityDigest": "f8de58fbfbc85e77a3da374da0aea816378ab6377d0f22b2cae40ee40579162c"
+    },
+    {
+      "candidate": "astra-high",
+      "fixtureId": "dependency-chain",
+      "round": 1,
+      "passed": true,
+      "wallMs": 19453,
+      "workerWallMs": 19433,
+      "setupMs": 20,
+      "modelWindowMs": 19424,
+      "sumModelCallDurationMs": 19408,
+      "observedModelConcurrency": 1,
+      "expectedModelCalls": 3,
+      "modelCalls": 3,
+      "logicalRetriesObserved": 0,
+      "timedOut": false,
+      "registryUnchanged": true,
+      "quality": [
+        {
+          "packageId": "area",
+          "state": "completed",
+          "passed": true
+        },
+        {
+          "packageId": "occupancy",
+          "state": "completed",
+          "passed": true
+        },
+        {
+          "packageId": "egress",
+          "state": "completed",
+          "passed": true
+        }
+      ],
+      "reservationTiming": [
+        {
+          "packageId": "area",
+          "reservationToRunningMs": 0,
+          "runningToReleaseMs": 5227
+        },
+        {
+          "packageId": "occupancy",
+          "reservationToRunningMs": 5229,
+          "runningToReleaseMs": 8120
+        },
+        {
+          "packageId": "egress",
+          "reservationToRunningMs": 13351,
+          "runningToReleaseMs": 6080
+        }
+      ],
+      "calls": [
+        {
+          "globalCallOrdinal": 9,
+          "packageId": "area",
+          "durationMs": 5220,
+          "stopReason": "stop",
+          "returnedModel": "gpt-6-astra",
+          "usage": {
+            "input": 122,
+            "output": 42,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 21,
+            "totalTokens": 164,
+            "cost": {
+              "input": 0.0012200000000000002,
+              "output": 0.0021000000000000003,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.0033200000000000005
+            }
+          },
+          "inputTranscriptDigest": "ca75c881d1012a6faf875627729cd1ab05a2320245c76d2bfa9c169ba23bfcde",
+          "wirePayloadDigest": "3075815a5dd47d7feefe7e8f75b77081974f6c1535507967bcc58e102d501cfb",
+          "wireMessagesDigest": "8fad34a4ecb419ea9ab69419fbfbe76da6bd962528209f81d6da23cbb2ca7ed5",
+          "providerRouting": null,
+          "reasoning": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "actualUpstreamProvider": null
+        },
+        {
+          "globalCallOrdinal": 10,
+          "packageId": "occupancy",
+          "durationMs": 8113,
+          "stopReason": "stop",
+          "returnedModel": "gpt-6-astra",
+          "usage": {
+            "input": 261,
+            "output": 44,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 21,
+            "totalTokens": 305,
+            "cost": {
+              "input": 0.0026100000000000003,
+              "output": 0.0022,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.00481
+            }
+          },
+          "inputTranscriptDigest": "4dea36cb0b5c4c2db83f560ccc9403f040f6683ec57af3ce03ee16550c1ef5ec",
+          "wirePayloadDigest": "cfe5ff5d248a0624a4d19e0159912413e684931b88d7663f3e9fe40deb04b4f2",
+          "wireMessagesDigest": "aaf9f71dbd86244c52ec3756177c8403eb8e2337a4294df805765d5f7951dc50",
+          "providerRouting": null,
+          "reasoning": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "actualUpstreamProvider": null
+        },
+        {
+          "globalCallOrdinal": 11,
+          "packageId": "egress",
+          "durationMs": 6075,
+          "stopReason": "stop",
+          "returnedModel": "gpt-6-astra",
+          "usage": {
+            "input": 281,
+            "output": 48,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 18,
+            "totalTokens": 329,
+            "cost": {
+              "input": 0.0028100000000000004,
+              "output": 0.0024000000000000002,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.005210000000000001
+            }
+          },
+          "inputTranscriptDigest": "c228e47be00bb7f1b076fd91fff02ba7741e6bdfa4db94e1e23882ab17391246",
+          "wirePayloadDigest": "b6b7ac1765a13a46fe1c35ccafd69e20d255e1ba55c855b8270b66e6fdc10cf4",
+          "wireMessagesDigest": "e7bce2856c6982524bddcb64e78c5bbcfb4f5dcdc27c218a9ab71248fd30d9e3",
+          "providerRouting": null,
+          "reasoning": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "actualUpstreamProvider": null
+        }
+      ],
+      "inputDigest": "9bcac865407d3ba25957e102bcd8c8de9fb925aa9cb4f3f350013ce197b9a7e7",
+      "qualityDigest": "5896cef30461b087ecf193f4e28477625e900b05d08422cc6afa3839cffaad3f"
+    },
+    {
+      "candidate": "deepseek-low-latency",
+      "fixtureId": "dependency-chain",
+      "round": 1,
+      "passed": true,
+      "wallMs": 5978,
+      "workerWallMs": 5970,
+      "setupMs": 8,
+      "modelWindowMs": 5961,
+      "sumModelCallDurationMs": 5948,
+      "observedModelConcurrency": 1,
+      "expectedModelCalls": 3,
+      "modelCalls": 3,
+      "logicalRetriesObserved": 0,
+      "timedOut": false,
+      "registryUnchanged": true,
+      "quality": [
+        {
+          "packageId": "area",
+          "state": "completed",
+          "passed": true
+        },
+        {
+          "packageId": "occupancy",
+          "state": "completed",
+          "passed": true
+        },
+        {
+          "packageId": "egress",
+          "state": "completed",
+          "passed": true
+        }
+      ],
+      "reservationTiming": [
+        {
+          "packageId": "area",
+          "reservationToRunningMs": 0,
+          "runningToReleaseMs": 950
+        },
+        {
+          "packageId": "occupancy",
+          "reservationToRunningMs": 951,
+          "runningToReleaseMs": 782
+        },
+        {
+          "packageId": "egress",
+          "reservationToRunningMs": 1735,
+          "runningToReleaseMs": 4234
+        }
+      ],
+      "calls": [
+        {
+          "globalCallOrdinal": 12,
+          "packageId": "area",
+          "durationMs": 943,
+          "stopReason": "stop",
+          "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+          "usage": {
+            "input": 148,
+            "output": 79,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 62,
+            "totalTokens": 227,
+            "cost": {
+              "input": 2.2199999999999998e-05,
+              "output": 4.74e-05,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 6.96e-05
+            }
+          },
+          "inputTranscriptDigest": "97a8588167ce305f405970e25212ad87eab396c1a0462d424e3c126a9faaf9f9",
+          "wirePayloadDigest": "73db5fe50e764ab50f6100ca784574e06c126efc7ed040c6e9bb849f01216d6e",
+          "wireMessagesDigest": "c60cabc601736dc89c394b09d58d3acfc61d03be12ec34dd119fdc3167847271",
+          "providerRouting": {
+            "sort": "latency"
+          },
+          "reasoning": {
+            "effort": "low"
+          },
+          "actualUpstreamProvider": null
+        },
+        {
+          "globalCallOrdinal": 13,
+          "packageId": "occupancy",
+          "durationMs": 777,
+          "stopReason": "stop",
+          "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+          "usage": {
+            "input": 290,
+            "output": 60,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 41,
+            "totalTokens": 350,
+            "cost": {
+              "input": 4.35e-05,
+              "output": 3.6e-05,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 7.950000000000001e-05
+            }
+          },
+          "inputTranscriptDigest": "25d9f2a307f3f699755ed6284b86917a9a3a3c2c9ca526511018c85aa49f73f4",
+          "wirePayloadDigest": "60fb084e6a6b58b8f1d622aa0f9f1a4017888507020bde5ee02eb1b3ac613012",
+          "wireMessagesDigest": "428e9304bd742b41aec1cdbf80e19496a09c635eb18f42a1cd8f3675c797a8ac",
+          "providerRouting": {
+            "sort": "latency"
+          },
+          "reasoning": {
+            "effort": "low"
+          },
+          "actualUpstreamProvider": null
+        },
+        {
+          "globalCallOrdinal": 14,
+          "packageId": "egress",
+          "durationMs": 4228,
+          "stopReason": "stop",
+          "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+          "usage": {
+            "input": 312,
+            "output": 87,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 60,
+            "totalTokens": 399,
+            "cost": {
+              "input": 4.68e-05,
+              "output": 5.2199999999999995e-05,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 9.9e-05
+            }
+          },
+          "inputTranscriptDigest": "4f1a70f3a803d45b816f92f107ff64c5a53ccfc60f8464aa25f036088e3cb54e",
+          "wirePayloadDigest": "51dc9bd3073de2427a655b71ddac0dcc043873e31bfb06cc77fe075bda8ddd59",
+          "wireMessagesDigest": "9b307276e4a26a4d6e1ed3344e67fd950c0a2a36bb1c085d5e7b2f08e902c558",
+          "providerRouting": {
+            "sort": "latency"
+          },
+          "reasoning": {
+            "effort": "low"
+          },
+          "actualUpstreamProvider": null
+        }
+      ],
+      "inputDigest": "9bcac865407d3ba25957e102bcd8c8de9fb925aa9cb4f3f350013ce197b9a7e7",
+      "qualityDigest": "5896cef30461b087ecf193f4e28477625e900b05d08422cc6afa3839cffaad3f"
+    },
+    {
+      "candidate": "deepseek-low-latency",
+      "fixtureId": "single-bill",
+      "round": 2,
+      "passed": true,
+      "wallMs": 796,
+      "workerWallMs": 786,
+      "setupMs": 10,
+      "modelWindowMs": 778,
+      "sumModelCallDurationMs": 778,
+      "observedModelConcurrency": 1,
+      "expectedModelCalls": 1,
+      "modelCalls": 1,
+      "logicalRetriesObserved": 0,
+      "timedOut": false,
+      "registryUnchanged": true,
+      "quality": [
+        {
+          "packageId": "bill",
+          "state": "completed",
+          "passed": true
+        }
+      ],
+      "reservationTiming": [
+        {
+          "packageId": "bill",
+          "reservationToRunningMs": 0,
+          "runningToReleaseMs": 785
+        }
+      ],
+      "calls": [
+        {
+          "globalCallOrdinal": 15,
+          "packageId": "bill",
+          "durationMs": 778,
+          "stopReason": "stop",
+          "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+          "usage": {
+            "input": 186,
+            "output": 109,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 80,
+            "totalTokens": 295,
+            "cost": {
+              "input": 2.7899999999999997e-05,
+              "output": 6.539999999999999e-05,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 9.329999999999999e-05
+            }
+          },
+          "inputTranscriptDigest": "f66bc317ddc589cb386e9b96e7f0d987be8ade6b00ab150ef59f50204393bf4b",
+          "wirePayloadDigest": "461881e597ded81047dbe81447fca47b9f8b7810bfaa410a714f7d11a7984e64",
+          "wireMessagesDigest": "4924bf521218f6df8e5d4107d0def56d2139dc2f5869d16bbddbda8140c3bc66",
+          "providerRouting": {
+            "sort": "latency"
+          },
+          "reasoning": {
+            "effort": "low"
+          },
+          "actualUpstreamProvider": null
+        }
+      ],
+      "inputDigest": "fd7ddc441e5c8034676c5072dad0aba1f616e1ce222d9e45edda457c8c9a8cd4",
+      "qualityDigest": "cace3f7353209c85bec851bdfcef96b0b41b59a0184e50e40226620aa4b811a8"
+    },
+    {
+      "candidate": "astra-high",
+      "fixtureId": "single-bill",
+      "round": 2,
+      "passed": true,
+      "wallMs": 7404,
+      "workerWallMs": 7394,
+      "setupMs": 10,
+      "modelWindowMs": 7387,
+      "sumModelCallDurationMs": 7387,
+      "observedModelConcurrency": 1,
+      "expectedModelCalls": 1,
+      "modelCalls": 1,
+      "logicalRetriesObserved": 0,
+      "timedOut": false,
+      "registryUnchanged": true,
+      "quality": [
+        {
+          "packageId": "bill",
+          "state": "completed",
+          "passed": true
+        }
+      ],
+      "reservationTiming": [
+        {
+          "packageId": "bill",
+          "reservationToRunningMs": 0,
+          "runningToReleaseMs": 7393
+        }
+      ],
+      "calls": [
+        {
+          "globalCallOrdinal": 16,
+          "packageId": "bill",
+          "durationMs": 7387,
+          "stopReason": "stop",
+          "returnedModel": "gpt-6-astra",
+          "usage": {
+            "input": 160,
+            "output": 60,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 28,
+            "totalTokens": 220,
+            "cost": {
+              "input": 0.0016,
+              "output": 0.003,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.0046
+            }
+          },
+          "inputTranscriptDigest": "0611e56a9f196f5fca450f518d65f51dacd76f2259800a1935f71d3d7729fbc5",
+          "wirePayloadDigest": "c35546b9460c08ca50d93bcd28c5a6568c5d1e54e3151ef4096bff51616e6926",
+          "wireMessagesDigest": "26a89cd5b6f03148c21ae13dc373981c316fb4b932b3e75c6e5d603b5aff01d5",
+          "providerRouting": null,
+          "reasoning": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "actualUpstreamProvider": null
+        }
+      ],
+      "inputDigest": "fd7ddc441e5c8034676c5072dad0aba1f616e1ce222d9e45edda457c8c9a8cd4",
+      "qualityDigest": "cace3f7353209c85bec851bdfcef96b0b41b59a0184e50e40226620aa4b811a8"
+    },
+    {
+      "candidate": "astra-high",
+      "fixtureId": "parallel-constraints",
+      "round": 2,
+      "passed": true,
+      "wallMs": 5961,
+      "workerWallMs": 5950,
+      "setupMs": 11,
+      "modelWindowMs": 5936,
+      "sumModelCallDurationMs": 14961,
+      "observedModelConcurrency": 3,
+      "expectedModelCalls": 3,
+      "modelCalls": 3,
+      "logicalRetriesObserved": 0,
+      "timedOut": false,
+      "registryUnchanged": true,
+      "quality": [
+        {
+          "packageId": "area",
+          "state": "completed",
+          "passed": true
+        },
+        {
+          "packageId": "egress",
+          "state": "completed",
+          "passed": true
+        },
+        {
+          "packageId": "spacing",
+          "state": "completed",
+          "passed": true
+        }
+      ],
+      "reservationTiming": [
+        {
+          "packageId": "area",
+          "reservationToRunningMs": 0,
+          "runningToReleaseMs": 5948
+        },
+        {
+          "packageId": "egress",
+          "reservationToRunningMs": 0,
+          "runningToReleaseMs": 4628
+        },
+        {
+          "packageId": "spacing",
+          "reservationToRunningMs": 0,
+          "runningToReleaseMs": 4422
+        }
+      ],
+      "calls": [
+        {
+          "globalCallOrdinal": 17,
+          "packageId": "area",
+          "durationMs": 5936,
+          "stopReason": "stop",
+          "returnedModel": "gpt-6-astra",
+          "usage": {
+            "input": 141,
+            "output": 43,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 18,
+            "totalTokens": 184,
+            "cost": {
+              "input": 0.00141,
+              "output": 0.00215,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.00356
+            }
+          },
+          "inputTranscriptDigest": "1063131288c4bb7604066f8266422e0a3c660290c85a6377a3fd9e587e5a86b7",
+          "wirePayloadDigest": "a2f24df71ec05807e4adcd856f4148d45c4a516a667134a011433ea4d8b6c525",
+          "wireMessagesDigest": "df6fd3bfa59151e2fd310d1eef583e1ac6be0c54753a6008b5bdeb58e275516c",
+          "providerRouting": null,
+          "reasoning": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "actualUpstreamProvider": null
+        },
+        {
+          "globalCallOrdinal": 18,
+          "packageId": "egress",
+          "durationMs": 4616,
+          "stopReason": "stop",
+          "returnedModel": "gpt-6-astra",
+          "usage": {
+            "input": 135,
+            "output": 42,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 19,
+            "totalTokens": 177,
+            "cost": {
+              "input": 0.00135,
+              "output": 0.0021000000000000003,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.0034500000000000004
+            }
+          },
+          "inputTranscriptDigest": "816486885c1f1ad4a27bf90f5e5fc9197874aef6cdee1b22d71f6330d85acf70",
+          "wirePayloadDigest": "dab8ffe61142269ed789c2adfc4d1bfb5969d00b4cd53e856fdafce659627b28",
+          "wireMessagesDigest": "5e833846b18fc4f0c15ba46eb5869161bbdc25116d48c6886d8e86e407db191e",
+          "providerRouting": null,
+          "reasoning": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "actualUpstreamProvider": null
+        },
+        {
+          "globalCallOrdinal": 19,
+          "packageId": "spacing",
+          "durationMs": 4409,
+          "stopReason": "stop",
+          "returnedModel": "gpt-6-astra",
+          "usage": {
+            "input": 143,
+            "output": 68,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 31,
+            "totalTokens": 211,
+            "cost": {
+              "input": 0.00143,
+              "output": 0.0034000000000000002,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.00483
+            }
+          },
+          "inputTranscriptDigest": "b8ec440ccca91f8c8e55c220b3be7e55b4823fa2c7ed8ec7c636958081370e6f",
+          "wirePayloadDigest": "ff403bfc8622baffccd71fed1e57c6d74710aed56653c1581031261ed8a89713",
+          "wireMessagesDigest": "97f8b0e67a22cab455de08862072ff65d234e0415f5648cf969565ff382267cd",
+          "providerRouting": null,
+          "reasoning": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "actualUpstreamProvider": null
+        }
+      ],
+      "inputDigest": "fd616ec62847d60cdc4cfe05ef555875e87bafd2ed849773517214c312712c02",
+      "qualityDigest": "f8de58fbfbc85e77a3da374da0aea816378ab6377d0f22b2cae40ee40579162c"
+    },
+    {
+      "candidate": "deepseek-low-latency",
+      "fixtureId": "parallel-constraints",
+      "round": 2,
+      "passed": true,
+      "wallMs": 999,
+      "workerWallMs": 993,
+      "setupMs": 6,
+      "modelWindowMs": 981,
+      "sumModelCallDurationMs": 2541,
+      "observedModelConcurrency": 3,
+      "expectedModelCalls": 3,
+      "modelCalls": 3,
+      "logicalRetriesObserved": 0,
+      "timedOut": false,
+      "registryUnchanged": true,
+      "quality": [
+        {
+          "packageId": "area",
+          "state": "completed",
+          "passed": true
+        },
+        {
+          "packageId": "egress",
+          "state": "completed",
+          "passed": true
+        },
+        {
+          "packageId": "spacing",
+          "state": "completed",
+          "passed": true
+        }
+      ],
+      "reservationTiming": [
+        {
+          "packageId": "area",
+          "reservationToRunningMs": 0,
+          "runningToReleaseMs": 760
+        },
+        {
+          "packageId": "egress",
+          "reservationToRunningMs": 0,
+          "runningToReleaseMs": 991
+        },
+        {
+          "packageId": "spacing",
+          "reservationToRunningMs": 0,
+          "runningToReleaseMs": 824
+        }
+      ],
+      "calls": [
+        {
+          "globalCallOrdinal": 20,
+          "packageId": "area",
+          "durationMs": 749,
+          "stopReason": "stop",
+          "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+          "usage": {
+            "input": 166,
+            "output": 94,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 72,
+            "totalTokens": 260,
+            "cost": {
+              "input": 2.49e-05,
+              "output": 5.6399999999999995e-05,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 8.13e-05
+            }
+          },
+          "inputTranscriptDigest": "1f5c77394454075ed01081d0a4ce15b49199cca527021b3424a1264e68c12f70",
+          "wirePayloadDigest": "e47c7615a2283c98cd726d11ebdb627007ec2b6f24e4ce342076396a9273a8b8",
+          "wireMessagesDigest": "a046a164add17d1cd8f81af5470938207dfe45a2623e97d8b3f3abdc4c4ad40b",
+          "providerRouting": {
+            "sort": "latency"
+          },
+          "reasoning": {
+            "effort": "low"
+          },
+          "actualUpstreamProvider": null
+        },
+        {
+          "globalCallOrdinal": 21,
+          "packageId": "egress",
+          "durationMs": 980,
+          "stopReason": "stop",
+          "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+          "usage": {
+            "input": 161,
+            "output": 99,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 79,
+            "totalTokens": 260,
+            "cost": {
+              "input": 2.4149999999999997e-05,
+              "output": 5.94e-05,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 8.355e-05
+            }
+          },
+          "inputTranscriptDigest": "85e0f03c98598d31562a94deb25836555b8c3779666df54ab9c551a5f0c37e01",
+          "wirePayloadDigest": "981cc3c0833750554020ef5a42e4be1807dd14cf3541b91c66e196ffb89f8e31",
+          "wireMessagesDigest": "e6fa77b379710000aad3d2d7d724213c511c260a8070b4e4b709c865f951dd98",
+          "providerRouting": {
+            "sort": "latency"
+          },
+          "reasoning": {
+            "effort": "low"
+          },
+          "actualUpstreamProvider": null
+        },
+        {
+          "globalCallOrdinal": 22,
+          "packageId": "spacing",
+          "durationMs": 812,
+          "stopReason": "stop",
+          "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+          "usage": {
+            "input": 170,
+            "output": 114,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 79,
+            "totalTokens": 284,
+            "cost": {
+              "input": 2.55e-05,
+              "output": 6.84e-05,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 9.389999999999999e-05
+            }
+          },
+          "inputTranscriptDigest": "41ba5ac0ac251b54934cd7c7a087de09243a20d98c1fab20c4dd3fee3bc98fca",
+          "wirePayloadDigest": "b76b80ac21cbc1f9eb043c8ea8db7efdcb0578f5639de6c28dedf73299a5d733",
+          "wireMessagesDigest": "6bb786ebc54d65197e959b5e939b99b94286e5666621ac358c4ee96b403aa095",
+          "providerRouting": {
+            "sort": "latency"
+          },
+          "reasoning": {
+            "effort": "low"
+          },
+          "actualUpstreamProvider": null
+        }
+      ],
+      "inputDigest": "fd616ec62847d60cdc4cfe05ef555875e87bafd2ed849773517214c312712c02",
+      "qualityDigest": "f8de58fbfbc85e77a3da374da0aea816378ab6377d0f22b2cae40ee40579162c"
+    },
+    {
+      "candidate": "deepseek-low-latency",
+      "fixtureId": "dependency-chain",
+      "round": 2,
+      "passed": true,
+      "wallMs": 3072,
+      "workerWallMs": 3062,
+      "setupMs": 10,
+      "modelWindowMs": 3051,
+      "sumModelCallDurationMs": 3037,
+      "observedModelConcurrency": 1,
+      "expectedModelCalls": 3,
+      "modelCalls": 3,
+      "logicalRetriesObserved": 0,
+      "timedOut": false,
+      "registryUnchanged": true,
+      "quality": [
+        {
+          "packageId": "area",
+          "state": "completed",
+          "passed": true
+        },
+        {
+          "packageId": "occupancy",
+          "state": "completed",
+          "passed": true
+        },
+        {
+          "packageId": "egress",
+          "state": "completed",
+          "passed": true
+        }
+      ],
+      "reservationTiming": [
+        {
+          "packageId": "area",
+          "reservationToRunningMs": 0,
+          "runningToReleaseMs": 1400
+        },
+        {
+          "packageId": "occupancy",
+          "reservationToRunningMs": 1401,
+          "runningToReleaseMs": 994
+        },
+        {
+          "packageId": "egress",
+          "reservationToRunningMs": 2396,
+          "runningToReleaseMs": 664
+        }
+      ],
+      "calls": [
+        {
+          "globalCallOrdinal": 23,
+          "packageId": "area",
+          "durationMs": 1391,
+          "stopReason": "stop",
+          "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+          "usage": {
+            "input": 148,
+            "output": 82,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 65,
+            "totalTokens": 230,
+            "cost": {
+              "input": 2.2199999999999998e-05,
+              "output": 4.9199999999999997e-05,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 7.14e-05
+            }
+          },
+          "inputTranscriptDigest": "cd71981e88ba28ea3b922d5efdfdacc08c3ab31c2ebdf9c1ac7944b894331f71",
+          "wirePayloadDigest": "73db5fe50e764ab50f6100ca784574e06c126efc7ed040c6e9bb849f01216d6e",
+          "wireMessagesDigest": "c60cabc601736dc89c394b09d58d3acfc61d03be12ec34dd119fdc3167847271",
+          "providerRouting": {
+            "sort": "latency"
+          },
+          "reasoning": {
+            "effort": "low"
+          },
+          "actualUpstreamProvider": null
+        },
+        {
+          "globalCallOrdinal": 24,
+          "packageId": "occupancy",
+          "durationMs": 987,
+          "stopReason": "stop",
+          "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+          "usage": {
+            "input": 290,
+            "output": 106,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 87,
+            "totalTokens": 396,
+            "cost": {
+              "input": 4.35e-05,
+              "output": 6.36e-05,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.0001071
+            }
+          },
+          "inputTranscriptDigest": "fb3c7766e28301928dbeccc0d9ac1fd6da35481daa6aaa379b7a9f0c6032b193",
+          "wirePayloadDigest": "60fb084e6a6b58b8f1d622aa0f9f1a4017888507020bde5ee02eb1b3ac613012",
+          "wireMessagesDigest": "428e9304bd742b41aec1cdbf80e19496a09c635eb18f42a1cd8f3675c797a8ac",
+          "providerRouting": {
+            "sort": "latency"
+          },
+          "reasoning": {
+            "effort": "low"
+          },
+          "actualUpstreamProvider": null
+        },
+        {
+          "globalCallOrdinal": 25,
+          "packageId": "egress",
+          "durationMs": 659,
+          "stopReason": "stop",
+          "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+          "usage": {
+            "input": 56,
+            "output": 101,
+            "cacheRead": 256,
+            "cacheWrite": 0,
+            "reasoning": 74,
+            "totalTokens": 413,
+            "cost": {
+              "input": 8.4e-06,
+              "output": 6.0599999999999996e-05,
+              "cacheRead": 7.68e-07,
+              "cacheWrite": 0,
+              "total": 6.9768e-05
+            }
+          },
+          "inputTranscriptDigest": "f262826d4cf290dfe8f97706b0a185f439e6f2c750d131ac5dac367787b2288a",
+          "wirePayloadDigest": "51dc9bd3073de2427a655b71ddac0dcc043873e31bfb06cc77fe075bda8ddd59",
+          "wireMessagesDigest": "9b307276e4a26a4d6e1ed3344e67fd950c0a2a36bb1c085d5e7b2f08e902c558",
+          "providerRouting": {
+            "sort": "latency"
+          },
+          "reasoning": {
+            "effort": "low"
+          },
+          "actualUpstreamProvider": null
+        }
+      ],
+      "inputDigest": "9bcac865407d3ba25957e102bcd8c8de9fb925aa9cb4f3f350013ce197b9a7e7",
+      "qualityDigest": "5896cef30461b087ecf193f4e28477625e900b05d08422cc6afa3839cffaad3f"
+    },
+    {
+      "candidate": "astra-high",
+      "fixtureId": "dependency-chain",
+      "round": 2,
+      "passed": true,
+      "wallMs": 15893,
+      "workerWallMs": 15884,
+      "setupMs": 9,
+      "modelWindowMs": 15875,
+      "sumModelCallDurationMs": 15864,
+      "observedModelConcurrency": 1,
+      "expectedModelCalls": 3,
+      "modelCalls": 3,
+      "logicalRetriesObserved": 0,
+      "timedOut": false,
+      "registryUnchanged": true,
+      "quality": [
+        {
+          "packageId": "area",
+          "state": "completed",
+          "passed": true
+        },
+        {
+          "packageId": "occupancy",
+          "state": "completed",
+          "passed": true
+        },
+        {
+          "packageId": "egress",
+          "state": "completed",
+          "passed": true
+        }
+      ],
+      "reservationTiming": [
+        {
+          "packageId": "area",
+          "reservationToRunningMs": 0,
+          "runningToReleaseMs": 5415
+        },
+        {
+          "packageId": "occupancy",
+          "reservationToRunningMs": 5416,
+          "runningToReleaseMs": 4344
+        },
+        {
+          "packageId": "egress",
+          "reservationToRunningMs": 9760,
+          "runningToReleaseMs": 6122
+        }
+      ],
+      "calls": [
+        {
+          "globalCallOrdinal": 26,
+          "packageId": "area",
+          "durationMs": 5407,
+          "stopReason": "stop",
+          "returnedModel": "gpt-6-astra",
+          "usage": {
+            "input": 122,
+            "output": 43,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 22,
+            "totalTokens": 165,
+            "cost": {
+              "input": 0.0012200000000000002,
+              "output": 0.00215,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.00337
+            }
+          },
+          "inputTranscriptDigest": "c5ffeb02b512c977550a40ab1d32eea495fb9d2feaed0fb10bba96647cb8a246",
+          "wirePayloadDigest": "d01a290672d3abcd17b8e706df5ed2959d26fa71f0f39657b7b6c15e6be2244e",
+          "wireMessagesDigest": "8fad34a4ecb419ea9ab69419fbfbe76da6bd962528209f81d6da23cbb2ca7ed5",
+          "providerRouting": null,
+          "reasoning": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "actualUpstreamProvider": null
+        },
+        {
+          "globalCallOrdinal": 27,
+          "packageId": "occupancy",
+          "durationMs": 4340,
+          "stopReason": "stop",
+          "returnedModel": "gpt-6-astra",
+          "usage": {
+            "input": 261,
+            "output": 45,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 22,
+            "totalTokens": 306,
+            "cost": {
+              "input": 0.0026100000000000003,
+              "output": 0.0022500000000000003,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.004860000000000001
+            }
+          },
+          "inputTranscriptDigest": "f0eda1af2b8a08c51193f64582023da6ebbdd5843b796cc01bba718e14c38b57",
+          "wirePayloadDigest": "39465b92247b4af1e04436db18356a204e4a687102acc18fe0f1b28ee3e6944c",
+          "wireMessagesDigest": "aaf9f71dbd86244c52ec3756177c8403eb8e2337a4294df805765d5f7951dc50",
+          "providerRouting": null,
+          "reasoning": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "actualUpstreamProvider": null
+        },
+        {
+          "globalCallOrdinal": 28,
+          "packageId": "egress",
+          "durationMs": 6117,
+          "stopReason": "stop",
+          "returnedModel": "gpt-6-astra",
+          "usage": {
+            "input": 281,
+            "output": 62,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 32,
+            "totalTokens": 343,
+            "cost": {
+              "input": 0.0028100000000000004,
+              "output": 0.0031000000000000003,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.00591
+            }
+          },
+          "inputTranscriptDigest": "b28d463b204b08cc75c2042f4ae1b5405fb170755ab38b7abe2c4265a5b11809",
+          "wirePayloadDigest": "ba6bbe259c898dada10eb9492bd2d56cb82f857e66177016c8cabeb3dbf6b2d4",
+          "wireMessagesDigest": "e7bce2856c6982524bddcb64e78c5bbcfb4f5dcdc27c218a9ab71248fd30d9e3",
+          "providerRouting": null,
+          "reasoning": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "actualUpstreamProvider": null
+        }
+      ],
+      "inputDigest": "9bcac865407d3ba25957e102bcd8c8de9fb925aa9cb4f3f350013ce197b9a7e7",
+      "qualityDigest": "5896cef30461b087ecf193f4e28477625e900b05d08422cc6afa3839cffaad3f"
+    },
+    {
+      "candidate": "astra-high",
+      "fixtureId": "single-bill",
+      "round": 3,
+      "passed": true,
+      "wallMs": 7823,
+      "workerWallMs": 7815,
+      "setupMs": 8,
+      "modelWindowMs": 7808,
+      "sumModelCallDurationMs": 7808,
+      "observedModelConcurrency": 1,
+      "expectedModelCalls": 1,
+      "modelCalls": 1,
+      "logicalRetriesObserved": 0,
+      "timedOut": false,
+      "registryUnchanged": true,
+      "quality": [
+        {
+          "packageId": "bill",
+          "state": "completed",
+          "passed": true
+        }
+      ],
+      "reservationTiming": [
+        {
+          "packageId": "bill",
+          "reservationToRunningMs": 0,
+          "runningToReleaseMs": 7814
+        }
+      ],
+      "calls": [
+        {
+          "globalCallOrdinal": 29,
+          "packageId": "bill",
+          "durationMs": 7808,
+          "stopReason": "stop",
+          "returnedModel": "gpt-6-astra",
+          "usage": {
+            "input": 160,
+            "output": 63,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 31,
+            "totalTokens": 223,
+            "cost": {
+              "input": 0.0016,
+              "output": 0.00315,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.00475
+            }
+          },
+          "inputTranscriptDigest": "4dfe140a282bd774def211ced1bd13cfd781704d5074c30193bcbcc96b5aa83c",
+          "wirePayloadDigest": "2e5cb82c464660eafc9a389aaed5518d94d8164b2f354c0a67e605c772ef21ed",
+          "wireMessagesDigest": "26a89cd5b6f03148c21ae13dc373981c316fb4b932b3e75c6e5d603b5aff01d5",
+          "providerRouting": null,
+          "reasoning": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "actualUpstreamProvider": null
+        }
+      ],
+      "inputDigest": "fd7ddc441e5c8034676c5072dad0aba1f616e1ce222d9e45edda457c8c9a8cd4",
+      "qualityDigest": "cace3f7353209c85bec851bdfcef96b0b41b59a0184e50e40226620aa4b811a8"
+    },
+    {
+      "candidate": "deepseek-low-latency",
+      "fixtureId": "single-bill",
+      "round": 3,
+      "passed": true,
+      "wallMs": 828,
+      "workerWallMs": 820,
+      "setupMs": 8,
+      "modelWindowMs": 811,
+      "sumModelCallDurationMs": 811,
+      "observedModelConcurrency": 1,
+      "expectedModelCalls": 1,
+      "modelCalls": 1,
+      "logicalRetriesObserved": 0,
+      "timedOut": false,
+      "registryUnchanged": true,
+      "quality": [
+        {
+          "packageId": "bill",
+          "state": "completed",
+          "passed": true
+        }
+      ],
+      "reservationTiming": [
+        {
+          "packageId": "bill",
+          "reservationToRunningMs": 0,
+          "runningToReleaseMs": 818
+        }
+      ],
+      "calls": [
+        {
+          "globalCallOrdinal": 30,
+          "packageId": "bill",
+          "durationMs": 811,
+          "stopReason": "stop",
+          "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+          "usage": {
+            "input": 186,
+            "output": 130,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 101,
+            "totalTokens": 316,
+            "cost": {
+              "input": 2.7899999999999997e-05,
+              "output": 7.8e-05,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.0001059
+            }
+          },
+          "inputTranscriptDigest": "2481149129c8e70bd68fe03435204bebb31c9cdb2c155849233d7264ed42ac49",
+          "wirePayloadDigest": "461881e597ded81047dbe81447fca47b9f8b7810bfaa410a714f7d11a7984e64",
+          "wireMessagesDigest": "4924bf521218f6df8e5d4107d0def56d2139dc2f5869d16bbddbda8140c3bc66",
+          "providerRouting": {
+            "sort": "latency"
+          },
+          "reasoning": {
+            "effort": "low"
+          },
+          "actualUpstreamProvider": null
+        }
+      ],
+      "inputDigest": "fd7ddc441e5c8034676c5072dad0aba1f616e1ce222d9e45edda457c8c9a8cd4",
+      "qualityDigest": "cace3f7353209c85bec851bdfcef96b0b41b59a0184e50e40226620aa4b811a8"
+    },
+    {
+      "candidate": "deepseek-low-latency",
+      "fixtureId": "parallel-constraints",
+      "round": 3,
+      "passed": true,
+      "wallMs": 1176,
+      "workerWallMs": 1165,
+      "setupMs": 11,
+      "modelWindowMs": 1152,
+      "sumModelCallDurationMs": 2563,
+      "observedModelConcurrency": 3,
+      "expectedModelCalls": 3,
+      "modelCalls": 3,
+      "logicalRetriesObserved": 0,
+      "timedOut": false,
+      "registryUnchanged": true,
+      "quality": [
+        {
+          "packageId": "area",
+          "state": "completed",
+          "passed": true
+        },
+        {
+          "packageId": "egress",
+          "state": "completed",
+          "passed": true
+        },
+        {
+          "packageId": "spacing",
+          "state": "completed",
+          "passed": true
+        }
+      ],
+      "reservationTiming": [
+        {
+          "packageId": "area",
+          "reservationToRunningMs": 0,
+          "runningToReleaseMs": 725
+        },
+        {
+          "packageId": "egress",
+          "reservationToRunningMs": 0,
+          "runningToReleaseMs": 709
+        },
+        {
+          "packageId": "spacing",
+          "reservationToRunningMs": 0,
+          "runningToReleaseMs": 1163
+        }
+      ],
+      "calls": [
+        {
+          "globalCallOrdinal": 31,
+          "packageId": "area",
+          "durationMs": 714,
+          "stopReason": "stop",
+          "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+          "usage": {
+            "input": 166,
+            "output": 99,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 77,
+            "totalTokens": 265,
+            "cost": {
+              "input": 2.49e-05,
+              "output": 5.94e-05,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 8.43e-05
+            }
+          },
+          "inputTranscriptDigest": "b03000732a36202007c2ff84af648a799b29a54547385700cc7132b138dbff77",
+          "wirePayloadDigest": "e47c7615a2283c98cd726d11ebdb627007ec2b6f24e4ce342076396a9273a8b8",
+          "wireMessagesDigest": "a046a164add17d1cd8f81af5470938207dfe45a2623e97d8b3f3abdc4c4ad40b",
+          "providerRouting": {
+            "sort": "latency"
+          },
+          "reasoning": {
+            "effort": "low"
+          },
+          "actualUpstreamProvider": null
+        },
+        {
+          "globalCallOrdinal": 32,
+          "packageId": "egress",
+          "durationMs": 697,
+          "stopReason": "stop",
+          "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+          "usage": {
+            "input": 161,
+            "output": 66,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 46,
+            "totalTokens": 227,
+            "cost": {
+              "input": 2.4149999999999997e-05,
+              "output": 3.96e-05,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 6.375e-05
+            }
+          },
+          "inputTranscriptDigest": "8ef99e8aae05d6cdcec9fe7665b8c11c6bbd7a2ac5a8299abd0b7752b12ad0d7",
+          "wirePayloadDigest": "981cc3c0833750554020ef5a42e4be1807dd14cf3541b91c66e196ffb89f8e31",
+          "wireMessagesDigest": "e6fa77b379710000aad3d2d7d724213c511c260a8070b4e4b709c865f951dd98",
+          "providerRouting": {
+            "sort": "latency"
+          },
+          "reasoning": {
+            "effort": "low"
+          },
+          "actualUpstreamProvider": null
+        },
+        {
+          "globalCallOrdinal": 33,
+          "packageId": "spacing",
+          "durationMs": 1152,
+          "stopReason": "stop",
+          "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+          "usage": {
+            "input": 170,
+            "output": 113,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 78,
+            "totalTokens": 283,
+            "cost": {
+              "input": 2.55e-05,
+              "output": 6.78e-05,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 9.329999999999999e-05
+            }
+          },
+          "inputTranscriptDigest": "b2ef43af9faefaa76f0f0a9c1cc5cd8785d7f3ae52c80c921cbcc055fe225d74",
+          "wirePayloadDigest": "b76b80ac21cbc1f9eb043c8ea8db7efdcb0578f5639de6c28dedf73299a5d733",
+          "wireMessagesDigest": "6bb786ebc54d65197e959b5e939b99b94286e5666621ac358c4ee96b403aa095",
+          "providerRouting": {
+            "sort": "latency"
+          },
+          "reasoning": {
+            "effort": "low"
+          },
+          "actualUpstreamProvider": null
+        }
+      ],
+      "inputDigest": "fd616ec62847d60cdc4cfe05ef555875e87bafd2ed849773517214c312712c02",
+      "qualityDigest": "f8de58fbfbc85e77a3da374da0aea816378ab6377d0f22b2cae40ee40579162c"
+    },
+    {
+      "candidate": "astra-high",
+      "fixtureId": "parallel-constraints",
+      "round": 3,
+      "passed": true,
+      "wallMs": 7552,
+      "workerWallMs": 7541,
+      "setupMs": 11,
+      "modelWindowMs": 7528,
+      "sumModelCallDurationMs": 20684,
+      "observedModelConcurrency": 3,
+      "expectedModelCalls": 3,
+      "modelCalls": 3,
+      "logicalRetriesObserved": 0,
+      "timedOut": false,
+      "registryUnchanged": true,
+      "quality": [
+        {
+          "packageId": "area",
+          "state": "completed",
+          "passed": true
+        },
+        {
+          "packageId": "egress",
+          "state": "completed",
+          "passed": true
+        },
+        {
+          "packageId": "spacing",
+          "state": "completed",
+          "passed": true
+        }
+      ],
+      "reservationTiming": [
+        {
+          "packageId": "area",
+          "reservationToRunningMs": 0,
+          "runningToReleaseMs": 7540
+        },
+        {
+          "packageId": "egress",
+          "reservationToRunningMs": 0,
+          "runningToReleaseMs": 7159
+        },
+        {
+          "packageId": "spacing",
+          "reservationToRunningMs": 1,
+          "runningToReleaseMs": 6023
+        }
+      ],
+      "calls": [
+        {
+          "globalCallOrdinal": 34,
+          "packageId": "area",
+          "durationMs": 7528,
+          "stopReason": "stop",
+          "returnedModel": "gpt-6-astra",
+          "usage": {
+            "input": 141,
+            "output": 44,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 19,
+            "totalTokens": 185,
+            "cost": {
+              "input": 0.00141,
+              "output": 0.0022,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.0036100000000000004
+            }
+          },
+          "inputTranscriptDigest": "e8412f1b4a54be96f04b8d62d3050cf4a609fc558f7ef56dfa833915abccc591",
+          "wirePayloadDigest": "d81fce66077276c3461b96d42929fb6f1ee150354da7e64fe753882419157e2e",
+          "wireMessagesDigest": "df6fd3bfa59151e2fd310d1eef583e1ac6be0c54753a6008b5bdeb58e275516c",
+          "providerRouting": null,
+          "reasoning": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "actualUpstreamProvider": null
+        },
+        {
+          "globalCallOrdinal": 35,
+          "packageId": "egress",
+          "durationMs": 7146,
+          "stopReason": "stop",
+          "returnedModel": "gpt-6-astra",
+          "usage": {
+            "input": 135,
+            "output": 44,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 21,
+            "totalTokens": 179,
+            "cost": {
+              "input": 0.00135,
+              "output": 0.0022,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.00355
+            }
+          },
+          "inputTranscriptDigest": "9d4d3ac6715be9683752bf621c073adb5900b609e9ac3548b3e103ef2b42ea92",
+          "wirePayloadDigest": "1ba083b8420a874e4beaaac5555dce6b36ddef74c0617c2e95443a5798e977ac",
+          "wireMessagesDigest": "5e833846b18fc4f0c15ba46eb5869161bbdc25116d48c6886d8e86e407db191e",
+          "providerRouting": null,
+          "reasoning": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "actualUpstreamProvider": null
+        },
+        {
+          "globalCallOrdinal": 36,
+          "packageId": "spacing",
+          "durationMs": 6010,
+          "stopReason": "stop",
+          "returnedModel": "gpt-6-astra",
+          "usage": {
+            "input": 143,
+            "output": 65,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 28,
+            "totalTokens": 208,
+            "cost": {
+              "input": 0.00143,
+              "output": 0.0032500000000000003,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.00468
+            }
+          },
+          "inputTranscriptDigest": "eac3fdaffffcadaa85ca653c33c1c2bc6bbbb98e91b615358a887aa771b52cc4",
+          "wirePayloadDigest": "6523699e9d64d8b17b7e161f445d6958020b899f36654c4e9a6e5fde45d340a7",
+          "wireMessagesDigest": "97f8b0e67a22cab455de08862072ff65d234e0415f5648cf969565ff382267cd",
+          "providerRouting": null,
+          "reasoning": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "actualUpstreamProvider": null
+        }
+      ],
+      "inputDigest": "fd616ec62847d60cdc4cfe05ef555875e87bafd2ed849773517214c312712c02",
+      "qualityDigest": "f8de58fbfbc85e77a3da374da0aea816378ab6377d0f22b2cae40ee40579162c"
+    },
+    {
+      "candidate": "astra-high",
+      "fixtureId": "dependency-chain",
+      "round": 3,
+      "passed": true,
+      "wallMs": 16811,
+      "workerWallMs": 16802,
+      "setupMs": 9,
+      "modelWindowMs": 16791,
+      "sumModelCallDurationMs": 16781,
+      "observedModelConcurrency": 1,
+      "expectedModelCalls": 3,
+      "modelCalls": 3,
+      "logicalRetriesObserved": 0,
+      "timedOut": false,
+      "registryUnchanged": true,
+      "quality": [
+        {
+          "packageId": "area",
+          "state": "completed",
+          "passed": true
+        },
+        {
+          "packageId": "occupancy",
+          "state": "completed",
+          "passed": true
+        },
+        {
+          "packageId": "egress",
+          "state": "completed",
+          "passed": true
+        }
+      ],
+      "reservationTiming": [
+        {
+          "packageId": "area",
+          "reservationToRunningMs": 0,
+          "runningToReleaseMs": 6543
+        },
+        {
+          "packageId": "occupancy",
+          "reservationToRunningMs": 6543,
+          "runningToReleaseMs": 4036
+        },
+        {
+          "packageId": "egress",
+          "reservationToRunningMs": 10580,
+          "runningToReleaseMs": 6221
+        }
+      ],
+      "calls": [
+        {
+          "globalCallOrdinal": 37,
+          "packageId": "area",
+          "durationMs": 6533,
+          "stopReason": "stop",
+          "returnedModel": "gpt-6-astra",
+          "usage": {
+            "input": 122,
+            "output": 45,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 24,
+            "totalTokens": 167,
+            "cost": {
+              "input": 0.0012200000000000002,
+              "output": 0.0022500000000000003,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.0034700000000000004
+            }
+          },
+          "inputTranscriptDigest": "afc9be3f3a8af6c60bf9bfefff02879f633356375bec0a1c35c46c1bac70ddc3",
+          "wirePayloadDigest": "40b53812ef8f9206d79ad0722b38946c4484b55a14b0059620d8de8143670782",
+          "wireMessagesDigest": "8fad34a4ecb419ea9ab69419fbfbe76da6bd962528209f81d6da23cbb2ca7ed5",
+          "providerRouting": null,
+          "reasoning": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "actualUpstreamProvider": null
+        },
+        {
+          "globalCallOrdinal": 38,
+          "packageId": "occupancy",
+          "durationMs": 4031,
+          "stopReason": "stop",
+          "returnedModel": "gpt-6-astra",
+          "usage": {
+            "input": 261,
+            "output": 44,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 21,
+            "totalTokens": 305,
+            "cost": {
+              "input": 0.0026100000000000003,
+              "output": 0.0022,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.00481
+            }
+          },
+          "inputTranscriptDigest": "b663fda5c7a8d45efbf6b109f28e2a12baaa6cac5f3134c06ac7fb0e5e1c0c35",
+          "wirePayloadDigest": "1fc3fa62d7abb8a8236f3a9e9e641b9e97302f9e0f4c9ad1427bf57e8bd25a32",
+          "wireMessagesDigest": "aaf9f71dbd86244c52ec3756177c8403eb8e2337a4294df805765d5f7951dc50",
+          "providerRouting": null,
+          "reasoning": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "actualUpstreamProvider": null
+        },
+        {
+          "globalCallOrdinal": 39,
+          "packageId": "egress",
+          "durationMs": 6217,
+          "stopReason": "stop",
+          "returnedModel": "gpt-6-astra",
+          "usage": {
+            "input": 281,
+            "output": 73,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 43,
+            "totalTokens": 354,
+            "cost": {
+              "input": 0.0028100000000000004,
+              "output": 0.00365,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.0064600000000000005
+            }
+          },
+          "inputTranscriptDigest": "7db048a018a94804ba1d89f29d4f5c0ef34922dcf0c9945db64cff2392e6ebaa",
+          "wirePayloadDigest": "7fa24b0c9d4245f2be30c1d3f678fa75980690f2ecbd8b340a39732861c83179",
+          "wireMessagesDigest": "e7bce2856c6982524bddcb64e78c5bbcfb4f5dcdc27c218a9ab71248fd30d9e3",
+          "providerRouting": null,
+          "reasoning": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "actualUpstreamProvider": null
+        }
+      ],
+      "inputDigest": "9bcac865407d3ba25957e102bcd8c8de9fb925aa9cb4f3f350013ce197b9a7e7",
+      "qualityDigest": "5896cef30461b087ecf193f4e28477625e900b05d08422cc6afa3839cffaad3f"
+    },
+    {
+      "candidate": "deepseek-low-latency",
+      "fixtureId": "dependency-chain",
+      "round": 3,
+      "passed": true,
+      "wallMs": 1959,
+      "workerWallMs": 1952,
+      "setupMs": 7,
+      "modelWindowMs": 1943,
+      "sumModelCallDurationMs": 1931,
+      "observedModelConcurrency": 1,
+      "expectedModelCalls": 3,
+      "modelCalls": 3,
+      "logicalRetriesObserved": 0,
+      "timedOut": false,
+      "registryUnchanged": true,
+      "quality": [
+        {
+          "packageId": "area",
+          "state": "completed",
+          "passed": true
+        },
+        {
+          "packageId": "occupancy",
+          "state": "completed",
+          "passed": true
+        },
+        {
+          "packageId": "egress",
+          "state": "completed",
+          "passed": true
+        }
+      ],
+      "reservationTiming": [
+        {
+          "packageId": "area",
+          "reservationToRunningMs": 0,
+          "runningToReleaseMs": 635
+        },
+        {
+          "packageId": "occupancy",
+          "reservationToRunningMs": 636,
+          "runningToReleaseMs": 592
+        },
+        {
+          "packageId": "egress",
+          "reservationToRunningMs": 1229,
+          "runningToReleaseMs": 721
+        }
+      ],
+      "calls": [
+        {
+          "globalCallOrdinal": 40,
+          "packageId": "area",
+          "durationMs": 628,
+          "stopReason": "stop",
+          "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+          "usage": {
+            "input": 148,
+            "output": 74,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 57,
+            "totalTokens": 222,
+            "cost": {
+              "input": 2.2199999999999998e-05,
+              "output": 4.4399999999999995e-05,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 6.659999999999999e-05
+            }
+          },
+          "inputTranscriptDigest": "927626c612b8b3162bdff2cebdd36200d42bc82b8434a2d985fd7a7702d41060",
+          "wirePayloadDigest": "73db5fe50e764ab50f6100ca784574e06c126efc7ed040c6e9bb849f01216d6e",
+          "wireMessagesDigest": "c60cabc601736dc89c394b09d58d3acfc61d03be12ec34dd119fdc3167847271",
+          "providerRouting": {
+            "sort": "latency"
+          },
+          "reasoning": {
+            "effort": "low"
+          },
+          "actualUpstreamProvider": null
+        },
+        {
+          "globalCallOrdinal": 41,
+          "packageId": "occupancy",
+          "durationMs": 587,
+          "stopReason": "stop",
+          "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+          "usage": {
+            "input": 290,
+            "output": 56,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 37,
+            "totalTokens": 346,
+            "cost": {
+              "input": 4.35e-05,
+              "output": 3.36e-05,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 7.71e-05
+            }
+          },
+          "inputTranscriptDigest": "b91a9cf4f28f97b7f8134645a453b1d462b14bda71188479dd1d1deb929b3aa5",
+          "wirePayloadDigest": "60fb084e6a6b58b8f1d622aa0f9f1a4017888507020bde5ee02eb1b3ac613012",
+          "wireMessagesDigest": "428e9304bd742b41aec1cdbf80e19496a09c635eb18f42a1cd8f3675c797a8ac",
+          "providerRouting": {
+            "sort": "latency"
+          },
+          "reasoning": {
+            "effort": "low"
+          },
+          "actualUpstreamProvider": null
+        },
+        {
+          "globalCallOrdinal": 42,
+          "packageId": "egress",
+          "durationMs": 716,
+          "stopReason": "stop",
+          "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+          "usage": {
+            "input": 56,
+            "output": 65,
+            "cacheRead": 256,
+            "cacheWrite": 0,
+            "reasoning": 38,
+            "totalTokens": 377,
+            "cost": {
+              "input": 8.4e-06,
+              "output": 3.9e-05,
+              "cacheRead": 7.68e-07,
+              "cacheWrite": 0,
+              "total": 4.8168e-05
+            }
+          },
+          "inputTranscriptDigest": "df81b965af96c05a613a4121b423434ade39209f6444decef0a53646a6799739",
+          "wirePayloadDigest": "51dc9bd3073de2427a655b71ddac0dcc043873e31bfb06cc77fe075bda8ddd59",
+          "wireMessagesDigest": "9b307276e4a26a4d6e1ed3344e67fd950c0a2a36bb1c085d5e7b2f08e902c558",
+          "providerRouting": {
+            "sort": "latency"
+          },
+          "reasoning": {
+            "effort": "low"
+          },
+          "actualUpstreamProvider": null
+        }
+      ],
+      "inputDigest": "9bcac865407d3ba25957e102bcd8c8de9fb925aa9cb4f3f350013ce197b9a7e7",
+      "qualityDigest": "5896cef30461b087ecf193f4e28477625e900b05d08422cc6afa3839cffaad3f"
+    }
+  ],
+  "failures": {
+    "fatal": null,
+    "cleanup": [],
+    "postHash": null,
+    "persistence": null
+  },
+  "qualification": {
+    "workerTenfoldAccepted": false,
+    "dagTenfoldAccepted": false,
+    "fullGenerationGoalAccepted": false,
+    "fullE2eAccepted": false
+  },
+  "boundaries": [
+    "Only public arithmetic/constraint worker fixtures; no Rhino or independent visual-design quality.",
+    "Official MemoryStorage and actual SDK/Harness/worker services, not persistent-restart acceptance.",
+    "3 rounds per case; no stable population latency or tail-speedup claim.",
+    "This compares Astra high with DeepSeek low plus latency routing; no concurrent DeepSeek default-routing control, so routing contribution is not causally isolated.",
+    "Provider caches uncontrolled: DeepSeek reported 512 cache-read tokens, Astra zero. Reasoning tokens are a subset and must not be added to totalTokens again.",
+    "Costs are SDK metadata estimates, not invoices or subscription charges.",
+    "reservationToRunningMs includes dependency waiting; it is not isolated provider or capacity queue time.",
+    "modelWindowMs spans first streamSimple entry to last terminal-message result, including local preparation; no independently measured provider-only latency.",
+    "Configured maxRetries=0 and 42 logical starts prove no extra logical calls; physical transport retries/reconnects remain unknown.",
+    "No online model roles/config/gates were modified. Canvas gains and historical 3.96x/8.72x measurements are not multiplied or reused as new matched baselines."
+  ]
+}

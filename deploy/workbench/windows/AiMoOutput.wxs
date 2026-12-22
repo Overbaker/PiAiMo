@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Managed-deployment MSI for IT (Intune / SCCM / GPO). It does not reimplement installation: it runs the same
+  signed NSIS installer silently, so the transactional AiMo.Setup flow (rollback, ACLs, sandbox, drive policy,
+  cleanup) stays the only installation logic.
+    Prerequisite: Microsoft .NET 8 Desktop Runtime (x64); the MSI checks it but never installs it.
+    msiexec /i AiMoOutput.msi /qn [DRIVES=C,D] [INSTALLDIR="C:\Program Files\AiMoOutput"] /l*v aimo-msi.log
+    msiexec /x AiMoOutput.msi /qn
+  A newer MSI upgrades in place (MajorUpgrade, inside the transaction so a failed upgrade restores the old registration):
+  the old MSI registration is removed without uninstalling AiMo,
+  then the new installer upgrades the product transactionally. The MSI entry is hidden from Programs and Features;
+  the product keeps its own "AiMoOutput" entry.
+-->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="AiMo" Language="1033" Codepage="1252" Version="$(var.MsiVersion)" Manufacturer="AiMo"
+           UpgradeCode="5E0B7C4A-2B8F-4C55-9A0E-AE1D2C3B4F60">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perMachine" Description="AiMo $(var.ReleaseVersion) managed deployment" />
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer AiMo deployment package is already installed." />
+    <Media Id="1" Cabinet="aimo.cab" EmbedCab="yes" />
+    <Property Id="ARPSYSTEMCOMPONENT" Value="1" />
+    <!-- The wrapped installer runs silently, so an interactive MSI window would sit for minutes without progress and look hung.
+         Double-clicked (full or reduced UI) installs are pointed to the EXE; silent/basic IT installs and uninstalls proceed. -->
+    <Condition Message="AiMoOutput.msi is for IT deployment: msiexec /i AiMoOutput.msi /qn (see IT-DEPLOYMENT.md). To install AiMo yourself, run AiMoOutput-Setup.exe, which shows its progress.">UILevel &lt; 4 OR Installed</Condition>
+    <!-- Always write the deployment files, even when an identical copy from another build of the same release exists;
+         otherwise costing skips them and the installer action fails with 2753 after MajorUpgrade removed the old copy. -->
+    <Property Id="REINSTALLMODE" Value="amus" />
+    <Property Id="AIMOINSTALLEDDIR">
+      <RegistrySearch Id="AiMoInstallDir" Root="HKLM" Key="Software\AiMoOutput" Name="InstallDir" Type="raw" Win64="yes" />
+    </Property>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="DEPLOYROOT" Name="AiMo Deployment">
+        <!-- One directory and component identity per release: an upgrade never sees "the same file is already there"
+             (error 2753, the installer not marked for installation) after MajorUpgrade removed the previous package. -->
+        <Directory Id="DEPLOYDIR" Name="$(var.ReleaseVersion)">
+          <Component Id="Deployment" Guid="$(var.ComponentGuid)" Win64="yes">
+            <File Id="SetupExe" Source="$(var.SetupExe)" Name="AiMoOutput-Setup.exe" KeyPath="yes" />
+            <File Id="HelperExe" Source="$(var.Helper)/AiMo.Setup.exe" Name="AiMo.Setup.exe" />
+            <File Id="HelperConfig" Source="$(var.Helper)/AiMo.Setup.exe.config" Name="AiMo.Setup.exe.config" />
+            <File Id="HelperCommon" Source="$(var.Helper)/AiMo.Common.dll" Name="AiMo.Common.dll" />
+            <File Id="HelperJson" Source="$(var.Helper)/Newtonsoft.Json.dll" Name="Newtonsoft.Json.dll" />
+          </Component>
+        </Directory>
+        </Directory>
+      </Directory>
+    </Directory>
+    <Feature Id="Main" Level="1"><ComponentRef Id="Deployment" /></Feature>
+    <!-- Optional IT settings become installer switches only when set; /D= must stay last. -->
+    <CustomAction Id="SetDrivesArg" Property="AIMODRIVESARG" Value="/DRIVES=[DRIVES]" />
+    <CustomAction Id="SetDirArg" Property="AIMODIRARG" Value="/D=[INSTALLDIR]" />
+    <CustomAction Id="InstallAiMo" FileKey="SetupExe" ExeCommand="/S /NOPREREQ [AIMODRIVESARG] [AIMODIRARG]" Execute="deferred" Impersonate="no" Return="check" />
+    <!-- The same uninstall transaction the product's Uninstall.exe runs, started from this package's copy of AiMo.Setup. -->
+    <CustomAction Id="UninstallAiMo" FileKey="HelperExe" ExeCommand="uninstall &quot;[AIMOINSTALLEDDIR]&quot;" Execute="deferred" Impersonate="no" Return="check" />
+    <InstallExecuteSequence>
+      <!-- Explicit sequence numbers: wixl resolves Before/After loosely and once placed the deferred uninstall ahead of
+           InstallInitialize (error 2762). Deferred actions must sit between InstallInitialize (1500) and InstallFinalize. -->
+      <!-- Old package removal inside the transaction: a failed install rolls back and restores the previous registration. -->
+      <RemoveExistingProducts Sequence="1501" />
+      <Custom Action="SetDrivesArg" Sequence="1410">DRIVES</Custom>
+      <Custom Action="SetDirArg" Sequence="1411">INSTALLDIR</Custom>
+      <Custom Action="UninstallAiMo" Sequence="3490">REMOVE="ALL" AND NOT UPGRADINGPRODUCTCODE AND AIMOINSTALLEDDIR</Custom>
+      <!-- Only a first install or an upgrade (a new ProductCode) runs the installer; re-running an installed package is a no-op. -->
+      <Custom Action="InstallAiMo" Sequence="4010">NOT Installed AND NOT REMOVE</Custom>
+    </InstallExecuteSequence>
+  </Product>
+</Wix>

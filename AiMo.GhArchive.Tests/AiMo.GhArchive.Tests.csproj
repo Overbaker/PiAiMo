@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.0" />
+    <PackageReference Include="CsCheck" Version="4.7.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="xunit" Version="2.5.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../AiMo.GhArchive/AiMo.GhArchive.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      测试要断言 chunk 树的形状,因而需要 GH_IO 的类型。`<Reference>` 不像 `<PackageReference>` 那样
+      传递给消费者,所以这里必须再写一遍 —— 版本与 AiMo.GhArchive 逐字一致,
+      GrasshopperVersionGuardTests 把这四处(本工程 / AiMo.GhArchive / AiMo.Grasshopper / AiMo.Router)一起守住。
+    -->
+    <PackageReference Include="Grasshopper" Version="8.0.23304.9001" ExcludeAssets="all" GeneratePathProperty="true" />
+    <Reference Include="GH_IO">
+      <HintPath>$(PkgGrasshopper)/lib/net48/GH_IO.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+
+  <!--
+    仓库布局的唯一来源。四个测试工程共享同一份 —— 工程改名时只改 RepoLayout 的映射表,
+    而不是让十几个源码扫描型守卫同时变红。
+  -->
+  <ItemGroup>
+    <Compile Include="../TestSupport/RepoLayout.cs" Link="Support/RepoLayout.cs" />
+  </ItemGroup>
+
+</Project>

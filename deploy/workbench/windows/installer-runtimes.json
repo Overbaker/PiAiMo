@@ -1,0 +1,16 @@
+{
+  "dotnet": {
+    "version": "8.0.31",
+    "url": "https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/8.0.31/windowsdesktop-runtime-8.0.31-win-x64.exe",
+    "size": 58715896,
+    "algorithm": "SHA512",
+    "hash": "605189223cf0a64bfb5453520b794d1d386a97c7e65e3944feaf9214db1a8b247f66c569265aef4204447baf5b5ff19559c323d887e1318f17deb28a5af0fa12"
+  },
+  "node": {
+    "version": "22.22.1",
+    "url": "https://nodejs.org/dist/v22.22.1/win-x64/node.exe",
+    "size": 87059456,
+    "algorithm": "SHA256",
+    "hash": "923a41f268ab49ede2e3363fbdd9e790609e385c6f3ca880b4ee9a56a8133e5a"
+  }
+}

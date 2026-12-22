@@ -1,0 +1,11 @@
+# OpenRouter worker model options
+
+The cloud Pi provider registry already includes OpenRouter. Merge `models.openrouter-workers.example.json` into the existing Durable model configuration; retain the existing providers and parent/compaction roles. It adds optional workerDeepSeekFlash, workerMimoPro and workerMimoUltraSpeed choices. Existing workerFast/workerStrong roles remain the defaults. The provider key stays in the cloud owner's existing `auth.json` credential store; never place it in this example, Web responses or Connector configuration.
+
+Metadata was checked against `https://openrouter.ai/api/v1/models` on 2026-10-21. DeepSeek is explicitly pinned to `deepseek/deepseek-v4.1-flash-1017`; MiMo uses `xiaomi/mimo-v2.6-pro` and `xiaomi/mimo-v2.6-pro-ultraspeed`. The Pi adapter accepts text/images; other provider-advertised modalities are not enabled here. Prices are catalog snapshots per million tokens, not settlement amounts; DeepSeek advertises time-dependent overrides and OpenRouter routing may change prices. Cache-write zero follows Pi's existing provider metadata convention, not proof that every external billing category is free.
+
+In the canvas conversation input, select **Worker model**. Automatic keeps the configured fast/strong defaults; a concrete choice narrows that task's allowed model set. Active tasks retain their frozen selection. If the workers extension is not enabled for a project/conversation, use its existing extension settings first. Unconfigured or unauthenticated optional models are not offered. Invalid or removed choices are rejected by Cloud rather than silently routed outside the allowlist.
+
+Every child agent remains in the cloud Durable harness. Model/provider choice does not change its scoped Rhino/GH permissions, per-provider/per-account limits, cancellation or host write serialization. No local model loop, Windows installation or Rhino upgrade is part of this change.
+
+Deployment requires a committed-source build and retained prior release. Preserve the previous model file and extension gate records. If model metadata changes the configuration hash, revalidate the affected fixtures and record that evidence before updating gate attestations; do not disable the extension gates to force startup.

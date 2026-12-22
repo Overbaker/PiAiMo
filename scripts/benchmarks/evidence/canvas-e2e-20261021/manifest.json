@@ -1,0 +1,44 @@
+{
+  "recordedAt": "2026-10-21T15:41:23.671905+00:00",
+  "measurementProvenance": "Public evidence derives from immutable raw reports. Current script/config hashes below are post-measurement provenance, NOT claimed as captured for pilot/round-1. Round-2/round-3 retain their captured compiled artifact hashes.",
+  "currentSourceModelConfigurationSha256": "366e3fe1fe65731ebed093e4696aa2c49164c10b8fefe7a8f64441135e108270",
+  "credentialFileHashed": false,
+  "files": [
+    {
+      "path": "scripts/benchmarks/evidence/canvas-e2e-20261021/deepseek-low-profile.json",
+      "sha256": "ef1e8c29e84a317382a18cd1e4ddda46d8bd3eca0d6a6b76d1e50a85e6ad3d1f"
+    },
+    {
+      "path": "scripts/benchmarks/evidence/canvas-e2e-20261021/mixed-guard.json",
+      "sha256": "edd27427e86b55a58e86f7081802b87c2405338eb043de0536ba7fdc87b0575d"
+    },
+    {
+      "path": "scripts/benchmarks/evidence/canvas-e2e-20261021/pilot.json",
+      "sha256": "c5624fe062fce5f892b2ee14bccf603574edd2489063d5f402676e66ea1d3da0"
+    },
+    {
+      "path": "scripts/benchmarks/evidence/canvas-e2e-20261021/round-1.json",
+      "sha256": "8127096ca4c5bfeade087eeb6ed19acaf9f9864d0325acab9e87d495f4484545"
+    },
+    {
+      "path": "scripts/benchmarks/evidence/canvas-e2e-20261021/round-2.json",
+      "sha256": "adf657bda28c2b77a36953642b591e807515748ff96e3b72dee17d94bb4cf278"
+    },
+    {
+      "path": "scripts/benchmarks/evidence/canvas-e2e-20261021/round-3.json",
+      "sha256": "cd3effc2664b38be14c2aaa57a35ea19772e60aba5f22d7f663b89b05be111e9"
+    },
+    {
+      "path": "scripts/benchmarks/evidence/canvas-e2e-20261021/summary.json",
+      "sha256": "b30d515e3fa0521b8b9469a6d85d5542e2ecd0d5e291095a48872d97cd2f0408"
+    },
+    {
+      "path": "scripts/benchmark-canvas-end-to-end.mjs",
+      "sha256": "11f83f8aa6458a0c9c30c0af06db6947f95bd6cc27aba4541f33459bd27d6d47"
+    },
+    {
+      "path": "scripts/benchmarks/CANVAS-END-TO-END.md",
+      "sha256": "c445a8bb08394f7b76c081319ef020948c863c0ebe25a2e95dfaa3e07a44e604"
+    }
+  ]
+}

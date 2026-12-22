@@ -1,0 +1,86 @@
+// Nested into the fixed operator fixture. No model-accessible entry.
+public sealed class NamespacePins : System.IDisposable
+{
+    [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    private struct Info {
+        public uint Attributes;
+        public System.Runtime.InteropServices.ComTypes.FILETIME Creation,Access,Write;
+        public uint Volume,SizeHigh,SizeLow,Links,IndexHigh,IndexLow;
+    }
+    [System.Runtime.InteropServices.DllImport("kernel32.dll",CharSet=System.Runtime.InteropServices.CharSet.Unicode,SetLastError=true)]
+    private static extern Microsoft.Win32.SafeHandles.SafeFileHandle CreateFileW(string path,uint access,uint share,System.IntPtr security,uint disposition,uint flags,System.IntPtr template);
+    [System.Runtime.InteropServices.DllImport("kernel32.dll",SetLastError=true)]
+    private static extern bool GetFileInformationByHandle(Microsoft.Win32.SafeHandles.SafeFileHandle handle,out Info info);
+    [System.Runtime.InteropServices.DllImport("kernel32.dll",CharSet=System.Runtime.InteropServices.CharSet.Unicode,SetLastError=true)]
+    private static extern uint GetFinalPathNameByHandleW(Microsoft.Win32.SafeHandles.SafeFileHandle handle,System.Text.StringBuilder path,uint size,uint flags);
+    private sealed class Entry {
+        public string Path;
+        public bool Directory;
+        public Info Identity;
+        public Microsoft.Win32.SafeHandles.SafeFileHandle Handle;
+    }
+    private readonly System.Collections.Generic.List<Entry> entries=new System.Collections.Generic.List<Entry>();
+    private static string Clean(string path) {
+        if(string.IsNullOrWhiteSpace(path) || path.Length<3 || path[1]!=':' || path[2]!='\\' || !char.IsLetter(path[0]) || path.Substring(2).Contains(":")) throw new System.IO.IOException("Only canonical DOS paths allowed");
+        string full=System.IO.Path.GetFullPath(path);
+        if(!string.Equals(full,path,System.StringComparison.OrdinalIgnoreCase)) throw new System.IO.IOException("Noncanonical path");
+        return full.Length==3?full:full.TrimEnd('\\');
+    }
+    private static System.IO.IOException WinError(string message) {return new System.IO.IOException(message,new System.ComponentModel.Win32Exception(System.Runtime.InteropServices.Marshal.GetLastWin32Error()));}
+    private static Info Check(Microsoft.Win32.SafeHandles.SafeFileHandle handle,string expected,bool directory) {
+        Info info;
+        if(!GetFileInformationByHandle(handle,out info)) throw WinError("GetFileInformationByHandle failed");
+        if((info.Attributes&0x400)!=0 || ((info.Attributes&0x10)!=0)!=directory) throw new System.IO.IOException("Reparse/type mismatch");
+        var result=new System.Text.StringBuilder(32768);
+        uint count=GetFinalPathNameByHandleW(handle,result,(uint)result.Capacity,0);
+        if(count==0 || count>=result.Capacity) throw WinError("Final path unavailable");
+        string actual=result.ToString();
+        if(!actual.StartsWith("\\\\?\\",System.StringComparison.Ordinal)) throw new System.IO.IOException("Unexpected final path namespace");
+        actual=actual.Substring(4);
+        if(!string.Equals(Clean(actual),Clean(expected),System.StringComparison.OrdinalIgnoreCase)) throw new System.IO.IOException("Final path mismatch");
+        return info;
+    }
+    private Microsoft.Win32.SafeHandles.SafeFileHandle Pin(string path,bool directory) {
+        // FILE_LIST_DIRECTORY|FILE_READ_ATTRIBUTES makes directory share checks meaningful.
+        // READ_ATTRIBUTES alone would not. No FILE_SHARE_DELETE; WRITE_ATTRIBUTES still needs ACL protection.
+        var handle=CreateFileW(path,directory?0x81u:0x80000000u,directory?3u:1u,System.IntPtr.Zero,3u,(directory?0x02000000u:0u)|0x00200000u,System.IntPtr.Zero);
+        if(handle.IsInvalid){handle.Dispose();throw WinError("Namespace pin open failed");}
+        try {
+            var info=Check(handle,path,directory);
+            entries.Add(new Entry {Path=path,Directory=directory,Identity=info,Handle=handle});
+            return handle;
+        } catch {handle.Dispose();throw;}
+    }
+    public void Directory(string input) {
+        string path=Clean(input), root=System.IO.Path.GetPathRoot(path), current=root;
+        var chain=new System.Collections.Generic.List<string>{root};
+        if(path.Length>root.Length) foreach(string part in path.Substring(root.Length).Split('\\')) {current=System.IO.Path.Combine(current,part);chain.Add(current);}
+        foreach(string item in chain) {
+            if(entries.Exists(e=>e.Directory && string.Equals(e.Path,item,System.StringComparison.OrdinalIgnoreCase))) continue;
+            Pin(item,true); // Open root first; retain each ancestor before descending.
+        }
+    }
+    public System.IO.FileStream OpenRead(string input) {
+        string path=Clean(input);
+        Directory(System.IO.Path.GetDirectoryName(path));
+        return new System.IO.FileStream(Pin(path,false),System.IO.FileAccess.Read);
+    }
+    public System.IO.FileStream CreateClaim(string input) {
+        string path=Clean(input);
+        Directory(System.IO.Path.GetDirectoryName(path));
+        var handle=CreateFileW(path,0x40000080u,0u,System.IntPtr.Zero,1u,0x00200000u,System.IntPtr.Zero);
+        if(handle.IsInvalid){handle.Dispose();throw WinError("CreateNew claim failed");}
+        try {
+            var info=Check(handle,path,false);
+            entries.Add(new Entry{Path=path,Directory=false,Identity=info,Handle=handle});
+            return new System.IO.FileStream(handle,System.IO.FileAccess.Write);
+        } catch {handle.Dispose();throw;}
+    }
+    public void VerifyAll() {
+        foreach(var entry in entries) {
+            var now=Check(entry.Handle,entry.Path,entry.Directory);
+            if(now.Volume!=entry.Identity.Volume || now.IndexHigh!=entry.Identity.IndexHigh || now.IndexLow!=entry.Identity.IndexLow) throw new System.IO.IOException("Pinned file identity changed");
+        }
+    }
+    public void Dispose() {for(int i=entries.Count-1;i>=0;i--) entries[i].Handle.Dispose();entries.Clear();}
+}

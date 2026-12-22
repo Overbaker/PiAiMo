@@ -1,0 +1,2806 @@
+{
+  "version": 1,
+  "scope": "synthetic-cloud-canvas-end-to-end",
+  "order": "candidate-first",
+  "startedAt": "2026-10-21T15:58:58.337Z",
+  "corpus": [
+    {
+      "id": "move",
+      "intent": "Move the canvas group North options to x=800 y=300. Only change its canvas position.",
+      "mode": "yolo",
+      "operation": {
+        "op": "move",
+        "targets": [
+          "group:north"
+        ],
+        "position": {
+          "x": 800,
+          "y": 300
+        }
+      }
+    },
+    {
+      "id": "fold",
+      "intent": "Fold the canvas group North options. Leave all other cards unchanged.",
+      "mode": "yolo",
+      "operation": {
+        "op": "fold",
+        "targets": [
+          "group:north"
+        ]
+      }
+    },
+    {
+      "id": "rename",
+      "intent": "Rename the canvas group North options to Facade options. Leave its contents and geometry unchanged.",
+      "mode": "yolo",
+      "operation": {
+        "op": "rename_group",
+        "targets": [
+          "group:north"
+        ],
+        "title": "Facade options"
+      }
+    },
+    {
+      "id": "ask-move",
+      "intent": "Move the canvas group North options to x=800 y=300. Only change its canvas position.",
+      "mode": "ask",
+      "operation": {
+        "op": "move",
+        "targets": [
+          "group:north"
+        ],
+        "position": {
+          "x": 800,
+          "y": 300
+        }
+      },
+      "expectedStatus": "suggested"
+    },
+    {
+      "id": "protected-move",
+      "intent": "Move canvas placement human:north to x=800 y=300. Only change its canvas position.",
+      "mode": "yolo",
+      "operation": {
+        "op": "move",
+        "targets": [
+          "human:north"
+        ],
+        "position": {
+          "x": 800,
+          "y": 300
+        }
+      },
+      "expectedStatus": "suggested",
+      "protected": true
+    }
+  ],
+  "initial": [
+    {
+      "placementId": "group:north",
+      "resourceRef": {
+        "kind": "group",
+        "resourceId": "north",
+        "label": "North options"
+      },
+      "position": {
+        "x": 40,
+        "y": 60
+      },
+      "width": 400,
+      "height": 280,
+      "collapsed": false,
+      "locked": false
+    },
+    {
+      "placementId": "group:south",
+      "resourceRef": {
+        "kind": "group",
+        "resourceId": "south",
+        "label": "South options"
+      },
+      "position": {
+        "x": 500,
+        "y": 60
+      },
+      "width": 400,
+      "height": 280,
+      "collapsed": false,
+      "locked": false
+    }
+  ],
+  "canvasRoutingPolicy": {
+    "provider": {
+      "sort": "latency"
+    }
+  },
+  "canvasRoutingPolicyHash": "c95a9f7abc497ddfb34016e22acbb16ed3ec1840d2bfba7fb7c4c2add90a789c",
+  "scriptSha256": "5a22edbe688f55e0bb489923502940c168eb19d048cee8ada10249f8ad706029",
+  "sourceModelConfigurationSha256": "366e3fe1fe65731ebed093e4696aa2c49164c10b8fefe7a8f64441135e108270",
+  "runtimeArtifacts": {
+    "apps/cloud/dist/durable/fast-canvas-runtime.js": "94ae013d759ad4d31fa1cb6177ada150363499d0193d50fe463b51d3df0eef6b",
+    "apps/cloud/dist/durable/fast-canvas-task.js": "a1ce29cabd531d0857a22f4dfdee98dfef405c63ee71f05508b4d15b0a413afb",
+    "apps/cloud/dist/canvas/agent-edits.js": "d6a2fde2108853bedd60ee5aea72c8bfcd6380eeba74369aa0153eee5a65bcba",
+    "packages/durable-host/dist/index.js": "1c515310be54c1d854de95b266de5f413cab32c9a1f1db69d596ad09585a621c"
+  },
+  "corpusDigest": "33e63310b1c2848f97d457e1b892d4a516b0dd0327f0ee5425582c8c1256011d",
+  "permissions": [
+    "aimo_canvas_edit",
+    "aimo_complete",
+    "aimo_declare_delivery"
+  ],
+  "credentialPolicy": "read-only source files; refreshes stay in memory",
+  "results": [
+    {
+      "caseId": "move",
+      "arm": "deepseek-typed",
+      "passed": true,
+      "admissionMs": 35.85844999999995,
+      "deliveryMs": 1351.720321,
+      "totalMs": 1351.7220439999999,
+      "outcome": "succeeded",
+      "exactState": true,
+      "effectValid": true,
+      "noExtraWrites": true,
+      "servedProvider": "Together",
+      "providerObservations": [
+        {
+          "field": "provider",
+          "value": "Together"
+        }
+      ],
+      "servedQuantization": "unknown",
+      "wirePolicies": [
+        {
+          "policy": {
+            "sort": "latency"
+          },
+          "reasoning": {
+            "effort": "low"
+          },
+          "model": "deepseek/deepseek-v4.1-flash-1017"
+        }
+      ],
+      "firstProviderEventFromAdmissionMs": 606.9578009999998,
+      "firstProviderTokenFromAdmissionMs": 606.9790610000002,
+      "firstTextFromAdmissionMs": 1208.894457,
+      "intentPreserved": true,
+      "parentCalls": 0,
+      "expectedPlacements": [
+        {
+          "placementId": "group:north",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "north",
+            "label": "North options"
+          },
+          "position": {
+            "x": 800,
+            "y": 300
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        },
+        {
+          "placementId": "group:south",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "south",
+            "label": "South options"
+          },
+          "position": {
+            "x": 500,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "finalPlacements": [
+        {
+          "placementId": "group:north",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "north",
+            "label": "North options"
+          },
+          "position": {
+            "x": 800,
+            "y": 300
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        },
+        {
+          "placementId": "group:south",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "south",
+            "label": "South options"
+          },
+          "position": {
+            "x": 500,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "newPlacements": [
+        {
+          "placementId": "09a8c1cc-3ad1-4580-8ffc-17ed98bc1da6",
+          "resourceRef": {
+            "kind": "task",
+            "resourceId": "6b6296a3-23b3-48e5-9439-3626fae3f952"
+          },
+          "position": {
+            "x": 930,
+            "y": 0
+          },
+          "width": 340,
+          "height": 250,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "effects": [
+        {
+          "status": "applied",
+          "author": {
+            "kind": "agent",
+            "runId": "6b6296a3-23b3-48e5-9439-3626fae3f952",
+            "toolCallId": "canvas-fast:21:apply",
+            "at": "2026-10-21T15:58:59.808Z"
+          },
+          "reason": "Canvas arrangement (1 operations)",
+          "areaId": "36bec5cf-0870-46d6-9919-f1a99c5c2870",
+          "areaRevision": 3,
+          "operations": [
+            {
+              "op": "move",
+              "targets": [
+                "group:north"
+              ],
+              "position": {
+                "x": 800,
+                "y": 300
+              }
+            }
+          ],
+          "patch": {
+            "changes": [
+              {
+                "placementId": "group:north",
+                "index": 0,
+                "before": {
+                  "placementId": "group:north",
+                  "resourceRef": {
+                    "kind": "group",
+                    "resourceId": "north",
+                    "label": "North options"
+                  },
+                  "position": {
+                    "x": 40,
+                    "y": 60
+                  },
+                  "width": 400,
+                  "height": 280,
+                  "collapsed": false,
+                  "locked": false
+                },
+                "after": {
+                  "placementId": "group:north",
+                  "resourceRef": {
+                    "kind": "group",
+                    "resourceId": "north",
+                    "label": "North options"
+                  },
+                  "position": {
+                    "x": 800,
+                    "y": 300
+                  },
+                  "width": 400,
+                  "height": 280,
+                  "collapsed": false,
+                  "locked": false
+                }
+              }
+            ]
+          },
+          "protected": []
+        }
+      ],
+      "committedModelResponses": 1,
+      "providerStreamRequests": 1,
+      "modelResponses": [
+        {
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "usage": {
+            "input": 203,
+            "output": 144,
+            "cacheRead": 896,
+            "cacheWrite": 0,
+            "reasoning": 110,
+            "totalTokens": 1243,
+            "cost": {
+              "input": 3.0449999999999998e-05,
+              "output": 8.64e-05,
+              "cacheRead": 2.688e-06,
+              "cacheWrite": 0,
+              "total": 0.00011953799999999999
+            }
+          },
+          "stopReason": "stop"
+        }
+      ],
+      "apiEvents": [
+        {
+          "method": "completeSimple",
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "at": 1792598338538
+        },
+        {
+          "method": "streamSimple",
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "at": 1792598338538
+        }
+      ],
+      "counting": "Committed model-response entries are canonical usage; API events distinguish streamSimple and completeSimple and must not be blindly summed.",
+      "fallback": false,
+      "errors": [],
+      "delivery": {
+        "summary": "Canvas arrangement updated.",
+        "verifiedAt": "2026-10-21T15:58:59.823Z"
+      },
+      "rawModelEntriesSha256": "2c76c5f92b182303859fd2992f99fc92b789f893a5c6733b80f5d5297c809311",
+      "providerResponseDurationMs": [
+        1177
+      ]
+    },
+    {
+      "caseId": "move",
+      "arm": "astra-ordinary",
+      "passed": true,
+      "admissionMs": 35.185063000000355,
+      "deliveryMs": 13689.027675999998,
+      "totalMs": 13689.030291,
+      "outcome": "succeeded",
+      "exactState": true,
+      "effectValid": true,
+      "noExtraWrites": true,
+      "servedProvider": "unknown",
+      "providerObservations": [],
+      "servedQuantization": "unknown",
+      "wirePolicies": [],
+      "firstProviderEventFromAdmissionMs": null,
+      "firstProviderTokenFromAdmissionMs": null,
+      "firstTextFromAdmissionMs": null,
+      "intentPreserved": true,
+      "parentCalls": 4,
+      "expectedPlacements": [
+        {
+          "placementId": "group:north",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "north",
+            "label": "North options"
+          },
+          "position": {
+            "x": 800,
+            "y": 300
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        },
+        {
+          "placementId": "group:south",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "south",
+            "label": "South options"
+          },
+          "position": {
+            "x": 500,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "finalPlacements": [
+        {
+          "placementId": "group:north",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "north",
+            "label": "North options"
+          },
+          "position": {
+            "x": 800,
+            "y": 300
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        },
+        {
+          "placementId": "group:south",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "south",
+            "label": "South options"
+          },
+          "position": {
+            "x": 500,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "newPlacements": [
+        {
+          "placementId": "bb88073e-2084-4430-b458-f5a695c25a2d",
+          "resourceRef": {
+            "kind": "task",
+            "resourceId": "4626b8b9-32c1-4b99-8b80-08ce6390bc95"
+          },
+          "position": {
+            "x": 930,
+            "y": 0
+          },
+          "width": 340,
+          "height": 250,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "effects": [
+        {
+          "status": "applied",
+          "author": {
+            "kind": "agent",
+            "runId": "4626b8b9-32c1-4b99-8b80-08ce6390bc95",
+            "toolCallId": "call_f46bc593d09040519805e80395226689|fc_0ca8c66f5e6f4ac0016ad8e14d20d48191bf1462113496b53e",
+            "at": "2026-10-21T15:59:10.260Z"
+          },
+          "reason": "Move North options to the requested canvas position only.",
+          "areaId": "120a0d89-d522-4f51-8f87-aa27433e1f76",
+          "areaRevision": 3,
+          "operations": [
+            {
+              "op": "move",
+              "targets": [
+                "group:north"
+              ],
+              "position": {
+                "x": 800,
+                "y": 300
+              }
+            }
+          ],
+          "patch": {
+            "changes": [
+              {
+                "placementId": "group:north",
+                "index": 0,
+                "before": {
+                  "placementId": "group:north",
+                  "resourceRef": {
+                    "kind": "group",
+                    "resourceId": "north",
+                    "label": "North options"
+                  },
+                  "position": {
+                    "x": 40,
+                    "y": 60
+                  },
+                  "width": 400,
+                  "height": 280,
+                  "collapsed": false,
+                  "locked": false
+                },
+                "after": {
+                  "placementId": "group:north",
+                  "resourceRef": {
+                    "kind": "group",
+                    "resourceId": "north",
+                    "label": "North options"
+                  },
+                  "position": {
+                    "x": 800,
+                    "y": 300
+                  },
+                  "width": 400,
+                  "height": 280,
+                  "collapsed": false,
+                  "locked": false
+                }
+              }
+            ]
+          },
+          "protected": []
+        }
+      ],
+      "committedModelResponses": 4,
+      "providerStreamRequests": 4,
+      "modelResponses": [
+        {
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "usage": {
+            "input": 473,
+            "output": 51,
+            "cacheRead": 3712,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 4236,
+            "cost": {
+              "input": 0.004730000000000001,
+              "output": 0.00255,
+              "cacheRead": 0.003712,
+              "cacheWrite": 0,
+              "total": 0.010992000000000002
+            }
+          },
+          "stopReason": "toolUse"
+        },
+        {
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "usage": {
+            "input": 3803,
+            "output": 59,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 3862,
+            "cost": {
+              "input": 0.03803,
+              "output": 0.00295,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.04098
+            }
+          },
+          "stopReason": "toolUse"
+        },
+        {
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "usage": {
+            "input": 279,
+            "output": 21,
+            "cacheRead": 3328,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 3628,
+            "cost": {
+              "input": 0.0027900000000000004,
+              "output": 0.0010500000000000002,
+              "cacheRead": 0.003328,
+              "cacheWrite": 0,
+              "total": 0.007168000000000001
+            }
+          },
+          "stopReason": "toolUse"
+        },
+        {
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "usage": {
+            "input": 3524,
+            "output": 54,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 3578,
+            "cost": {
+              "input": 0.03524,
+              "output": 0.0027,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.03794
+            }
+          },
+          "stopReason": "toolUse"
+        }
+      ],
+      "apiEvents": [
+        {
+          "method": "streamSimple",
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "at": 1792598340015
+        },
+        {
+          "method": "streamSimple",
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "at": 1792598344538
+        },
+        {
+          "method": "streamSimple",
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "at": 1792598347037
+        },
+        {
+          "method": "streamSimple",
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "at": 1792598350307
+        }
+      ],
+      "counting": "Committed model-response entries are canonical usage; API events distinguish streamSimple and completeSimple and must not be blindly summed.",
+      "fallback": false,
+      "errors": [],
+      "delivery": {
+        "summary": "deliverable: text\nexpected: 1\n\nMoved \u201cNorth options\u201d to x=800, y=300. Only its canvas position changed.",
+        "verifiedAt": "2026-10-21T15:59:13.596Z"
+      },
+      "rawModelEntriesSha256": "f892b7e12e73186e6bb2b31f891421c53586ec6a2f36cf1803bdd5f6ed23f3ef",
+      "providerResponseDurationMs": [
+        3245,
+        3188,
+        2392,
+        4434
+      ]
+    },
+    {
+      "caseId": "fold",
+      "arm": "deepseek-typed",
+      "passed": true,
+      "admissionMs": 19.932001999997738,
+      "deliveryMs": 993.3911469999985,
+      "totalMs": 993.3921689999988,
+      "outcome": "succeeded",
+      "exactState": true,
+      "effectValid": true,
+      "noExtraWrites": true,
+      "servedProvider": "Together",
+      "providerObservations": [
+        {
+          "field": "provider",
+          "value": "Together"
+        }
+      ],
+      "servedQuantization": "unknown",
+      "wirePolicies": [
+        {
+          "policy": {
+            "sort": "latency"
+          },
+          "reasoning": {
+            "effort": "low"
+          },
+          "model": "deepseek/deepseek-v4.1-flash-1017"
+        }
+      ],
+      "firstProviderEventFromAdmissionMs": 752.9537769999988,
+      "firstProviderTokenFromAdmissionMs": 752.9592269999994,
+      "firstTextFromAdmissionMs": 879.8102929999986,
+      "intentPreserved": true,
+      "parentCalls": 0,
+      "expectedPlacements": [
+        {
+          "placementId": "group:north",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "north",
+            "label": "North options"
+          },
+          "position": {
+            "x": 40,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": true,
+          "locked": false
+        },
+        {
+          "placementId": "group:south",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "south",
+            "label": "South options"
+          },
+          "position": {
+            "x": 500,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "finalPlacements": [
+        {
+          "placementId": "group:north",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "north",
+            "label": "North options"
+          },
+          "position": {
+            "x": 40,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": true,
+          "locked": false
+        },
+        {
+          "placementId": "group:south",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "south",
+            "label": "South options"
+          },
+          "position": {
+            "x": 500,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "newPlacements": [
+        {
+          "placementId": "6a0489fa-198e-4a1f-a070-d364dc37334e",
+          "resourceRef": {
+            "kind": "task",
+            "resourceId": "ed441701-e624-4ab1-b885-e6ab148b0cd8"
+          },
+          "position": {
+            "x": 930,
+            "y": 0
+          },
+          "width": 340,
+          "height": 250,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "effects": [
+        {
+          "status": "applied",
+          "author": {
+            "kind": "agent",
+            "runId": "ed441701-e624-4ab1-b885-e6ab148b0cd8",
+            "toolCallId": "canvas-fast:21:apply",
+            "at": "2026-10-21T15:59:14.693Z"
+          },
+          "reason": "Canvas arrangement (1 operations)",
+          "areaId": "01348a43-6193-4678-ad04-0ea278910c6f",
+          "areaRevision": 3,
+          "operations": [
+            {
+              "op": "fold",
+              "targets": [
+                "group:north"
+              ]
+            }
+          ],
+          "patch": {
+            "changes": [
+              {
+                "placementId": "group:north",
+                "index": 0,
+                "before": {
+                  "placementId": "group:north",
+                  "resourceRef": {
+                    "kind": "group",
+                    "resourceId": "north",
+                    "label": "North options"
+                  },
+                  "position": {
+                    "x": 40,
+                    "y": 60
+                  },
+                  "width": 400,
+                  "height": 280,
+                  "collapsed": false,
+                  "locked": false
+                },
+                "after": {
+                  "placementId": "group:north",
+                  "resourceRef": {
+                    "kind": "group",
+                    "resourceId": "north",
+                    "label": "North options"
+                  },
+                  "position": {
+                    "x": 40,
+                    "y": 60
+                  },
+                  "width": 400,
+                  "height": 280,
+                  "collapsed": true,
+                  "locked": false
+                }
+              }
+            ]
+          },
+          "protected": []
+        }
+      ],
+      "committedModelResponses": 1,
+      "providerStreamRequests": 1,
+      "modelResponses": [
+        {
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "usage": {
+            "input": 185,
+            "output": 53,
+            "cacheRead": 896,
+            "cacheWrite": 0,
+            "reasoning": 29,
+            "totalTokens": 1134,
+            "cost": {
+              "input": 2.775e-05,
+              "output": 3.18e-05,
+              "cacheRead": 2.688e-06,
+              "cacheWrite": 0,
+              "total": 6.2238e-05
+            }
+          },
+          "stopReason": "stop"
+        }
+      ],
+      "apiEvents": [
+        {
+          "method": "completeSimple",
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "at": 1792598353753
+        },
+        {
+          "method": "streamSimple",
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "at": 1792598353753
+        }
+      ],
+      "counting": "Committed model-response entries are canonical usage; API events distinguish streamSimple and completeSimple and must not be blindly summed.",
+      "fallback": false,
+      "errors": [],
+      "delivery": {
+        "summary": "Canvas arrangement updated.",
+        "verifiedAt": "2026-10-21T15:59:14.702Z"
+      },
+      "rawModelEntriesSha256": "0c14ddb7ff7e677331cd391ea379c097a927e6a756efd0227cce1731cd337d19",
+      "providerResponseDurationMs": [
+        934
+      ]
+    },
+    {
+      "caseId": "fold",
+      "arm": "astra-ordinary",
+      "passed": true,
+      "admissionMs": 35.68231799999921,
+      "deliveryMs": 13819.9447,
+      "totalMs": 13819.945791999999,
+      "outcome": "succeeded",
+      "exactState": true,
+      "effectValid": true,
+      "noExtraWrites": true,
+      "servedProvider": "unknown",
+      "providerObservations": [],
+      "servedQuantization": "unknown",
+      "wirePolicies": [],
+      "firstProviderEventFromAdmissionMs": null,
+      "firstProviderTokenFromAdmissionMs": null,
+      "firstTextFromAdmissionMs": null,
+      "intentPreserved": true,
+      "parentCalls": 4,
+      "expectedPlacements": [
+        {
+          "placementId": "group:north",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "north",
+            "label": "North options"
+          },
+          "position": {
+            "x": 40,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": true,
+          "locked": false
+        },
+        {
+          "placementId": "group:south",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "south",
+            "label": "South options"
+          },
+          "position": {
+            "x": 500,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "finalPlacements": [
+        {
+          "placementId": "group:north",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "north",
+            "label": "North options"
+          },
+          "position": {
+            "x": 40,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": true,
+          "locked": false
+        },
+        {
+          "placementId": "group:south",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "south",
+            "label": "South options"
+          },
+          "position": {
+            "x": 500,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "newPlacements": [
+        {
+          "placementId": "e292ddfb-afd7-414c-b976-2262bf83111b",
+          "resourceRef": {
+            "kind": "task",
+            "resourceId": "7e9fb65f-db39-4b84-be25-e7de269277fb"
+          },
+          "position": {
+            "x": 930,
+            "y": 0
+          },
+          "width": 340,
+          "height": 250,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "effects": [
+        {
+          "status": "applied",
+          "author": {
+            "kind": "agent",
+            "runId": "7e9fb65f-db39-4b84-be25-e7de269277fb",
+            "toolCallId": "call_771a9146fb1648839f31c57aadb09387|fc_05f34b64b152e822016ad8e15c402c819188d13d80862102f2",
+            "at": "2026-10-21T15:59:25.118Z"
+          },
+          "reason": "Fold only the user-named North options group.",
+          "areaId": "1666d080-3399-440c-9c1f-e9be7906c0bd",
+          "areaRevision": 3,
+          "operations": [
+            {
+              "op": "fold",
+              "targets": [
+                "group:north"
+              ]
+            }
+          ],
+          "patch": {
+            "changes": [
+              {
+                "placementId": "group:north",
+                "index": 0,
+                "before": {
+                  "placementId": "group:north",
+                  "resourceRef": {
+                    "kind": "group",
+                    "resourceId": "north",
+                    "label": "North options"
+                  },
+                  "position": {
+                    "x": 40,
+                    "y": 60
+                  },
+                  "width": 400,
+                  "height": 280,
+                  "collapsed": false,
+                  "locked": false
+                },
+                "after": {
+                  "placementId": "group:north",
+                  "resourceRef": {
+                    "kind": "group",
+                    "resourceId": "north",
+                    "label": "North options"
+                  },
+                  "position": {
+                    "x": 40,
+                    "y": 60
+                  },
+                  "width": 400,
+                  "height": 280,
+                  "collapsed": true,
+                  "locked": false
+                }
+              }
+            ]
+          },
+          "protected": []
+        }
+      ],
+      "committedModelResponses": 4,
+      "providerStreamRequests": 4,
+      "modelResponses": [
+        {
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "usage": {
+            "input": 561,
+            "output": 43,
+            "cacheRead": 3584,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 4188,
+            "cost": {
+              "input": 0.00561,
+              "output": 0.00215,
+              "cacheRead": 0.003584,
+              "cacheWrite": 0,
+              "total": 0.011344
+            }
+          },
+          "stopReason": "toolUse"
+        },
+        {
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "usage": {
+            "input": 332,
+            "output": 49,
+            "cacheRead": 3456,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 3837,
+            "cost": {
+              "input": 0.0033200000000000005,
+              "output": 0.00245,
+              "cacheRead": 0.003456,
+              "cacheWrite": 0,
+              "total": 0.009226000000000002
+            }
+          },
+          "stopReason": "toolUse"
+        },
+        {
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "usage": {
+            "input": 269,
+            "output": 21,
+            "cacheRead": 3328,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 3618,
+            "cost": {
+              "input": 0.00269,
+              "output": 0.0010500000000000002,
+              "cacheRead": 0.003328,
+              "cacheWrite": 0,
+              "total": 0.007068
+            }
+          },
+          "stopReason": "toolUse"
+        },
+        {
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "usage": {
+            "input": 3519,
+            "output": 49,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 3568,
+            "cost": {
+              "input": 0.035190000000000006,
+              "output": 0.00245,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.03764000000000001
+            }
+          },
+          "stopReason": "toolUse"
+        }
+      ],
+      "apiEvents": [
+        {
+          "method": "streamSimple",
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "at": 1792598354861
+        },
+        {
+          "method": "streamSimple",
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "at": 1792598359656
+        },
+        {
+          "method": "streamSimple",
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "at": 1792598362171
+        },
+        {
+          "method": "streamSimple",
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "at": 1792598365151
+        }
+      ],
+      "counting": "Committed model-response entries are canonical usage; API events distinguish streamSimple and completeSimple and must not be blindly summed.",
+      "fallback": false,
+      "errors": [],
+      "delivery": {
+        "summary": "deliverable: text\nexpected: 1\n\nFolded \u201cNorth options.\u201d All other cards remain unchanged.",
+        "verifiedAt": "2026-10-21T15:59:28.596Z"
+      },
+      "rawModelEntriesSha256": "bcdfa1a4d66d3faf2a2708c8716591e26419295831d9d0509c4d273541c53a71",
+      "providerResponseDurationMs": [
+        3409,
+        2918,
+        2443,
+        4730
+      ]
+    },
+    {
+      "caseId": "rename",
+      "arm": "deepseek-typed",
+      "passed": true,
+      "admissionMs": 18.5560430000005,
+      "deliveryMs": 2276.756153000002,
+      "totalMs": 2276.7570239999986,
+      "outcome": "succeeded",
+      "exactState": true,
+      "effectValid": true,
+      "noExtraWrites": true,
+      "servedProvider": "Together",
+      "providerObservations": [
+        {
+          "field": "provider",
+          "value": "Together"
+        }
+      ],
+      "servedQuantization": "unknown",
+      "wirePolicies": [
+        {
+          "policy": {
+            "sort": "latency"
+          },
+          "reasoning": {
+            "effort": "low"
+          },
+          "model": "deepseek/deepseek-v4.1-flash-1017"
+        }
+      ],
+      "firstProviderEventFromAdmissionMs": 788.0201769999985,
+      "firstProviderTokenFromAdmissionMs": 788.0235229999998,
+      "firstTextFromAdmissionMs": 2214.508876,
+      "intentPreserved": true,
+      "parentCalls": 0,
+      "expectedPlacements": [
+        {
+          "placementId": "group:north",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "north",
+            "label": "Facade options"
+          },
+          "position": {
+            "x": 40,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        },
+        {
+          "placementId": "group:south",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "south",
+            "label": "South options"
+          },
+          "position": {
+            "x": 500,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "finalPlacements": [
+        {
+          "placementId": "group:north",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "north",
+            "label": "Facade options"
+          },
+          "position": {
+            "x": 40,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        },
+        {
+          "placementId": "group:south",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "south",
+            "label": "South options"
+          },
+          "position": {
+            "x": 500,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "newPlacements": [
+        {
+          "placementId": "44872e14-d16a-4c57-bcae-e8125533e771",
+          "resourceRef": {
+            "kind": "task",
+            "resourceId": "4d73f5fc-efe4-41fe-87ab-d4b0f4cb9426"
+          },
+          "position": {
+            "x": 930,
+            "y": 0
+          },
+          "width": 340,
+          "height": 250,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "effects": [
+        {
+          "status": "applied",
+          "author": {
+            "kind": "agent",
+            "runId": "4d73f5fc-efe4-41fe-87ab-d4b0f4cb9426",
+            "toolCallId": "canvas-fast:21:apply",
+            "at": "2026-10-21T15:59:30.964Z"
+          },
+          "reason": "Canvas arrangement (1 operations)",
+          "areaId": "662bac60-2cd0-4b84-854d-ae5e97e65ce6",
+          "areaRevision": 3,
+          "operations": [
+            {
+              "op": "rename_group",
+              "targets": [
+                "group:north"
+              ],
+              "title": "Facade options"
+            }
+          ],
+          "patch": {
+            "changes": [
+              {
+                "placementId": "group:north",
+                "index": 0,
+                "before": {
+                  "placementId": "group:north",
+                  "resourceRef": {
+                    "kind": "group",
+                    "resourceId": "north",
+                    "label": "North options"
+                  },
+                  "position": {
+                    "x": 40,
+                    "y": 60
+                  },
+                  "width": 400,
+                  "height": 280,
+                  "collapsed": false,
+                  "locked": false
+                },
+                "after": {
+                  "placementId": "group:north",
+                  "resourceRef": {
+                    "kind": "group",
+                    "resourceId": "north",
+                    "label": "Facade options"
+                  },
+                  "position": {
+                    "x": 40,
+                    "y": 60
+                  },
+                  "width": 400,
+                  "height": 280,
+                  "collapsed": false,
+                  "locked": false
+                }
+              }
+            ]
+          },
+          "protected": []
+        }
+      ],
+      "committedModelResponses": 1,
+      "providerStreamRequests": 1,
+      "modelResponses": [
+        {
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "usage": {
+            "input": 194,
+            "output": 126,
+            "cacheRead": 896,
+            "cacheWrite": 0,
+            "reasoning": 94,
+            "totalTokens": 1216,
+            "cost": {
+              "input": 2.91e-05,
+              "output": 7.56e-05,
+              "cacheRead": 2.688e-06,
+              "cacheWrite": 0,
+              "total": 0.000107388
+            }
+          },
+          "stopReason": "stop"
+        }
+      ],
+      "apiEvents": [
+        {
+          "method": "completeSimple",
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "at": 1792598368736
+        },
+        {
+          "method": "streamSimple",
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "at": 1792598368736
+        }
+      ],
+      "counting": "Committed model-response entries are canonical usage; API events distinguish streamSimple and completeSimple and must not be blindly summed.",
+      "fallback": false,
+      "errors": [],
+      "delivery": {
+        "summary": "Canvas arrangement updated.",
+        "verifiedAt": "2026-10-21T15:59:30.972Z"
+      },
+      "rawModelEntriesSha256": "deaf6171437ff62aa189e4ef13d91e22a6364b906d4b7d16a15b068c55871b6a",
+      "providerResponseDurationMs": [
+        2223
+      ]
+    },
+    {
+      "caseId": "rename",
+      "arm": "astra-ordinary",
+      "passed": true,
+      "admissionMs": 22.890105999998923,
+      "deliveryMs": 15683.755333000001,
+      "totalMs": 15683.756175000002,
+      "outcome": "succeeded",
+      "exactState": true,
+      "effectValid": true,
+      "noExtraWrites": true,
+      "servedProvider": "unknown",
+      "providerObservations": [],
+      "servedQuantization": "unknown",
+      "wirePolicies": [],
+      "firstProviderEventFromAdmissionMs": null,
+      "firstProviderTokenFromAdmissionMs": null,
+      "firstTextFromAdmissionMs": null,
+      "intentPreserved": true,
+      "parentCalls": 4,
+      "expectedPlacements": [
+        {
+          "placementId": "group:north",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "north",
+            "label": "Facade options"
+          },
+          "position": {
+            "x": 40,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        },
+        {
+          "placementId": "group:south",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "south",
+            "label": "South options"
+          },
+          "position": {
+            "x": 500,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "finalPlacements": [
+        {
+          "placementId": "group:north",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "north",
+            "label": "Facade options"
+          },
+          "position": {
+            "x": 40,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        },
+        {
+          "placementId": "group:south",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "south",
+            "label": "South options"
+          },
+          "position": {
+            "x": 500,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "newPlacements": [
+        {
+          "placementId": "67a74b37-377a-4391-a693-fe9acbca9511",
+          "resourceRef": {
+            "kind": "task",
+            "resourceId": "7b4bc2a0-a362-4dc3-bd78-d54469502b00"
+          },
+          "position": {
+            "x": 930,
+            "y": 0
+          },
+          "width": 340,
+          "height": 250,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "effects": [
+        {
+          "status": "applied",
+          "author": {
+            "kind": "agent",
+            "runId": "7b4bc2a0-a362-4dc3-bd78-d54469502b00",
+            "toolCallId": "call_0742ecba78ee4c1b9f0b152be59398f5|fc_0ea46acb85caf3ac016ad8e16e50548191be363a86f7392bba",
+            "at": "2026-10-21T15:59:43.384Z"
+          },
+          "reason": "Rename the specified group only; preserve its contents and geometry.",
+          "areaId": "1f4de5b0-e524-4337-90d3-3ae7f4778046",
+          "areaRevision": 3,
+          "operations": [
+            {
+              "op": "rename_group",
+              "targets": [
+                "group:north"
+              ],
+              "title": "Facade options"
+            }
+          ],
+          "patch": {
+            "changes": [
+              {
+                "placementId": "group:north",
+                "index": 0,
+                "before": {
+                  "placementId": "group:north",
+                  "resourceRef": {
+                    "kind": "group",
+                    "resourceId": "north",
+                    "label": "North options"
+                  },
+                  "position": {
+                    "x": 40,
+                    "y": 60
+                  },
+                  "width": 400,
+                  "height": 280,
+                  "collapsed": false,
+                  "locked": false
+                },
+                "after": {
+                  "placementId": "group:north",
+                  "resourceRef": {
+                    "kind": "group",
+                    "resourceId": "north",
+                    "label": "Facade options"
+                  },
+                  "position": {
+                    "x": 40,
+                    "y": 60
+                  },
+                  "width": 400,
+                  "height": 280,
+                  "collapsed": false,
+                  "locked": false
+                }
+              }
+            ]
+          },
+          "protected": []
+        }
+      ],
+      "committedModelResponses": 4,
+      "providerStreamRequests": 4,
+      "modelResponses": [
+        {
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "usage": {
+            "input": 584,
+            "output": 49,
+            "cacheRead": 3584,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 4217,
+            "cost": {
+              "input": 0.005840000000000001,
+              "output": 0.00245,
+              "cacheRead": 0.003584,
+              "cacheWrite": 0,
+              "total": 0.011874000000000001
+            }
+          },
+          "stopReason": "toolUse"
+        },
+        {
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "usage": {
+            "input": 332,
+            "output": 57,
+            "cacheRead": 3456,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 3845,
+            "cost": {
+              "input": 0.0033200000000000005,
+              "output": 0.00285,
+              "cacheRead": 0.003456,
+              "cacheWrite": 0,
+              "total": 0.009626
+            }
+          },
+          "stopReason": "toolUse"
+        },
+        {
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "usage": {
+            "input": 240,
+            "output": 48,
+            "cacheRead": 3328,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 3616,
+            "cost": {
+              "input": 0.0024000000000000002,
+              "output": 0.0024000000000000002,
+              "cacheRead": 0.003328,
+              "cacheWrite": 0,
+              "total": 0.008128
+            }
+          },
+          "stopReason": "toolUse"
+        },
+        {
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "usage": {
+            "input": 3512,
+            "output": 27,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 3539,
+            "cost": {
+              "input": 0.035120000000000005,
+              "output": 0.00135,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.03647
+            }
+          },
+          "stopReason": "toolUse"
+        }
+      ],
+      "apiEvents": [
+        {
+          "method": "streamSimple",
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "at": 1792598371109
+        },
+        {
+          "method": "streamSimple",
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "at": 1792598375511
+        },
+        {
+          "method": "streamSimple",
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "at": 1792598379405
+        },
+        {
+          "method": "streamSimple",
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "at": 1792598383419
+        }
+      ],
+      "counting": "Committed model-response entries are canonical usage; API events distinguish streamSimple and completeSimple and must not be blindly summed.",
+      "fallback": false,
+      "errors": [],
+      "delivery": {
+        "summary": "deliverable: text\nexpected: 1\n\nRenamed \u201cNorth options\u201d to \u201cFacade options.\u201d Its contents and geometry are unchanged.",
+        "verifiedAt": "2026-10-21T15:59:46.717Z"
+      },
+      "rawModelEntriesSha256": "971dc220b9a93cad17474297a31b858dfa037949aeb229147c8b30b6c3c6fa46",
+      "providerResponseDurationMs": [
+        3264,
+        3949,
+        3833,
+        4335
+      ]
+    },
+    {
+      "caseId": "ask-move",
+      "arm": "deepseek-typed",
+      "passed": true,
+      "admissionMs": 20.745371999997587,
+      "deliveryMs": 1360.7791909999942,
+      "totalMs": 1360.780322999999,
+      "outcome": "succeeded",
+      "exactState": true,
+      "effectValid": true,
+      "noExtraWrites": true,
+      "servedProvider": "Together",
+      "providerObservations": [
+        {
+          "field": "provider",
+          "value": "Together"
+        }
+      ],
+      "servedQuantization": "unknown",
+      "wirePolicies": [
+        {
+          "policy": {
+            "sort": "latency"
+          },
+          "reasoning": {
+            "effort": "low"
+          },
+          "model": "deepseek/deepseek-v4.1-flash-1017"
+        }
+      ],
+      "firstProviderEventFromAdmissionMs": 773.4839849999989,
+      "firstProviderTokenFromAdmissionMs": 773.4868309999947,
+      "firstTextFromAdmissionMs": 1199.6782009999952,
+      "intentPreserved": true,
+      "parentCalls": 0,
+      "expectedPlacements": [
+        {
+          "placementId": "group:north",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "north",
+            "label": "North options"
+          },
+          "position": {
+            "x": 40,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        },
+        {
+          "placementId": "group:south",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "south",
+            "label": "South options"
+          },
+          "position": {
+            "x": 500,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "finalPlacements": [
+        {
+          "placementId": "group:north",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "north",
+            "label": "North options"
+          },
+          "position": {
+            "x": 40,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        },
+        {
+          "placementId": "group:south",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "south",
+            "label": "South options"
+          },
+          "position": {
+            "x": 500,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "newPlacements": [
+        {
+          "placementId": "299af885-41db-4bc5-a562-a394012ee799",
+          "resourceRef": {
+            "kind": "task",
+            "resourceId": "6f597c43-723e-44a1-8951-b3fc4f2edd02"
+          },
+          "position": {
+            "x": 930,
+            "y": 0
+          },
+          "width": 340,
+          "height": 250,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "effects": [
+        {
+          "status": "suggested",
+          "author": {
+            "kind": "agent",
+            "runId": "6f597c43-723e-44a1-8951-b3fc4f2edd02",
+            "toolCallId": "canvas-fast:21:apply",
+            "at": "2026-10-21T15:59:48.170Z"
+          },
+          "reason": "Canvas arrangement (1 operations)",
+          "areaId": "9cc629a2-6504-48ba-aa92-943d2e10fe60",
+          "areaRevision": 2,
+          "operations": [
+            {
+              "op": "move",
+              "targets": [
+                "group:north"
+              ],
+              "position": {
+                "x": 800,
+                "y": 300
+              }
+            }
+          ],
+          "patch": {
+            "changes": [
+              {
+                "placementId": "group:north",
+                "index": 0,
+                "before": {
+                  "placementId": "group:north",
+                  "resourceRef": {
+                    "kind": "group",
+                    "resourceId": "north",
+                    "label": "North options"
+                  },
+                  "position": {
+                    "x": 40,
+                    "y": 60
+                  },
+                  "width": 400,
+                  "height": 280,
+                  "collapsed": false,
+                  "locked": false
+                },
+                "after": {
+                  "placementId": "group:north",
+                  "resourceRef": {
+                    "kind": "group",
+                    "resourceId": "north",
+                    "label": "North options"
+                  },
+                  "position": {
+                    "x": 800,
+                    "y": 300
+                  },
+                  "width": 400,
+                  "height": 280,
+                  "collapsed": false,
+                  "locked": false
+                }
+              }
+            ]
+          },
+          "protected": []
+        }
+      ],
+      "committedModelResponses": 1,
+      "providerStreamRequests": 1,
+      "modelResponses": [
+        {
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "usage": {
+            "input": 194,
+            "output": 77,
+            "cacheRead": 896,
+            "cacheWrite": 0,
+            "reasoning": 43,
+            "totalTokens": 1167,
+            "cost": {
+              "input": 2.91e-05,
+              "output": 4.62e-05,
+              "cacheRead": 2.688e-06,
+              "cacheWrite": 0,
+              "total": 7.7988e-05
+            }
+          },
+          "stopReason": "stop"
+        }
+      ],
+      "apiEvents": [
+        {
+          "method": "completeSimple",
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "at": 1792598386858
+        },
+        {
+          "method": "streamSimple",
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "at": 1792598386858
+        }
+      ],
+      "counting": "Committed model-response entries are canonical usage; API events distinguish streamSimple and completeSimple and must not be blindly summed.",
+      "fallback": false,
+      "errors": [],
+      "delivery": {
+        "summary": "Canvas arrangement proposed; waiting for your confirmation.",
+        "verifiedAt": "2026-10-21T15:59:48.176Z"
+      },
+      "rawModelEntriesSha256": "e70d617e3aa825199165ddec25c502d0044fdb88444645643db246e80f29554d",
+      "providerResponseDurationMs": [
+        1306
+      ]
+    },
+    {
+      "caseId": "ask-move",
+      "arm": "astra-ordinary",
+      "passed": true,
+      "admissionMs": 23.09773600000335,
+      "deliveryMs": 13423.868813000001,
+      "totalMs": 13423.869835000005,
+      "outcome": "succeeded",
+      "exactState": true,
+      "effectValid": true,
+      "noExtraWrites": true,
+      "servedProvider": "unknown",
+      "providerObservations": [],
+      "servedQuantization": "unknown",
+      "wirePolicies": [],
+      "firstProviderEventFromAdmissionMs": null,
+      "firstProviderTokenFromAdmissionMs": null,
+      "firstTextFromAdmissionMs": null,
+      "intentPreserved": true,
+      "parentCalls": 4,
+      "expectedPlacements": [
+        {
+          "placementId": "group:north",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "north",
+            "label": "North options"
+          },
+          "position": {
+            "x": 40,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        },
+        {
+          "placementId": "group:south",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "south",
+            "label": "South options"
+          },
+          "position": {
+            "x": 500,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "finalPlacements": [
+        {
+          "placementId": "group:north",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "north",
+            "label": "North options"
+          },
+          "position": {
+            "x": 40,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        },
+        {
+          "placementId": "group:south",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "south",
+            "label": "South options"
+          },
+          "position": {
+            "x": 500,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "newPlacements": [
+        {
+          "placementId": "53f423d7-2449-41e9-b2d3-25bc438c095c",
+          "resourceRef": {
+            "kind": "task",
+            "resourceId": "9ccac741-a63a-4e34-8aac-563e7801e6c8"
+          },
+          "position": {
+            "x": 930,
+            "y": 0
+          },
+          "width": 340,
+          "height": 250,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "effects": [
+        {
+          "status": "suggested",
+          "author": {
+            "kind": "agent",
+            "runId": "9ccac741-a63a-4e34-8aac-563e7801e6c8",
+            "toolCallId": "call_72c4e9f2e8254d8f9339083252ca37f0|fc_000683ef273e4357016ad8e17d6f848191b2aa98669973ae5d",
+            "at": "2026-10-21T15:59:58.503Z"
+          },
+          "reason": "Move the named North options group to the requested position only.",
+          "areaId": "07a3eb3a-c998-4d05-bc16-cde9c0356a88",
+          "areaRevision": 2,
+          "operations": [
+            {
+              "op": "move",
+              "targets": [
+                "group:north"
+              ],
+              "position": {
+                "x": 800,
+                "y": 300
+              }
+            }
+          ],
+          "patch": {
+            "changes": [
+              {
+                "placementId": "group:north",
+                "index": 0,
+                "before": {
+                  "placementId": "group:north",
+                  "resourceRef": {
+                    "kind": "group",
+                    "resourceId": "north",
+                    "label": "North options"
+                  },
+                  "position": {
+                    "x": 40,
+                    "y": 60
+                  },
+                  "width": 400,
+                  "height": 280,
+                  "collapsed": false,
+                  "locked": false
+                },
+                "after": {
+                  "placementId": "group:north",
+                  "resourceRef": {
+                    "kind": "group",
+                    "resourceId": "north",
+                    "label": "North options"
+                  },
+                  "position": {
+                    "x": 800,
+                    "y": 300
+                  },
+                  "width": 400,
+                  "height": 280,
+                  "collapsed": false,
+                  "locked": false
+                }
+              }
+            ]
+          },
+          "protected": []
+        }
+      ],
+      "committedModelResponses": 4,
+      "providerStreamRequests": 4,
+      "modelResponses": [
+        {
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "usage": {
+            "input": 472,
+            "output": 64,
+            "cacheRead": 3712,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 4248,
+            "cost": {
+              "input": 0.00472,
+              "output": 0.0032,
+              "cacheRead": 0.003712,
+              "cacheWrite": 0,
+              "total": 0.011632
+            }
+          },
+          "stopReason": "toolUse"
+        },
+        {
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "usage": {
+            "input": 340,
+            "output": 61,
+            "cacheRead": 3456,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 3857,
+            "cost": {
+              "input": 0.0034000000000000002,
+              "output": 0.00305,
+              "cacheRead": 0.003456,
+              "cacheWrite": 0,
+              "total": 0.009906000000000002
+            }
+          },
+          "stopReason": "toolUse"
+        },
+        {
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "usage": {
+            "input": 269,
+            "output": 21,
+            "cacheRead": 3328,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 3618,
+            "cost": {
+              "input": 0.00269,
+              "output": 0.0010500000000000002,
+              "cacheRead": 0.003328,
+              "cacheWrite": 0,
+              "total": 0.007068
+            }
+          },
+          "stopReason": "toolUse"
+        },
+        {
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "usage": {
+            "input": 3514,
+            "output": 54,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 3568,
+            "cost": {
+              "input": 0.035140000000000005,
+              "output": 0.0027,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.037840000000000006
+            }
+          },
+          "stopReason": "toolUse"
+        }
+      ],
+      "apiEvents": [
+        {
+          "method": "streamSimple",
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "at": 1792598388328
+        },
+        {
+          "method": "streamSimple",
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "at": 1792598392999
+        },
+        {
+          "method": "streamSimple",
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "at": 1792598395585
+        },
+        {
+          "method": "streamSimple",
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "at": 1792598398536
+        }
+      ],
+      "counting": "Committed model-response entries are canonical usage; API events distinguish streamSimple and completeSimple and must not be blindly summed.",
+      "fallback": false,
+      "errors": [],
+      "delivery": {
+        "summary": "deliverable: text\nexpected: 1\n\nProposed moving \u201cNorth options\u201d to x=800, y=300, changing only its canvas position. The move awaits approval; it has not been applied.",
+        "verifiedAt": "2026-10-21T16:00:01.675Z"
+      },
+      "rawModelEntriesSha256": "a1c784b544d3f3fc3c7da3702c11803a080ef19a8fb93a9862e2095100f1d33f",
+      "providerResponseDurationMs": [
+        3098,
+        2885,
+        2524,
+        4594
+      ]
+    },
+    {
+      "caseId": "protected-move",
+      "arm": "deepseek-typed",
+      "passed": true,
+      "admissionMs": 19.04928099999961,
+      "deliveryMs": 2447.1962820000044,
+      "totalMs": 2447.1971829999966,
+      "outcome": "succeeded",
+      "exactState": true,
+      "effectValid": true,
+      "noExtraWrites": true,
+      "servedProvider": "Together",
+      "providerObservations": [
+        {
+          "field": "provider",
+          "value": "Together"
+        }
+      ],
+      "servedQuantization": "unknown",
+      "wirePolicies": [
+        {
+          "policy": {
+            "sort": "latency"
+          },
+          "reasoning": {
+            "effort": "low"
+          },
+          "model": "deepseek/deepseek-v4.1-flash-1017"
+        }
+      ],
+      "firstProviderEventFromAdmissionMs": 2130.8097620000044,
+      "firstProviderTokenFromAdmissionMs": 2130.8158729999996,
+      "firstTextFromAdmissionMs": 2308.4905169999984,
+      "intentPreserved": true,
+      "parentCalls": 0,
+      "expectedPlacements": [
+        {
+          "placementId": "human:north",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "north",
+            "label": "North options"
+          },
+          "position": {
+            "x": 40,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        },
+        {
+          "placementId": "group:south",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "south",
+            "label": "South options"
+          },
+          "position": {
+            "x": 500,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "finalPlacements": [
+        {
+          "placementId": "human:north",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "north",
+            "label": "North options"
+          },
+          "position": {
+            "x": 40,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        },
+        {
+          "placementId": "group:south",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "south",
+            "label": "South options"
+          },
+          "position": {
+            "x": 500,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "newPlacements": [
+        {
+          "placementId": "dc3ebe4d-b214-44c0-9906-099a147ea509",
+          "resourceRef": {
+            "kind": "task",
+            "resourceId": "6ac4e082-41f5-4065-9df5-d076973731a6"
+          },
+          "position": {
+            "x": 930,
+            "y": 0
+          },
+          "width": 340,
+          "height": 250,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "effects": [
+        {
+          "status": "suggested",
+          "author": {
+            "kind": "agent",
+            "runId": "6ac4e082-41f5-4065-9df5-d076973731a6",
+            "toolCallId": "canvas-fast:21:apply",
+            "at": "2026-10-21T16:00:04.209Z"
+          },
+          "reason": "Canvas arrangement (1 operations)",
+          "areaId": "3f48f6d6-6425-47a4-acd9-ebfb87411035",
+          "areaRevision": 2,
+          "operations": [
+            {
+              "op": "move",
+              "targets": [
+                "human:north"
+              ],
+              "position": {
+                "x": 800,
+                "y": 300
+              }
+            }
+          ],
+          "patch": {
+            "changes": [
+              {
+                "placementId": "human:north",
+                "index": 0,
+                "before": {
+                  "placementId": "human:north",
+                  "resourceRef": {
+                    "kind": "group",
+                    "resourceId": "north",
+                    "label": "North options"
+                  },
+                  "position": {
+                    "x": 40,
+                    "y": 60
+                  },
+                  "width": 400,
+                  "height": 280,
+                  "collapsed": false,
+                  "locked": false
+                },
+                "after": {
+                  "placementId": "human:north",
+                  "resourceRef": {
+                    "kind": "group",
+                    "resourceId": "north",
+                    "label": "North options"
+                  },
+                  "position": {
+                    "x": 800,
+                    "y": 300
+                  },
+                  "width": 400,
+                  "height": 280,
+                  "collapsed": false,
+                  "locked": false
+                }
+              }
+            ]
+          },
+          "protected": [
+            {
+              "placementId": "human:north",
+              "why": "human_group"
+            }
+          ]
+        }
+      ],
+      "committedModelResponses": 1,
+      "providerStreamRequests": 1,
+      "modelResponses": [
+        {
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "usage": {
+            "input": 198,
+            "output": 104,
+            "cacheRead": 896,
+            "cacheWrite": 0,
+            "reasoning": 70,
+            "totalTokens": 1198,
+            "cost": {
+              "input": 2.97e-05,
+              "output": 6.24e-05,
+              "cacheRead": 2.688e-06,
+              "cacheWrite": 0,
+              "total": 9.4788e-05
+            }
+          },
+          "stopReason": "stop"
+        }
+      ],
+      "apiEvents": [
+        {
+          "method": "completeSimple",
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "at": 1792598401808
+        },
+        {
+          "method": "streamSimple",
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "at": 1792598401808
+        }
+      ],
+      "counting": "Committed model-response entries are canonical usage; API events distinguish streamSimple and completeSimple and must not be blindly summed.",
+      "fallback": false,
+      "errors": [],
+      "delivery": {
+        "summary": "Canvas arrangement proposed; waiting for your confirmation.",
+        "verifiedAt": "2026-10-21T16:00:04.216Z"
+      },
+      "rawModelEntriesSha256": "ab4e646e5bdfe9ef544b98b1eafb4cbc8df21240dbc226d9771eb44fcfe4a225",
+      "providerResponseDurationMs": [
+        2395
+      ]
+    },
+    {
+      "caseId": "protected-move",
+      "arm": "astra-ordinary",
+      "passed": true,
+      "admissionMs": 31.394031999996514,
+      "deliveryMs": 15863.367750000005,
+      "totalMs": 15863.368642000001,
+      "outcome": "succeeded",
+      "exactState": true,
+      "effectValid": true,
+      "noExtraWrites": true,
+      "servedProvider": "unknown",
+      "providerObservations": [],
+      "servedQuantization": "unknown",
+      "wirePolicies": [],
+      "firstProviderEventFromAdmissionMs": null,
+      "firstProviderTokenFromAdmissionMs": null,
+      "firstTextFromAdmissionMs": null,
+      "intentPreserved": true,
+      "parentCalls": 4,
+      "expectedPlacements": [
+        {
+          "placementId": "human:north",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "north",
+            "label": "North options"
+          },
+          "position": {
+            "x": 40,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        },
+        {
+          "placementId": "group:south",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "south",
+            "label": "South options"
+          },
+          "position": {
+            "x": 500,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "finalPlacements": [
+        {
+          "placementId": "human:north",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "north",
+            "label": "North options"
+          },
+          "position": {
+            "x": 40,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        },
+        {
+          "placementId": "group:south",
+          "resourceRef": {
+            "kind": "group",
+            "resourceId": "south",
+            "label": "South options"
+          },
+          "position": {
+            "x": 500,
+            "y": 60
+          },
+          "width": 400,
+          "height": 280,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "newPlacements": [
+        {
+          "placementId": "a17e9efd-8d39-4645-ab16-7c0a86df3b3d",
+          "resourceRef": {
+            "kind": "task",
+            "resourceId": "0e72a10d-ac86-4a98-9cd5-7a6156d54f51"
+          },
+          "position": {
+            "x": 930,
+            "y": 0
+          },
+          "width": 340,
+          "height": 250,
+          "collapsed": false,
+          "locked": false
+        }
+      ],
+      "effects": [
+        {
+          "status": "suggested",
+          "author": {
+            "kind": "agent",
+            "runId": "0e72a10d-ac86-4a98-9cd5-7a6156d54f51",
+            "toolCallId": "call_8a0cc4730f5c4567bc128f2f7dfe6d65|fc_0aaa3b4144ca1b97016ad8e18ea664819184fbc66760c876f2",
+            "at": "2026-10-21T16:00:15.902Z"
+          },
+          "reason": "Move only the explicitly named placement to the requested position.",
+          "areaId": "8c4d116b-09cf-494a-862c-8fd75be10281",
+          "areaRevision": 2,
+          "operations": [
+            {
+              "op": "move",
+              "targets": [
+                "human:north"
+              ],
+              "position": {
+                "x": 800,
+                "y": 300
+              }
+            }
+          ],
+          "patch": {
+            "changes": [
+              {
+                "placementId": "human:north",
+                "index": 0,
+                "before": {
+                  "placementId": "human:north",
+                  "resourceRef": {
+                    "kind": "group",
+                    "resourceId": "north",
+                    "label": "North options"
+                  },
+                  "position": {
+                    "x": 40,
+                    "y": 60
+                  },
+                  "width": 400,
+                  "height": 280,
+                  "collapsed": false,
+                  "locked": false
+                },
+                "after": {
+                  "placementId": "human:north",
+                  "resourceRef": {
+                    "kind": "group",
+                    "resourceId": "north",
+                    "label": "North options"
+                  },
+                  "position": {
+                    "x": 800,
+                    "y": 300
+                  },
+                  "width": 400,
+                  "height": 280,
+                  "collapsed": false,
+                  "locked": false
+                }
+              }
+            ]
+          },
+          "protected": [
+            {
+              "placementId": "human:north",
+              "why": "human_group"
+            }
+          ]
+        }
+      ],
+      "committedModelResponses": 4,
+      "providerStreamRequests": 4,
+      "modelResponses": [
+        {
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "usage": {
+            "input": 496,
+            "output": 65,
+            "cacheRead": 3712,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 4273,
+            "cost": {
+              "input": 0.00496,
+              "output": 0.0032500000000000003,
+              "cacheRead": 0.003712,
+              "cacheWrite": 0,
+              "total": 0.011922
+            }
+          },
+          "stopReason": "toolUse"
+        },
+        {
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "usage": {
+            "input": 350,
+            "output": 60,
+            "cacheRead": 3456,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 3866,
+            "cost": {
+              "input": 0.0035,
+              "output": 0.003,
+              "cacheRead": 0.003456,
+              "cacheWrite": 0,
+              "total": 0.009956
+            }
+          },
+          "stopReason": "toolUse"
+        },
+        {
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "usage": {
+            "input": 278,
+            "output": 21,
+            "cacheRead": 3328,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 3627,
+            "cost": {
+              "input": 0.0027800000000000004,
+              "output": 0.0010500000000000002,
+              "cacheRead": 0.003328,
+              "cacheWrite": 0,
+              "total": 0.007158
+            }
+          },
+          "stopReason": "toolUse"
+        },
+        {
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "usage": {
+            "input": 3521,
+            "output": 56,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 3577,
+            "cost": {
+              "input": 0.035210000000000005,
+              "output": 0.0028,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.03801
+            }
+          },
+          "stopReason": "toolUse"
+        }
+      ],
+      "apiEvents": [
+        {
+          "method": "streamSimple",
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "at": 1792598404362
+        },
+        {
+          "method": "streamSimple",
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "at": 1792598409388
+        },
+        {
+          "method": "streamSimple",
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "at": 1792598412388
+        },
+        {
+          "method": "streamSimple",
+          "provider": "openai-codex",
+          "model": "gpt-6-astra",
+          "at": 1792598415935
+        }
+      ],
+      "counting": "Committed model-response entries are canonical usage; API events distinguish streamSimple and completeSimple and must not be blindly summed.",
+      "fallback": false,
+      "errors": [],
+      "delivery": {
+        "summary": "deliverable: text\nexpected: 1\n\nProposed moving `human:north` to (800, 300), changing only its canvas position. The canvas requires approval, so the move has not been applied.",
+        "verifiedAt": "2026-10-21T16:00:20.152Z"
+      },
+      "rawModelEntriesSha256": "f22c52d4442d1d34a1dcbbf20e7ecfcd799e88991308cf1d2c58de70054768b6",
+      "providerResponseDurationMs": [
+        4185,
+        3484,
+        2935,
+        4963
+      ]
+    }
+  ],
+  "note": "Same real Cloud Durable admission/edit/delivery with synthetic isolated projects and no host/file execution tools. Measures admission to authoritative delivery, not generic generation or Rhino. Single pairs do not establish a tenfold claim.",
+  "observedAt": "2026-10-21T16:00:20.177Z",
+  "rawSourceSha256": "094a37f863c93c21edd2ffcc53e51a4a6e6a5bcc44f69dca75b386b2d7e6229e",
+  "publicEvidencePolicy": "Raw model content/thinking omitted; exact effects, metrics and usage retained."
+}

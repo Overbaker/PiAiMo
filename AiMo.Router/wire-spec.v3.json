@@ -1,0 +1,283 @@
+{
+  "schema": "aimo.router.wire/v3",
+  "version": 3,
+  "summary": "First hop into the resident AiMo router. Machine-readable; a guard test asserts every value here against the constant the router actually uses, so this file cannot drift into fiction. v3 replaces v2 outright: there is no dual-version mode and no per-user host endpoint. A v2 plugin and a v3 router refuse each other with ProtocolVersionUnsupported rather than degrading.",
+  "transport": {
+    "kind": "windows-named-pipe",
+    "pipeNameTemplate": "AimoPipe_Router_{userScope}",
+    "userScope": "lowercase hex of the first 4 bytes of MD5(UTF8(userName))",
+    "fullPath": "\\\\.\\pipe\\{pipeName}",
+    "direction": "InOut",
+    "transmissionMode": "Byte",
+    "options": "Asynchronous",
+    "maxServerInstances": 20,
+    "acl": {
+      "createdWith": "NamedPipeServerStreamAcl.Create",
+      "owner": "current user SID",
+      "accessRules": [
+        {
+          "identity": "current user SID",
+          "rights": "FullControl",
+          "type": "Allow"
+        }
+      ],
+      "startupFailsWhenSidIsNull": true,
+      "note": "Exactly one Allow ACE. No Everyone / Users / Administrators / anonymous entry."
+    }
+  },
+  "framing": {
+    "lengthPrefixBytes": 4,
+    "lengthEndianness": "little",
+    "encoding": "utf-8",
+    "maxFrameBytes": 16777216,
+    "note": "Identical to the second hop. One request frame and one response frame per connection; the connection closes afterwards."
+  },
+  "json": {
+    "rejectsUnknownFields": true,
+    "rejectsDuplicateKeysAtAnyDepth": true,
+    "rejectsComments": true,
+    "enumsAsStringsOnly": true,
+    "nullsWrittenExplicitly": true,
+    "fieldNameCasing": {
+      "requests": "case-insensitive",
+      "responses": "PascalCase",
+      "note": "This asymmetry is the single most expensive thing to get wrong, so it is stated rather than implied. The server binds INCOMING json case-insensitively, so a client that sends lowercase works. It emits responses with member names verbatim — PascalCase — so a client that READS lowercase silently sees every field as absent. Sending is forgiving; reading is not. A client should match response field names case-insensitively; the field names below are written in the casing the server actually emits.",
+      "responseFields": [
+        "V",
+        "RequestId",
+        "Kind",
+        "Code",
+        "Detail",
+        "Execution",
+        "Composer",
+        "Run",
+        "Router",
+        "Instances",
+        "Capabilities",
+        "Sequence"
+      ]
+    }
+  },
+  "limits": {
+    "maxPayloadBytes": 4194304,
+    "maxDeadlineHorizonSeconds": 600,
+    "deadlineRequired": true,
+    "runIdRequired": true,
+    "agentIdRequired": true,
+    "maxSequenceSteps": 64
+  },
+  "concurrency": {
+    "waitingListenerSlots": 4,
+    "maxConcurrentDispatch": 16,
+    "queuesOverflow": false,
+    "overflowCode": "RouterBusy",
+    "maxConsecutiveStartupFailures": 8,
+    "startupRetryDelayMilliseconds": 200
+  },
+  "runs": {
+    "maxActiveRuns": 16,
+    "terminalCapacity": 1024,
+    "terminalRetentionSeconds": 600,
+    "idempotentOnRunId": true,
+    "digestMismatchCode": "InvalidRequest",
+    "clientDisconnectCancelsRun": false
+  },
+  "timeouts": {
+    "firstFrameSeconds": 30,
+    "drainMarginSeconds": 5,
+    "secondHopConnectMilliseconds": 3000,
+    "secondHopExchangeMilliseconds": 30000,
+    "drainAfterCancelSeconds": 30,
+    "secondHopCancelSeconds": 30
+  },
+  "verbs": [
+    "Execute",
+    "Compose",
+    "Sequence",
+    "GetRun",
+    "CancelRun",
+    "Status",
+    "ListInstances",
+    "DescribeCapabilities",
+    "DescribeLane"
+  ],
+  "hostOnlyVerbs": [
+    "CreateSession",
+    "ResumeSession"
+  ],
+  "hostOnlyVerbRejectionCode": "UnauthorizedClient",
+  "unknownVerbRejectionCode": "UnknownRequest",
+  "payloadlessVerbs": [
+    "Status",
+    "ListInstances",
+    "DescribeCapabilities"
+  ],
+  "payloadlessVerbRejectionCode": "InvalidRequest",
+  "payloadlessVerbsNote": "These verbs take no payload. A frame that carries a non-empty runId or a non-null execute / compose / sequence is rejected with payloadlessVerbRejectionCode instead of being silently ignored. The all-zero runId and null payloads every client sends by default are not payload, so existing clients are unaffected.",
+  "frames": {
+    "request": {
+      "type": "RouterRequestFrame",
+      "fields": {
+        "v": "int, must be 3",
+        "verb": "string, one of verbs",
+        "requestId": "guid, echoed back; correlates request and reply on one connection",
+        "runId": "guid, target run for GetRun / CancelRun; must be the all-zero guid on payloadlessVerbs",
+        "execute": "RouterExecuteRequest or null; must be null on payloadlessVerbs",
+        "compose": "RouterComposeRequest or null; must be null on payloadlessVerbs",
+        "sequence": "RouterSequenceRequest or null; must be null on payloadlessVerbs",
+        "describeLane": "RouterDescribeLaneRequest { hostInstanceId: guid, lane: \"AiMo.Rhino\" | \"AiMo.Grasshopper\" }; required on DescribeLane and the only payload it takes; omitted otherwise and rejected on payloadlessVerbs. The Router forwards it to that instance's control endpoint (no session, no document target) and answers with the lane's CapabilityCatalog in capabilities, or an Error: HostInstanceNotFound (no id), InvalidRequest (unknown lane or extra payload), HostInstanceGone, HostUnresponsive, LaneNotRegistered (lane not loaded in that process), HostVersionUnsupported (the host predates DescribeLane; use the describe_capabilities operation, which remains as a compatibility alias)."
+      }
+    },
+    "execute": {
+      "type": "RouterExecuteRequest",
+      "fields": {
+        "run": "SkillRunRequest (aimo.skill-run/v2), no ResponsePath. HostInstanceId is required EXCEPT for targetless Host-scope operations, which the router executes itself - see hostAddressing.targetlessException. KeepInputs (bool, optional, Operation kind only): envelope option for operations that consume input objects; omitted = keep the inputs; refused with InvalidRequest on the code lanes; passed to the host unchanged and entered into the run digest only when present. ExpectedGeneration 0 means not supplied: document-scoped mutating operations refuse it (TargetGenerationMismatch), Host-scope operations take the current generation. ConversationId (optional) is trace-only: it is carried into the session binding, the run digest and the report for attribution and never locks, reserves or transfers a target, lease, queue slot or session; two conversations may operate one target, admitted by the per-operation lease and generation rules alone."
+      }
+    },
+    "compose": {
+      "type": "RouterComposeRequest",
+      "fields": {
+        "runId": "guid, required",
+        "action": "ComponentScaffold | ComponentApply",
+        "spec": "component spec object",
+        "outputPath": "router-side path; empty means return the code instead of writing a file",
+        "target": "SkillRunTargetSelector",
+        "deadlineUtc": "ISO-8601, required",
+        "langInCN": "bool",
+        "hostInstanceId": "guid, required",
+        "agentId": "stable orchestrator identity, required; compose opens a session per step",
+        "conversationId": "conversation identity, optional. Trace-only: carried into the session binding, the run digest and the report for attribution; it never locks, reserves or transfers a target, lease, queue slot or session"
+      }
+    },
+    "response": {
+      "type": "RouterResponseFrame",
+      "fields": {
+        "v": "int, always 3",
+        "requestId": "guid, echoed from the request",
+        "kind": "Result | Status | Error",
+        "code": "stable error code, empty on success",
+        "detail": "diagnostic text, never a substitute for the code",
+        "execution": "ExecutionReport (aimo.execution/v2) or null. Effects is null when the host did not observe document effects (unknown, never an empty set). Effects observed during a code run additionally carry ModifiedCount, ModifiedIds, ModifiedIdsTruncated, RolledBack, UndoRecordComplete, ObservedKinds, UnobservedKinds, CountsReliable and Attribution; each is omitted (not null) when not observed, so operation-lane effects are unchanged. Attribution document_window means the target document's changes during the execution window, which can include concurrent user or plugin edits: phrase it as 'during the execution the document gained/lost/changed N objects', never 'the script created N'. CountsReliable false (an object kind unobserved or its handler failed) means the counts are unreliable: neither facts, lower bounds nor zero. The host sends observed effects only to a session-pipe client whose Handshake Text declares features:ObservedEffects; otherwise the code-run Effects is null (unknown).",
+        "composer": "RouterComposerResult or null",
+        "run": "RouterRunSnapshot or null",
+        "router": "RouterStatus or null. RouterStatus.Features lists capability markers of this build (CSharpCodePackage: CSharpCode runs accept SupportFiles; ObservedEffects: this Router carries the observed-effect fields of ExecutionReport.Effects; OperationKeepInputs: Operation runs and sequence Operation steps accept KeepInputs); older Routers omit it.",
+        "version": "RouterStatus.Version is DIAGNOSTIC ONLY — it names the binary, for logs and bug reports. Do not key compatibility on it; use the protocol version (v) and this spec.",
+        "instances": "HostInstanceDescriptor[] or null (ListInstances). Documents[].FilePath is the absolute path of a saved document; it is omitted (not null) for unsaved documents and by older hosts. It is an observation, never an identity. Documents[].Modified is an optional boolean: true means unsaved changes, false means no unsaved changes; null is omitted, and absence means unknown (including older hosts), never false. Rhino reads RhinoDoc.Modified and Grasshopper reads GH_Document.IsModified in the existing discovery UI callback without changing the flag or advancing target generation. Hosts reporting modified and the Router must be upgraded together. Lanes[] may carry UiThreadLastRanMs / UiThreadWaitingMs / UiThreadBusyMs (milliseconds, sampled before the Status probe's own UI round trip; today only the AiMo.Rhino lane on the Rhino endpoint reports them): time since a delegate last finished on the host UI thread, age of the oldest posted-but-not-started delegate, age of the oldest started-but-unfinished delegate. Each is omitted (not null) when not observed and by older hosts. They are observations, not states: Ready with a large UiThreadBusyMs or UiThreadWaitingMs means dispatch is likely to time out.",
+        "capabilities": "CapabilityCatalog or null (DescribeCapabilities / DescribeLane). DescribeCapabilities describes the ROUTER-local catalog only. DescribeLane describes exactly one lane of one host process, with parameter and result schemas; the describe_capabilities operation is its compatibility alias on the Rhino catalog. CapabilityRegistry is per-process, so no surface aggregates across processes.",
+        "sequence": "RouterSequenceResult or null"
+      }
+    },
+    "sequence": {
+      "type": "RouterSequenceRequest",
+      "summary": "One call, N steps, one aggregate result. Steps may mix Operation with the two code lanes. The whole sequence holds one target lock: the first step establishes it and any later step landing elsewhere fails the sequence with TargetChanged.",
+      "fields": {
+        "runId": "guid, required",
+        "hostInstanceId": "guid, required",
+        "agentId": "stable orchestrator identity, required; a sequence opens a session per step",
+        "conversationId": "conversation identity, optional. Trace-only: carried into the session binding, the run digest and the report for attribution; it never locks, reserves or transfers a target, lease, queue slot or session",
+        "onFailure": "Abort | Continue. Rollback is rejected: steps each take their own undo record, so rolling an earlier step back would call the document-wide undo and could discard work the sequence never touched.",
+        "target": "SkillRunTargetSelector, used for the first step only; later steps target the lock",
+        "steps": "RouterSequenceStep[], at least 1 and at most 64",
+        "deadlineUtc": "ISO-8601, required. One absolute budget for the whole sequence, passed to each step unchanged; there is no per-step allowance.",
+        "langInCN": "bool"
+      }
+    },
+    "sequenceStep": {
+      "type": "RouterSequenceStep",
+      "fields": {
+        "kind": "Operation | CSharpCode | GhCode",
+        "operationName": "operation steps only; must be empty on code steps",
+        "operationVersion": "exact version, no ranges and no 'latest'",
+        "parameters": "operation parameters object or null",
+        "fullCode": "code steps only; must be empty on operation steps",
+        "expectedGeneration": "long, optimistic concurrency for this step. Within a sequence the router maintains the chain: a step carrying 0 or the sequence's first explicit generation is sent the generation the previous successful step reported",
+        "keepInputs": "bool, optional, operation steps only (refused on code steps): envelope option for operations that consume input objects; omitted = keep",
+        "description": "human-readable label carried into the step's report"
+      }
+    },
+    "sequenceResult": {
+      "type": "RouterSequenceResult",
+      "fields": {
+        "ok": "bool",
+        "completedSteps": "int, steps that succeeded",
+        "failedStepIndex": "int, index of the FIRST failing step; -1 when all succeeded",
+        "errorCode": "stable code of the first failure, empty on success",
+        "errorDetail": "diagnostic text of the first failure",
+        "reports": "ExecutionReport[], one per attempted step, in request order",
+        "target": "SkillRunTargetInfo the sequence locked onto, or null"
+      }
+    }
+  },
+  "errorCodesNote": "Exhaustive. A guard test asserts this list is exactly the set of stable codes the runtime declares — neither a code that does not exist nor a missing one passes. SKILL.md carries no code table precisely because this list is checked and prose is not.",
+  "errorCodes": [
+    "AmbiguousTargetDocumentName",
+    "CancelAccepted",
+    "CompileFailed",
+    "ControlPipeBusy",
+    "ControlPipeUnavailable",
+    "DuplicateTargetInstanceAcrossDocuments",
+    "ExecutionCancelled",
+    "ExecutionTimedOut",
+    "HostInstanceGone",
+    "HostInstanceNotFound",
+    "HostProtocolViolation",
+    "HostReferenceSetUnavailable",
+    "HostSessionLost",
+    "HostTerminated",
+    "HostUnresponsive",
+    "HostVersionUnsupported",
+    "InputRequestExpired",
+    "InvalidInputResponse",
+    "InvalidOperationParameters",
+    "InvalidRequest",
+    "InvalidTargetDocumentId",
+    "InvalidTargetHandle",
+    "InvalidTargetInstanceId",
+    "LaneNotRegistered",
+    "MultipleAiMoGHRegistered",
+    "MultipleAiMoGHRegisteredInDocument",
+    "NoAiMoGHRegistered",
+    "NoAiMoGHRegisteredInDocument",
+    "OperationExecutionFailed",
+    "DocumentSaveAsRequired",
+    "OperationNotFound",
+    "OperationTargetMismatch",
+    "OperationVersionUnsupported",
+    "ProtocolVersionUnsupported",
+    "RequestExpired",
+    "ResponseWriteFailed",
+    "RouterBusy",
+    "RouterFailed",
+    "RouterStopping",
+    "RunAlreadyTerminal",
+    "RunNotFound",
+    "RuntimeFailed",
+    "TargetAiMoGHBusy",
+    "TargetAiMoGHNotFound",
+    "TargetChanged",
+    "TargetDocumentNotFound",
+    "TargetGenerationMismatch",
+    "TargetHandleExpired",
+    "TargetInfoMissing",
+    "UnauthorizedClient",
+    "UnknownRequest"
+  ],
+  "hostFaultSemantics": {
+    "HostTerminated": "Host process is gone. Normal exit and crash are indistinguishable on the wire — both are just a handle closing — so they share this code.",
+    "HostUnresponsive": "Host process is alive but no longer answers its control endpoint.",
+    "HostSessionLost": "Host is healthy and answering; this execution session dropped.",
+    "ControlPipeUnavailable": "Never connected: host not running, or the plugin is not installed."
+  },
+  "hostAddressing": {
+    "instanceEndpointTemplate": "AimoPipe_Control_{userScope}_{hostInstanceShort}",
+    "grasshopperInstanceEndpointTemplate": "AimoPipe_GH_Control_{userScope}_{hostInstanceShort}",
+    "hostInstanceShort": "first 8 characters of the host instance Guid in 'N' form",
+    "discovery": "enumerate \\\\.\\pipe\\ for the instance prefix, then call Status on each match",
+    "probeTimeoutMilliseconds": 500,
+    "hostInstanceIdRequired": true,
+    "targetlessException": "An Operation request at Host scope carrying neither hostInstanceId nor targetRef is executed inside the router process and needs no instance. Its report carries targetInfo=null and an empty targetHandle. An operation name the router does not know, sent this way, fails with OperationNotFound - not HostInstanceNotFound, which would misread a typo as a missing host.",
+    "addressingRefusalShape": "A non-local request missing both hostInstanceId and targetRef is refused with a failed terminal ExecutionReport carrying HostInstanceNotFound. It was formerly an Error frame; the check moved from the dispatcher into RouterExecutionService so that local classification happens first. The stable code and its detail text are unchanged - only the envelope differs.",
+    "noFallback": "A request naming an absent instance fails with HostInstanceGone. The router never retargets, never picks the only live instance, and never falls back to a per-user endpoint - that silent round-robin is exactly what v3 removes.",
+    "note": "PID is reported for human triage only. It is never part of identity: the OS reuses PIDs."
+  }
+}

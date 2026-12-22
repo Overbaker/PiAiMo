@@ -1,0 +1,28 @@
+{
+  "revision": "worker-models-20260923-gpt6-opus55",
+  "allowed": [
+    { "provider": "openai-codex", "id": "gpt-6-sol" },
+    { "provider": "openai-codex", "id": "gpt-6-luna" },
+    { "provider": "anthropic", "id": "claude-opus-5-5" },
+    { "provider": "openrouter", "id": "deepseek/deepseek-v4.1-flash" }
+  ],
+  "aliases": {
+    "code-sol": { "provider": "openai-codex", "id": "gpt-6-sol" },
+    "routine-luna": { "provider": "openai-codex", "id": "gpt-6-luna" },
+    "opus-5.5": { "provider": "anthropic", "id": "claude-opus-5-5" },
+    "deepseek-4.1": { "provider": "openrouter", "id": "deepseek/deepseek-v4.1-flash" }
+  },
+  "serviceFastModel": "code-sol",
+  "presets": {
+    "code": { "model": "code-sol", "thinkingLevel": "max" },
+    "semantic": { "model": "code-sol", "thinkingLevel": "medium" },
+    "routine": { "model": "routine-luna", "thinkingLevel": "max" }
+  },
+  "thinkingByModel": { "openai-codex/gpt-6-sol": "max", "openai-codex/gpt-6-luna": "max", "anthropic/claude-opus-5-5": "max" },
+  "responseModelRules": [
+    { "provider": "openai-codex", "aliases": { "gpt-6-sol": "gpt-6-sol", "gpt-6-luna": "gpt-6-luna" } },
+    { "provider": "openrouter" }
+  ],
+  "handoffIntegrityAccepted": false,
+  "limits": { "concurrent": 16, "perPrincipal": 8, "perProvider": 8 }
+}

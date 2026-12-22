@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net48;net8.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <!-- 根命名空间保持不变，理由同 AiMo.Canvas / AiMo.Operations：拆工程与改命名空间分开做。 -->
+    <RootNamespace>AiMo.Common</RootNamespace>
+    <AssemblyName>AiMo.Host.Runtime</AssemblyName>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <!-- net48 参考程序集：让多目标构建不必挑平台。带 RhinoCommon 的工程仍只能在 Windows 上验。 -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      宿主侧的**运行期状态**：会话绑定 LRU、取消注册表、运行状态跟踪、目标快照。
+      生产消费者只有两个宿主插件 —— 但它**不放进 AiMo.Core**。
+
+      理由：AiMo.Core 必须引 RhinoCommon（Bake/Preview 的签名全是 Rhino.Geometry 类型，绕不开）。
+      把这四类**零宿主依赖的纯逻辑**埋到那条依赖之下，等于让「并发、LRU 淘汰、状态机」——
+      最需要被单独验证的那批东西 —— 从此只能在 Windows 上验。
+      `SessionBindingStoreTests` 的注释记着一次有意的反向迁移：
+      「存储改成进程内之后**整个类型都在 net8.0 上**，不再需要注入 seam 才能脱离 Rhino 验证」。
+      本工程就是把那条结论固化成工程边界。
+
+      因此这里 SHALL NOT 出现 RhinoCommon / Grasshopper / WPF 的任何引用。
+    -->
+    <ProjectReference Include="..\AiMo.Common\AiMo.Common.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,10 @@
+{
+  "sourceCommit": "fe5c90b740bfd8dfbfabc71427e66647cc98d91d",
+  "view": "AiMo Web presentation canvas",
+  "fixture": "courtyard initial design, Rhino capture, two constraints and revision",
+  "format": "static product DOM; no replay events or runtime",
+  "sourceFrameMs": 80000,
+  "transientChromeHidden": ["selection detail rail", "resize handles"],
+  "simulated": ["machine", "Rhino", "model output"],
+  "canvasGeometryChangesDuringGuide": false
+}

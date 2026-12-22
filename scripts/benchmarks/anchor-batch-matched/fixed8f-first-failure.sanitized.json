@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "aimo/anchor-matched-sanitized-result/v1",
+  "protocolSha256": "75bf227efdfab553db77ab0f2b244fc4e36a893bfb291db38af9bc30ec7f6ef9",
+  "privateRawReportSha256": "9dbc57d6538dcee8a9873ed1bd820e9a75bef32399197c987d64a7e3c2a70869",
+  "source": {
+    "referenceCommit": "8f4fd993f81ad47ca7090cc44d3a0483c8379c99",
+    "checkoutCommit": "8f4fd993f81ad47ca7090cc44d3a0483c8379c99",
+    "sdk": "1.1.0",
+    "overlay": "reviewed batch/unit/5.9/5.10; serial mode; both arms share frozen runtime",
+    "sourceSnapshotDigest": "c459515895059ae9ba155020d59e2a3816bb521ef44c091b552bb2a561ec88e8",
+    "runnerAndFixtureTestInputs": {
+      "scripts/benchmark-anchor-batch-runtime.ts": {
+        "sha256": "ba208b0dad49c8c56eebeeb07518a45c47a36cce11cc92f1a004891485452a28",
+        "matchesFrozenInput": true
+      },
+      "scripts/anchor-batch-matched-fixtures.mjs": {
+        "sha256": "0c32af431123b7b35ef26354f97d8476b332c820f5cf133bf57dcb5d63388b3d",
+        "matchesFrozenInput": true
+      },
+      "scripts/anchor-batch-matched-fixtures.test.ts": {
+        "sha256": "ba88d4cc6bd6c1fe12892a94ed3b89c173df4ecac96be3cfae0a97f97c352c37",
+        "matchesFrozenInput": true
+      },
+      "scripts/anchor-batch-matched-runner.test.ts": {
+        "sha256": "ccabdb9b49f596cc2ccca6abe3e01cb55157a68c8a5ea09123549b0550219d5f",
+        "matchesFrozenInput": true
+      }
+    }
+  },
+  "result": {
+    "attemptedTrials": 1,
+    "plannedTrials": 18,
+    "fixture": "small",
+    "round": 0,
+    "arm": "ordinary",
+    "model": "openai-codex/gpt-6-astra",
+    "thinking": "high",
+    "sdkStarts": 8,
+    "producerToCheckedOutcomeMs": 39134,
+    "validAnchors": 0,
+    "deliveredAnchorRefs": 0,
+    "requiredMeasurableAnchors": 3,
+    "measurableAnchors": 0,
+    "semanticQualityPassed": false,
+    "terminalOutcome": "failed",
+    "stop": "quality_failed_no_replay",
+    "observedEstimatedUSD": 0.258406,
+    "invoiceCostVerified": false,
+    "candidateExecuted": false,
+    "matchedPairs": 0,
+    "speedup": null,
+    "tenfoldAccepted": false
+  },
+  "integrity": {
+    "workspaceUnchanged": true,
+    "frozenInputsUnchanged": true,
+    "postHashFailure": null,
+    "sharedRegistryUnchanged": true,
+    "cleanupFailures": []
+  },
+  "limits": "One first failed ordinary trial; no candidate timing, speedup or quality comparison can be inferred. No restart or additional paid calls were performed during this evidence-only update. Raw output, runtime state and protocol claim remain private and unchanged.",
+  "testEvidence": {
+    "historicalFocusedChecks": "12/12 initial checks plus 3/3 runner guards/tool observations (two guard tests overlap; 13 unique checks), not a new run on this evidence update",
+    "currentFrozenTestInputsVerified": true,
+    "dockerFunctionalCheck": "fixed-8f full-profile small pair passed; fake timing is not paid performance evidence",
+    "readme": "Documentation was one of the five delivered files but is intentionally outside frozen executable inputs; only canonical README is updated, not the frozen tree."
+  }
+}

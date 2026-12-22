@@ -1,0 +1,183 @@
+{
+  "scope": "synthetic-canvas-end-to-end-latency-routing",
+  "passed": 30,
+  "trials": 30,
+  "pairs": 15,
+  "pairedMedianSpeedup": 10.127115397564552,
+  "pairsBelowTenfold": 7,
+  "byModel": {
+    "astra-ordinary": {
+      "n": 15,
+      "p50Ms": 15327.341944,
+      "p95Ms": 33145.386685,
+      "meanMs": 16209.072475400002,
+      "modelResponses": 63,
+      "providers": {
+        "unknown": 15
+      }
+    },
+    "deepseek-typed": {
+      "n": 15,
+      "p50Ms": 1360.7791909999942,
+      "p95Ms": 3627.734328999999,
+      "meanMs": 1673.735745866667,
+      "modelResponses": 15,
+      "providers": {
+        "Together": 15
+      }
+    }
+  },
+  "rounds": {
+    "1": {
+      "pairedMedianSpeedup": 11.723690319893139,
+      "startedAt": "2026-10-21T15:56:43.955Z",
+      "endedAt": "2026-10-21T15:58:09.193Z"
+    },
+    "2": {
+      "pairedMedianSpeedup": 9.864839866587921,
+      "startedAt": "2026-10-21T15:58:58.337Z",
+      "endedAt": "2026-10-21T16:00:20.177Z"
+    },
+    "3": {
+      "pairedMedianSpeedup": 9.13666318397044,
+      "startedAt": "2026-10-21T16:00:56.309Z",
+      "endedAt": "2026-10-21T16:02:40.502Z"
+    }
+  },
+  "observations": [
+    {
+      "round": 1,
+      "caseId": "move",
+      "astraMs": 16477.104635,
+      "candidateMs": 1458.335522999998,
+      "speedup": 11.298569070788536
+    },
+    {
+      "round": 1,
+      "caseId": "fold",
+      "astraMs": 13920.941013,
+      "candidateMs": 1628.495855000001,
+      "speedup": 8.548342920406139
+    },
+    {
+      "round": 1,
+      "caseId": "rename",
+      "astraMs": 15327.341944,
+      "candidateMs": 1307.3820209999976,
+      "speedup": 11.723690319893139
+    },
+    {
+      "round": 1,
+      "caseId": "ask-move",
+      "astraMs": 15061.647275000003,
+      "candidateMs": 1085.8054269999993,
+      "speedup": 13.871405410649151
+    },
+    {
+      "round": 1,
+      "caseId": "protected-move",
+      "astraMs": 16620.214021000007,
+      "candidateMs": 1256.9301810000034,
+      "speedup": 13.222861756551268
+    },
+    {
+      "round": 2,
+      "caseId": "move",
+      "astraMs": 13689.027675999998,
+      "candidateMs": 1351.720321,
+      "speedup": 10.127115397564552
+    },
+    {
+      "round": 2,
+      "caseId": "fold",
+      "astraMs": 13819.9447,
+      "candidateMs": 993.3911469999985,
+      "speedup": 13.911886311586006
+    },
+    {
+      "round": 2,
+      "caseId": "rename",
+      "astraMs": 15683.755333000001,
+      "candidateMs": 2276.756153000002,
+      "speedup": 6.888640802544473
+    },
+    {
+      "round": 2,
+      "caseId": "ask-move",
+      "astraMs": 13423.868813000001,
+      "candidateMs": 1360.7791909999942,
+      "speedup": 9.864839866587921
+    },
+    {
+      "round": 2,
+      "caseId": "protected-move",
+      "astraMs": 15863.367750000005,
+      "candidateMs": 2447.1962820000044,
+      "speedup": 6.4822621163168215
+    },
+    {
+      "round": 3,
+      "caseId": "move",
+      "astraMs": 16149.587591,
+      "candidateMs": 2072.0210480000023,
+      "speedup": 7.794123330256817
+    },
+    {
+      "round": 3,
+      "caseId": "fold",
+      "astraMs": 13530.424541999997,
+      "candidateMs": 1121.4795689999955,
+      "speedup": 12.064798072126138
+    },
+    {
+      "round": 3,
+      "caseId": "rename",
+      "astraMs": 13905.496768000005,
+      "candidateMs": 733.3159890000024,
+      "speedup": 18.962489536008135
+    },
+    {
+      "round": 3,
+      "caseId": "ask-move",
+      "astraMs": 33145.386685,
+      "candidateMs": 3627.734328999999,
+      "speedup": 9.13666318397044
+    },
+    {
+      "round": 3,
+      "caseId": "protected-move",
+      "astraMs": 16517.97838500001,
+      "candidateMs": 2384.693152000007,
+      "speedup": 6.926668268052275
+    }
+  ],
+  "qualificationAccepted": false,
+  "sharedRuntimeWriteExposure": {
+    "round": 3,
+    "writeWindowUtc": [
+      "2026-10-21T16:01:33.315Z",
+      "2026-10-21T16:01:34.749Z"
+    ],
+    "note": "All results retained. Four startup artifact hashes matched across rounds, but models.js and the full dependency graph were not hashed. Root reported concurrent durable-host rebuild during round3; static host module import completed before round3 started, but this does not establish a complete immutable dependency snapshot."
+  },
+  "pooledSpeedup": 9.68436774767386,
+  "preWriteRounds12": {
+    "pairs": 10,
+    "pairedMedianSpeedup": 10.712842234176545,
+    "notThreeRoundQualification": true
+  },
+  "sources": [
+    {
+      "path": "round-1.json",
+      "sha256": "424bf4f76b13d60c6abb7e757d22cda02c263dc52a4164f2944cf8c66e644776"
+    },
+    {
+      "path": "round-2.json",
+      "sha256": "96a072ee213791b24215313008216c2240fa0c36aa3179305d679e1e80428967"
+    },
+    {
+      "path": "round-3.json",
+      "sha256": "633cb0dc59e217b2485a8e99ccc691387160bb1bb6cf1135523bfb90c8d20ce5"
+    }
+  ]
+}

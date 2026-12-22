@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.0" />
+    <PackageReference Include="CsCheck" Version="4.7.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="xunit" Version="2.5.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      侧车的候选编译检查要对着**宿主同源**的引用集验，所以测试需要拿到 RhinoCommon 的包路径。
+      `ExcludeAssets="all"` + `GeneratePathProperty`：只要路径，不把 net48 程序集拖进本工程的编译，
+      与 AiMo.GhArchive.Tests 取 GH_IO 的做法同源。版本与 AiMo.Core.csproj 锁定的一致。
+    -->
+    <PackageReference Include="RhinoCommon" Version="8.0.23304.9001" ExcludeAssets="all" GeneratePathProperty="true" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AiMo.Compile\AiMo.Compile.csproj" />
+    <ProjectReference Include="..\AiMo.Compile.Service\AiMo.Compile.Service.csproj" />
+    <!-- composer 住在无窗口 CLI 里(它就是一组 CLI 动词);测试直接引用该工程。 -->
+    <ProjectReference Include="..\AiMo.Common\AiMo.Common.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      仓库布局的唯一来源，与其它测试工程共享同一份 —— 工程改名时只改 RepoLayout 的映射表，
+      守卫不必各自跟着改（RepoLayoutGuardTests 会挡住写死目录名的守卫）。
+    -->
+    <Compile Include="..\TestSupport\RepoLayout.cs" Link="Support\RepoLayout.cs" />
+  </ItemGroup>
+</Project>

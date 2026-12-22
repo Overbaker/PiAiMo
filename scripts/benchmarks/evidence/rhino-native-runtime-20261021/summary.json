@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "claimScope": "actual read-only native runtime inspection and prior-epoch evidence audit",
+  "nativeModelTrials": 0,
+  "nativeRetirementExecuted": false,
+  "fullProductE2eAccepted": false,
+  "goalTenfoldAccepted": false,
+  "runtimeInspection": {
+    "success": true,
+    "childExitObserved": true,
+    "exitCode": 0,
+    "observedAtUtc": "2026-10-21T18:58:06.4294558+00:00",
+    "profileHash": "4ecd25e656608d14cf25dcc8d34801fc43586aa20c75e95292f3e18b2652f9d9",
+    "documentGeneration": 2,
+    "modified": false,
+    "objects": 4,
+    "units": "Meters",
+    "absoluteTolerance": 0.001,
+    "savedSha256": "4e4f19899fb483759aff512185950b3f458c98d7cffb7846912b16341f229be9",
+    "clrVersion": "8.0.32",
+    "loadedMvidAndDiskHashAreSeparateObservations": true,
+    "assemblies": [
+      {
+        "name": "AiMo.Rhino",
+        "fullName": "AiMo.Rhino, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "moduleVersionId": "6b6cfc9e-3d59-455b-9cca-3fdeff67e3dc",
+        "diskSha256": "f0995723d96695f1aeea784b926d077df0145c636f2ae012ced063436be925df"
+      },
+      {
+        "name": "AiMo.Common",
+        "fullName": "AiMo.Common, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "moduleVersionId": "b20339a7-24a1-4573-a1b0-4e4a1f88a061",
+        "diskSha256": "81d5a3a4a0049a1f4860df7681fc22967172e1110ac5d39ad1610b358f40fbdc"
+      },
+      {
+        "name": "AiMo.Core",
+        "fullName": "AiMo.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "moduleVersionId": "9b790aff-aae0-4f07-875a-d5d793652a99",
+        "diskSha256": "ba1abe21844e8b5fa67b83e49bc563f14d216f68ec0e367fbad2b64dded8dfc8"
+      },
+      {
+        "name": "AiMo.Operations",
+        "fullName": "AiMo.Operations, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "moduleVersionId": "e2dace58-a498-400b-9375-c0c440104bb9",
+        "diskSha256": "4d36539568ad273410f0451aa171a07b66c710db8537fc005bb9bb135fd8d2cd"
+      },
+      {
+        "name": "RhinoCommon",
+        "fullName": "RhinoCommon, Version=8.35.26251.13001, Culture=neutral, PublicKeyToken=552281e97c755530",
+        "moduleVersionId": "30fe496c-8409-4c5f-bb90-b07d9dd650f5",
+        "diskSha256": "fe43315ff797606df39f0307bf7ab5d8762649a9d576fee7d778e4573d5abf9d"
+      },
+      {
+        "name": "Newtonsoft.Json",
+        "fullName": "Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed",
+        "moduleVersionId": "7e62198b-eab2-4380-bbac-29171862d1d8",
+        "diskSha256": "a8a32e396f125d8af7d85ed1a0365a175c742703b3f5667f7a93f52532be567b"
+      }
+    ]
+  },
+  "priorEpochAudit": {
+    "requests": 25,
+    "succeeded": 20,
+    "failed": 4,
+    "resolvedBeforeChildStart": 1,
+    "normalizationNotes": "Legacy epoch is prior lease UUID; restoration requestId is a local audit identifier, never a fabricated remote RID."
+  },
+  "verification": {
+    "nodeTests": {
+      "passed": 195,
+      "failed": 0
+    },
+    "operatorActualApiCompile": {
+      "target": "net48",
+      "warnings": 0,
+      "errors": 0
+    }
+  },
+  "privateEvidenceManifestSha256": "51b80e460316acf9ba8ec06361259e77aadd131303b565d551da41248be3eea7",
+  "bridgeRestoration": {
+    "dispatcherSha": "066763C776F773A785074EF4F4BF436907DAA19DEB986F67C95985DD79D06406",
+    "runnerSha": "A97B5C105B7E699BFB3B999CC16214EDB79AABE60083496F32FF9B33F0ADB8E4",
+    "restoredUtc": "2026-10-22T02:15:29.9207938Z",
+    "taskState": "Ready",
+    "coordinatorLeaseExists": false
+  }
+}

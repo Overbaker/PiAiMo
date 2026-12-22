@@ -1,0 +1,16 @@
+schema: spec-driven
+
+context: |
+  本仓库以 openspec/ 作为规范与变更的唯一真源。
+  执行任何 OpenSpec 工作流前，必须先读取并遵循 openspec/README.md；该文件是当前工作轨道、delta guard、HANDOFF、真机验收隔离与守卫反向验证等仓库约定的权威入口。
+  同时遵循仓库根目录的 AGENTS.md，包括代码符号修改前的 GitNexus impact 分析和提交前的 detect_changes 检查。
+  若通用 OpenSpec 工作流与仓库约定存在冲突，先明确报告冲突并请求确认，不得静默选择或绕过仓库约定。
+
+rules:
+  tasks:
+    - E2E 按 openspec/README.md「E2E 约定」执行：E2E 不是发布、上线或归档的门，任务里不得写"全量 E2E 通过后才能发布/归档"。
+    - 开发中的 E2E 验证写成后台运行 `npm run test:e2e:affected`（按 diff 选 spec）；合并或发布后的全量写成后台运行 `npm run test:e2e:shards`，结果记录 `.aimo-build/e2e-results/last-run.txt` 的结论行。
+    - E2E 与其他重型测试按 README 约定优先在 windows-test-host 的 WSL 里运行（经 `e2e-bg.sh`，不可用时退回 India）；原生 Windows 的 E2E 结果不得作为回归判据。
+    - 失败只由最便宜的 luna 档（codex gpt-6-luna）做只读分诊（flaky / 已知基线 / 已存在 / 疑似回归），疑似回归 fix-forward，不回滚、不阻塞已发布版本。
+  design:
+    - 涉及界面或跨层流程的设计需写明受影响的 E2E spec（tests/e2e/*.spec.ts），并在新增源码路径时同步 scripts/e2e-affected.mjs 的 RULES 映射。

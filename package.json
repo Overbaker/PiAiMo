@@ -1,0 +1,45 @@
+{
+  "name": "piaimo",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "packageManager": "npm@10.9.4",
+  "scripts": {
+    "config:apply": "node scripts/apply-config.mjs",
+    "config:check": "node scripts/apply-config.mjs --check",
+    "build": "npm run config:apply && npm run check:extensions && npm run build -w @aimo/contracts && npm run build -w @aimo/host-api && npm run build -w @aimo/ext-aimo-design-workflows && npm run build -w @aimo/durable-host && npm run build -w @aimo/ext-aimo-core && npm run build -w @aimo/ext-aimo-knowledge && npm run build -w @aimo/ext-aimo-experience && npm run build -w @aimo/ext-aimo-advisory-sidecar && npm run build -w @aimo/ext-aimo-workers && npm run build -w @aimo/agent-orchestrator && npm run build -w @aimo/experience-memory && npm run build -w @aimo/hybrid-modeling && npm run build -w @aimo/cloud && npm run build -w @aimo/connector && npm run build -w @aimo/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "protocol:check": "npm run generate:check -w @aimo/contracts && npm run test -w @aimo/contracts",
+    "check:boundaries": "node scripts/check-workbench-boundaries.mjs",
+    "build:skills": "node scripts/build-cloud-skills.mjs",
+    "test:integration": "node --import tsx --test tests/integration/*.test.ts",
+    "verify:bounded": "bash scripts/verify-workbench.sh",
+    "test:parallel": "node scripts/test-parallel.mjs",
+    "test:e2e": "playwright test",
+    "test:e2e:shards": "node scripts/e2e-shards.mjs",
+    "test:e2e:affected": "node scripts/e2e-affected.mjs",
+    "dev:cloud": "npm run dev -w @aimo/cloud",
+    "dev:web": "npm run dev -w @aimo/web",
+    "check:extensions": "node scripts/check-extension-boundaries.mjs && node --test scripts/test/",
+    "test:scripts": "node --test scripts/test/"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.19.15",
+    "draco3d": "1.5.7",
+    "meshoptimizer": "1.1.1",
+    "tsx": "4.21.0",
+    "typescript": "7.0.2",
+    "fast-check": "4.3.0",
+    "prettier": "3.9.6"
+  }
+}

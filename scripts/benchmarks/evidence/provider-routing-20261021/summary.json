@@ -1,0 +1,111 @@
+{
+  "scope": "exploratory-reused-canvas-provider-routing",
+  "corpusDigest": "54ba484c190b52ff981779e65bc6050a60ca2012a8f9aeb6dba32693e238f56e",
+  "promptDigest": "00f3d2010037e5a644cda8753cb56aa49ff8fbd2af31c568eb36e8cc632efad8",
+  "completed": 48,
+  "qualificationAccepted": false,
+  "byVariant": {
+    "default": {
+      "n": 24,
+      "passed": 24,
+      "servedProviders": {
+        "Morph": 2,
+        "InferenceNet": 10,
+        "Cloudflare": 2,
+        "Relace": 5,
+        "Decart": 2,
+        "Together": 3
+      },
+      "firstResponseMs": {
+        "n": 24,
+        "p50": 673.5225994999992,
+        "p95": 1418.3712439999995,
+        "mean": 842.5445592499998
+      },
+      "firstProviderEventMs": {
+        "n": 24,
+        "p50": 827.6844314999998,
+        "p95": 1986.1557460000004,
+        "mean": 997.1437791249998
+      },
+      "firstTokenMs": {
+        "n": 24,
+        "p50": 827.7266859999991,
+        "p95": 1986.3089040000004,
+        "mean": 997.2049340833335
+      },
+      "firstTextMs": {
+        "n": 24,
+        "p50": 1350.7943250000003,
+        "p95": 2612.0925960000004,
+        "mean": 1382.176288125
+      },
+      "totalMs": {
+        "n": 24,
+        "p50": 1444.8318545000006,
+        "p95": 2740.527889,
+        "mean": 1462.8841418333332
+      },
+      "outputTokens": 2039,
+      "reasoningTokens": 1538
+    },
+    "latency": {
+      "n": 24,
+      "passed": 24,
+      "servedProviders": {
+        "Together": 20,
+        "InferenceNet": 3,
+        "Relace": 1
+      },
+      "firstResponseMs": {
+        "n": 24,
+        "p50": 582.7786695000004,
+        "p95": 1149.37889,
+        "mean": 645.5185704583333
+      },
+      "firstProviderEventMs": {
+        "n": 24,
+        "p50": 597.1309340000007,
+        "p95": 1151.725293,
+        "mean": 659.7754581666668
+      },
+      "firstTokenMs": {
+        "n": 24,
+        "p50": 597.1723274999986,
+        "p95": 1152.091802,
+        "mean": 659.872474458333
+      },
+      "firstTextMs": {
+        "n": 24,
+        "p50": 784.394863999999,
+        "p95": 1763.5105980000008,
+        "mean": 897.8589011666663
+      },
+      "totalMs": {
+        "n": 24,
+        "p50": 822.9175095,
+        "p95": 1853.0925519999982,
+        "mean": 943.3583179166664
+      },
+      "outputTokens": 2335,
+      "reasoningTokens": 1751
+    }
+  },
+  "paired": {
+    "firstTokenMs": {
+      "n": 24,
+      "medianSpeedupDefaultOverLatency": 1.4227073964366932,
+      "latencyFasterPairs": 18
+    },
+    "firstTextMs": {
+      "n": 24,
+      "medianSpeedupDefaultOverLatency": 1.655852921630695,
+      "latencyFasterPairs": 17
+    },
+    "totalMs": {
+      "n": 24,
+      "medianSpeedupDefaultOverLatency": 1.6775898029780234,
+      "latencyFasterPairs": 17
+    }
+  }
+}

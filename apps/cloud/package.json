@@ -1,0 +1,44 @@
+{
+  "name": "@aimo/cloud",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx --test --test-concurrency=8 test/*.test.ts",
+    "dev": "tsx src/main.ts",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@aimo/agent-orchestrator": "0.1.0",
+    "@aimo/contracts": "0.1.0",
+    "@aimo/experience-memory": "0.1.0",
+    "@aimo/hybrid-modeling": "0.1.0",
+    "@aimo/host-api": "0.1.0",
+    "@earendil-works/pi-ai": "1.5.0",
+    "@earendil-works/pi-coding-agent": "1.5.0",
+    "@earendil-works/pi-server": "1.1.0",
+    "@juicesharp/rpiv-todo": "2.9.0",
+    "google-auth-library": "10.9.1",
+    "jiti": "2.6.1",
+    "tsx": "4.21.0",
+    "ws": "8.21.3",
+    "@aimo/durable-host": "0.1.0",
+    "@aimo/ext-aimo-experience": "0.1.0",
+    "@aimo/ext-aimo-core": "0.1.0",
+    "@aimo/ext-aimo-knowledge": "0.1.0",
+    "@aimo/ext-aimo-advisory-sidecar": "0.1.0",
+    "@aimo/ext-aimo-workers": "0.1.0",
+    "@aimo/ext-aimo-design-workflows": "0.1.0",
+    "@earendil-works/pi-mcp": "1.5.0",
+    "ajv": "8.20.0"
+  },
+  "devDependencies": {
+    "@types/ws": "8.18.1"
+  }
+}

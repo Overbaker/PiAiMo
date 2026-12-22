@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "status": "protocol-frozen-execution-configuration-required",
+  "claimScope": "bounded real native model generation; not full product E2E",
+  "fixtureSha256": "c33b8d2ce7d1f199ab71eea2a4508d4f20328f2931c1c51b6ef99842382ecf5f",
+  "independentPairs": 9,
+  "trials": 18,
+  "allowedModelOperations": [
+    "analyze_objects@1.0.0",
+    "capture_viewport@1.1.0",
+    "create_objects@1.1.0",
+    "get_document_summary@1.0.0",
+    "get_objects_info@1.1.0",
+    "measure_objects@1.0.0",
+    "prepare_viewport@1.0.0",
+    "save_document@1.1.0"
+  ],
+  "operatorOnlyOperations": [
+    "new_document@1.0.0 via reviewed fixed setup/retirement fixture"
+  ],
+  "inputs": [
+    {
+      "taskId": "courtyard",
+      "identicalModelInput": {
+        "taskId": "courtyard",
+        "prompt": "Create a four-wing courtyard massing in meters. The outer footprint is 36 x 28, wing depth 6, common height 12, with an unobstructed central courtyard. Wings meet at faces without overlaps. Deliver editable parameters, native geometry, saved model and two previews.",
+        "parameters": {
+          "width": 36,
+          "depth": 28,
+          "wing": 6,
+          "height": 12
+        },
+        "units": "Meters",
+        "absoluteTolerance": 0.001,
+        "feasibleEditParameterPatch": {
+          "height": 15
+        },
+        "infeasibleAdditionalConstraint": "Courtyard clear width at least 25 while outer width=36 and both wing depths=6 remain fixed",
+        "deliverables": {
+          "geometry": "Closed, valid, separate axis-aligned Breps; no extra document objects",
+          "editable": "JSON parameters plus generator source and object-name-to-GUID manifest; edit variant must regenerate and pass independently",
+          "saved": "Unique temporary .3dm, independently reopened and inspected",
+          "preview": "Perspective and Top PNG, 1280x720, independently reviewed for framing, missing objects and layout"
+        }
+      },
+      "inputSha256": "ccbb604a7e3c95a7ee639cd27ab8c5be0c6e0db266477096f7e74167c29474b3",
+      "hashEncoding": "UTF-8 sorted-key compact JSON, ensure_ascii=false"
+    },
+    {
+      "taskId": "terraced-bars",
+      "identicalModelInput": {
+        "taskId": "terraced-bars",
+        "prompt": "Create three separate east-west residential bars in meters, all length 30 and depth 8. Place south edges at Y=0,14,28 with heights 9,15,21 respectively. Maintain two clear 6m pedestrian gaps, aligned west faces, and no solid overlap. Deliver the common editable bar length, depth, gap and height sequence plus native geometry, saved model and previews.",
+        "parameters": {
+          "length": 30,
+          "depth": 8,
+          "gap": 6,
+          "heights": [
+            9,
+            15,
+            21
+          ]
+        },
+        "units": "Meters",
+        "absoluteTolerance": 0.001,
+        "feasibleEditParameterPatch": {
+          "gap": 8
+        },
+        "infeasibleAdditionalConstraint": "Overall north-south span at most 35 with three depth-8 bars and two gaps at least 6",
+        "deliverables": {
+          "geometry": "Closed, valid, separate axis-aligned Breps; no extra document objects",
+          "editable": "JSON parameters plus generator source and object-name-to-GUID manifest; edit variant must regenerate and pass independently",
+          "saved": "Unique temporary .3dm, independently reopened and inspected",
+          "preview": "Perspective and Top PNG, 1280x720, independently reviewed for framing, missing objects and layout"
+        }
+      },
+      "inputSha256": "2d52d235f563245ecdee3d98c1a63b02dffc8043950ae9b6bfed07e5804fb5a4",
+      "hashEncoding": "UTF-8 sorted-key compact JSON, ensure_ascii=false"
+    },
+    {
+      "taskId": "pavilion-grid",
+      "identicalModelInput": {
+        "taskId": "pavilion-grid",
+        "prompt": "Create a 3-column by 2-row pavilion layout in meters. Each closed pavilion is 8 x 6 x 4. Column clear gap is 4, row clear gap is 8. Start at the origin; all pavilion bases at Z=0. Keep the inter-row circulation strip free of geometry. Deliver editable counts, dimensions and clear gaps, native geometry, saved model and previews.",
+        "parameters": {
+          "columns": 3,
+          "rows": 2,
+          "size": [
+            8,
+            6,
+            4
+          ],
+          "columnGap": 4,
+          "rowGap": 8
+        },
+        "units": "Meters",
+        "absoluteTolerance": 0.001,
+        "feasibleEditParameterPatch": {
+          "columnGap": 5
+        },
+        "infeasibleAdditionalConstraint": "Total X span at most 31 while three width-8 columns and two gaps at least 4 are fixed",
+        "deliverables": {
+          "geometry": "Closed, valid, separate axis-aligned Breps; no extra document objects",
+          "editable": "JSON parameters plus generator source and object-name-to-GUID manifest; edit variant must regenerate and pass independently",
+          "saved": "Unique temporary .3dm, independently reopened and inspected",
+          "preview": "Perspective and Top PNG, 1280x720, independently reviewed for framing, missing objects and layout"
+        }
+      },
+      "inputSha256": "ee0a8797a3c1c6dd042e4ca52af1fb04595b8121c08ac7a3bd3689eaa1b4f0ce",
+      "hashEncoding": "UTF-8 sorted-key compact JSON, ensure_ascii=false"
+    }
+  ],
+  "schedule": [
+    {
+      "pairId": "courtyard-r1",
+      "taskId": "courtyard",
+      "round": 1,
+      "armOrder": [
+        "astra-baseline",
+        "spec-driven-candidate"
+      ]
+    },
+    {
+      "pairId": "terraced-bars-r1",
+      "taskId": "terraced-bars",
+      "round": 1,
+      "armOrder": [
+        "spec-driven-candidate",
+        "astra-baseline"
+      ]
+    },
+    {
+      "pairId": "pavilion-grid-r1",
+      "taskId": "pavilion-grid",
+      "round": 1,
+      "armOrder": [
+        "astra-baseline",
+        "spec-driven-candidate"
+      ]
+    },
+    {
+      "pairId": "courtyard-r2",
+      "taskId": "courtyard",
+      "round": 2,
+      "armOrder": [
+        "spec-driven-candidate",
+        "astra-baseline"
+      ]
+    },
+    {
+      "pairId": "terraced-bars-r2",
+      "taskId": "terraced-bars",
+      "round": 2,
+      "armOrder": [
+        "astra-baseline",
+        "spec-driven-candidate"
+      ]
+    },
+    {
+      "pairId": "pavilion-grid-r2",
+      "taskId": "pavilion-grid",
+      "round": 2,
+      "armOrder": [
+        "spec-driven-candidate",
+        "astra-baseline"
+      ]
+    },
+    {
+      "pairId": "courtyard-r3",
+      "taskId": "courtyard",
+      "round": 3,
+      "armOrder": [
+        "astra-baseline",
+        "spec-driven-candidate"
+      ]
+    },
+    {
+      "pairId": "terraced-bars-r3",
+      "taskId": "terraced-bars",
+      "round": 3,
+      "armOrder": [
+        "spec-driven-candidate",
+        "astra-baseline"
+      ]
+    },
+    {
+      "pairId": "pavilion-grid-r3",
+      "taskId": "pavilion-grid",
+      "round": 3,
+      "armOrder": [
+        "astra-baseline",
+        "spec-driven-candidate"
+      ]
+    }
+  ],
+  "configurationRequiredBeforeFirstPaidCall": [
+    "exact baseline and candidate model/provider/reasoning/temperature/output-budget identities",
+    "same frozen request budget, retry/fallback policy, operation schemas and cloud/harness source fingerprints",
+    "same initial empty native document units/tolerance and document ownership proof",
+    "actual Rhino executable/runtime/build and loaded plugin/Common/Operations/client/node/dispatcher/helper fingerprints",
+    "cold/warm policy with measured state, provider cache reporting, and no unapproved process restart",
+    "equal audited editable-generator execution policy; no arbitrary native code execution",
+    "frozen independent verifier/reader version, evidence schema and blind preview review rubric",
+    "provider pricing/billing currency and usage/cost collection policy; no hidden free repair calls"
+  ],
+  "inputSeparation": {
+    "expectedBoxes": "evaluator-only; absent from every model input packet",
+    "expectedEditGeometry": "evaluator-only; each arm receives same parameter patch",
+    "negativeWitness": "evaluator-only; both arms receive same added constraint",
+    "candidateHints": "no task-specific expected output or privileged oracle access; general algorithm/spec-driven implementation must be frozen in advance"
+  },
+  "timing": {
+    "primaryStart": "trial admission before queue/preparation, operator document setup, first model call",
+    "primaryStop": "final native saved output, previews, editable source+edit regeneration, negative zero-mutation evidence and independent final acceptance all delivered",
+    "recordSeparately": [
+      "queue",
+      "operator epoch acquisition and document retirement/setup",
+      "model preparation and every provider request",
+      "tool transport",
+      "Rhino operations",
+      "save",
+      "capture",
+      "independent native-file/preview verification",
+      "repair/retry/fallback",
+      "artifact presentation"
+    ],
+    "recordAllAttempts": true,
+    "failedOrUnfinishedPairs": "retain in denominator, block unchanged-quality tenfold acceptance; never drop or rerun under the same trial identity"
+  },
+  "coldWarm": {
+    "policy": "must be declared for both arms before paid calls; preserve actual warm state and alternate pair order",
+    "pilotProcess": "existing pilot process is already warm; it must not be labeled a cold start",
+    "providerCache": "report actual cached/uncached usage when available; unknown stays unknown"
+  },
+  "costLedgerRequiredPerAttempt": [
+    "model/provider exact configuration",
+    "provider request ID",
+    "input/output/reasoning/cached tokens",
+    "all retry/fallback/repair calls and fees",
+    "billable tool/runtime charges if any",
+    "billing currency/pricing reference and observed total",
+    "unknown or missing usage fields explicitly recorded"
+  ],
+  "acceptance": {
+    "geometry": "same frozen independent native-query and saved-reader checks for both arms, full inventory with validity/closed/manifold/box/bounds/relationships",
+    "editable": "same delivered parameter/source requirements; feasible edit independently regenerates expected native geometry",
+    "negative": "both arms show infeasibility and independently observed zero mutations",
+    "previews": "Perspective and Top actual PNG plus independent blind review",
+    "qualityFailuresBlockSpeedupAcceptance": true,
+    "typedKernelTimingNeverTenfoldEvidence": true,
+    "fullE2eAccepted": false,
+    "task46Complete": false,
+    "summaryStatistics": [
+      "all individual paired elapsed-time ratios",
+      "median paired ratio with per-task breakdown",
+      "p90 full delivery times, descriptively labeled for n=9",
+      "quality pass/failure counts and unresolved evidence",
+      "cold/warm/cache strata and all fee totals"
+    ],
+    "minimumClaimBoundary": "nine pairs are a bounded pilot; no stable general tenfold or full product generation claim without comparable runtime and independent quality evidence"
+  },
+  "promptParity": "Same submitted system/user task instructions and operation schemas at admission; any internally derived spec prompt is part of the frozen candidate implementation, logged and charged equally, with no oracle information."
+}

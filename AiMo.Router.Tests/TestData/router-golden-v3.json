@@ -1,0 +1,1388 @@
+{
+  "SchemaVersion": "aimo.router-golden/v3",
+  "RecordedCommit": "85f864c3f0dce271f067dadad6401fb876548306",
+  "HostVersion": "8.31.26126.13431",
+  "RecordedAtUtc": "2026-09-06T02:00:03.981273Z",
+  "Samples": [
+    {
+      "Name": "rhino-code-success",
+      "Lane": "rhino-code",
+      "ExpectSuccess": true,
+      "Request": {
+        "schemaVersion": "aimo.skill-run/v2",
+        "runId": "4f3e636c-51fb-434a-a738-52a59a552301",
+        "target": {
+          "kind": "Rhino",
+          "rhinoDocumentId": "e8bf8210-095f-42b7-ba8e-85919d2a5feb"
+        },
+        "scope": "RhinoDocument",
+        "deadlineUtc": "2026-09-06T02:01:04.203835Z",
+        "hostInstanceId": "91fb3f37-c972-4569-8e1c-20a850618e30",
+        "agentId": "golden-sample-recorder",
+        "kind": "CSharpCode",
+        "fullCode": "using AiMoCore;\n\npublic class Script_Instance : CSharpScriptInstance\n{\n    public override ScriptReturnValue Main()\n    {\n        Print(\"golden sample: rhino code lane\");\n        return true;\n    }\n}\n",
+        "author": "golden-sample-recorder"
+      },
+      "Report": {
+        "SchemaVersion": "aimo.execution/v2",
+        "RunId": "4f3e636c-51fb-434a-a738-52a59a552301",
+        "ConversationId": "",
+        "Status": "Succeeded",
+        "Success": true,
+        "CompileSucceeded": true,
+        "CompileDiagnostics": [],
+        "CompilationPhase": "None",
+        "ErrorCode": "",
+        "ErrorDetail": "",
+        "Prints": [
+          "\r\n    golden sample: rhino code lane"
+        ],
+        "Payload": null,
+        "Warnings": [],
+        "Effects": null,
+        "UndoInfo": {
+          "RunId": "4f3e636c-51fb-434a-a738-52a59a552301",
+          "Complete": false,
+          "Label": "AiMo Skill Run 4f3e636c-51fb-434a-a738-52a59a552301"
+        },
+        "Grounding": null,
+        "Summary": "",
+        "ResultType": "bool",
+        "ResultText": "true",
+        "WindowShown": false,
+        "TargetHandle": "aimo:rhino/h=91fb3f37/d=e8bf8210/t=-/s=8d085c7d",
+        "TargetInfo": {
+          "RhinoDocumentId": "e8bf8210-095f-42b7-ba8e-85919d2a5feb",
+          "DocumentId": "00000000-0000-0000-0000-000000000000",
+          "InstanceId": "00000000-0000-0000-0000-000000000000",
+          "TargetGeneration": 0,
+          "DocumentName": "",
+          "DocumentPath": "",
+          "ComponentName": "",
+          "DisplayTag": ""
+        },
+        "InputRequest": null,
+        "Timings": {
+          "QueuedUtc": null,
+          "StartedUtc": null,
+          "FinishedUtc": null,
+          "CompileMs": 380.719,
+          "RunMs": 20.9224
+        }
+      },
+      "ComposerOutput": null
+    },
+    {
+      "Name": "rhino-code-compile-failed",
+      "Lane": "rhino-code",
+      "ExpectSuccess": false,
+      "Request": {
+        "schemaVersion": "aimo.skill-run/v2",
+        "runId": "b727f3b8-a713-4a91-8dce-8432208c8f57",
+        "target": {
+          "kind": "Rhino",
+          "rhinoDocumentId": "e8bf8210-095f-42b7-ba8e-85919d2a5feb"
+        },
+        "scope": "RhinoDocument",
+        "deadlineUtc": "2026-09-06T02:02:21.158932Z",
+        "hostInstanceId": "91fb3f37-c972-4569-8e1c-20a850618e30",
+        "agentId": "golden-sample-recorder",
+        "kind": "CSharpCode",
+        "fullCode": "using AiMoCore;\n\npublic class Script_Instance : CSharpScriptInstance\n{\n    public override ScriptReturnValue Main()\n    {\n        int missingSemicolon = 1\n        return true;\n    }\n}\n",
+        "author": "golden-sample-recorder"
+      },
+      "Report": {
+        "SchemaVersion": "aimo.execution/v2",
+        "RunId": "b727f3b8-a713-4a91-8dce-8432208c8f57",
+        "ConversationId": "",
+        "Status": "Failed",
+        "Success": false,
+        "CompileSucceeded": false,
+        "CompileDiagnostics": [
+          "编译错误：",
+          "[CS1002] Line 19: ; expected"
+        ],
+        "CompilationPhase": "None",
+        "ErrorCode": "CompileFailed",
+        "ErrorDetail": "编译错误：\r\n[CS1002] Line 19: ; expected\r\n",
+        "Prints": [],
+        "Payload": null,
+        "Warnings": [],
+        "Effects": null,
+        "UndoInfo": null,
+        "Grounding": null,
+        "Summary": "",
+        "ResultType": "null",
+        "ResultText": "",
+        "WindowShown": false,
+        "TargetHandle": "aimo:rhino/h=91fb3f37/d=e8bf8210/t=-/s=de452594",
+        "TargetInfo": null,
+        "InputRequest": null,
+        "Timings": {
+          "QueuedUtc": null,
+          "StartedUtc": null,
+          "FinishedUtc": null,
+          "CompileMs": 318.5159,
+          "RunMs": null
+        }
+      },
+      "ComposerOutput": null
+    },
+    {
+      "Name": "gh-code-success",
+      "Lane": "gh-code",
+      "ExpectSuccess": true,
+      "Request": {
+        "schemaVersion": "aimo.skill-run/v2",
+        "runId": "688aaa1e-d6d3-4d02-bba0-e7521d705131",
+        "target": {
+          "kind": "Grasshopper",
+          "documentId": "a02226df-2a8b-4786-ba30-917bca48ca23",
+          "instanceId": "71c2869f-c248-4f95-9db9-0633706f83fd"
+        },
+        "scope": "GhComponent",
+        "deadlineUtc": "2026-09-06T02:03:38.611600Z",
+        "hostInstanceId": "91fb3f37-c972-4569-8e1c-20a850618e30",
+        "agentId": "golden-sample-recorder",
+        "kind": "GhCode",
+        "fullCode": "using AiMoCore;\nusing Rhino.Geometry;\n\npublic class Script_Instance : GHCSharpScriptInstance\n{\n    public override void SolveInstance()\n    {\n        SetItem<int>(\"Count\", 3);\n        Result = true;\n    }\n}\n",
+        "author": "golden-sample-recorder"
+      },
+      "Report": {
+        "SchemaVersion": "aimo.execution/v2",
+        "RunId": "688aaa1e-d6d3-4d02-bba0-e7521d705131",
+        "ConversationId": "",
+        "Status": "Succeeded",
+        "Success": true,
+        "CompileSucceeded": true,
+        "CompileDiagnostics": [],
+        "CompilationPhase": "None",
+        "ErrorCode": "",
+        "ErrorDetail": "",
+        "Prints": [],
+        "Payload": null,
+        "Warnings": [],
+        "Effects": null,
+        "UndoInfo": {
+          "RunId": "688aaa1e-d6d3-4d02-bba0-e7521d705131",
+          "Complete": false,
+          "Label": "Grasshopper solution"
+        },
+        "Grounding": null,
+        "Summary": "",
+        "ResultType": "bool",
+        "ResultText": "true",
+        "WindowShown": false,
+        "TargetHandle": "aimo:gh/h=91fb3f37/d=a02226df/t=71c2869f/s=ccd9a649",
+        "TargetInfo": {
+          "RhinoDocumentId": "e8bf8210-095f-42b7-ba8e-85919d2a5feb",
+          "DocumentId": "a02226df-2a8b-4786-ba30-917bca48ca23",
+          "InstanceId": "71c2869f-c248-4f95-9db9-0633706f83fd",
+          "TargetGeneration": 0,
+          "DocumentName": "unnamed",
+          "DocumentPath": "",
+          "ComponentName": "[71] AiMoGH",
+          "DisplayTag": "[71] AiMoGH"
+        },
+        "InputRequest": null,
+        "Timings": {
+          "QueuedUtc": null,
+          "StartedUtc": null,
+          "FinishedUtc": null,
+          "CompileMs": 356.09,
+          "RunMs": 1.3068
+        }
+      },
+      "ComposerOutput": null
+    },
+    {
+      "Name": "gh-code-compile-failed",
+      "Lane": "gh-code",
+      "ExpectSuccess": false,
+      "Request": {
+        "schemaVersion": "aimo.skill-run/v2",
+        "runId": "bfb7e0bf-027e-40ab-8d79-daacfaa304e7",
+        "target": {
+          "kind": "Grasshopper",
+          "documentId": "a02226df-2a8b-4786-ba30-917bca48ca23",
+          "instanceId": "71c2869f-c248-4f95-9db9-0633706f83fd"
+        },
+        "scope": "GhComponent",
+        "deadlineUtc": "2026-09-06T02:04:59.216338Z",
+        "hostInstanceId": "91fb3f37-c972-4569-8e1c-20a850618e30",
+        "agentId": "golden-sample-recorder",
+        "kind": "GhCode",
+        "fullCode": "using AiMoCore;\nusing Rhino.Geometry;\n\npublic class Script_Instance : GHCSharpScriptInstance\n{\n    public override void SolveInstance()\n    {\n        SetItem<int>(\"Count\", 3)\n        Result = true;\n    }\n}\n",
+        "author": "golden-sample-recorder"
+      },
+      "Report": {
+        "SchemaVersion": "aimo.execution/v2",
+        "RunId": "bfb7e0bf-027e-40ab-8d79-daacfaa304e7",
+        "ConversationId": "",
+        "Status": "Failed",
+        "Success": false,
+        "CompileSucceeded": false,
+        "CompileDiagnostics": [
+          "编译错误：",
+          "[CS1002] Line 21: ; expected"
+        ],
+        "CompilationPhase": "None",
+        "ErrorCode": "CompileFailed",
+        "ErrorDetail": "编译错误：\r\n[CS1002] Line 21: ; expected\r\n",
+        "Prints": [],
+        "Payload": null,
+        "Warnings": [],
+        "Effects": null,
+        "UndoInfo": null,
+        "Grounding": null,
+        "Summary": "",
+        "ResultType": "null",
+        "ResultText": "",
+        "WindowShown": false,
+        "TargetHandle": "aimo:gh/h=91fb3f37/d=a02226df/t=71c2869f/s=eb447995",
+        "TargetInfo": null,
+        "InputRequest": null,
+        "Timings": {
+          "QueuedUtc": null,
+          "StartedUtc": null,
+          "FinishedUtc": null,
+          "CompileMs": 349.8088,
+          "RunMs": null
+        }
+      },
+      "ComposerOutput": null
+    },
+    {
+      "Name": "operation-success",
+      "Lane": "operation",
+      "ExpectSuccess": true,
+      "Request": {
+        "schemaVersion": "aimo.skill-run/v2",
+        "runId": "76bca72b-9426-40ad-9fec-24cb79fc4010",
+        "target": {
+          "kind": "Rhino",
+          "rhinoDocumentId": "e8bf8210-095f-42b7-ba8e-85919d2a5feb"
+        },
+        "scope": "RhinoDocument",
+        "deadlineUtc": "2026-09-06T02:12:37.194351Z",
+        "hostInstanceId": "91fb3f37-c972-4569-8e1c-20a850618e30",
+        "agentId": "golden-sample-recorder",
+        "kind": "Operation",
+        "operationName": "describe_capabilities",
+        "operationVersion": "1.0.0",
+        "parameters": {}
+      },
+      "Report": {
+        "SchemaVersion": "aimo.execution/v2",
+        "RunId": "76bca72b-9426-40ad-9fec-24cb79fc4010",
+        "ConversationId": "",
+        "Status": "Succeeded",
+        "Success": true,
+        "CompileSucceeded": false,
+        "CompileDiagnostics": [],
+        "CompilationPhase": "None",
+        "ErrorCode": "",
+        "ErrorDetail": "",
+        "Prints": [],
+        "Payload": {
+          "Operations": [
+            {
+              "Name": "analyze_objects",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Ids\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"BoundingBoxMax\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"BoundingBoxMin\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"Objects\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"Area\":{\"type\":\"number\"},\"BoundingBoxMax\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"BoundingBoxMin\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"Centroid\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"Id\":{\"type\":\"string\"},\"IsClosed\":{\"type\":\"boolean\"},\"Length\":{\"type\":\"number\"},\"ObjectType\":{\"type\":\"string\"},\"Volume\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"Id\"]}},\"TotalArea\":{\"type\":\"number\"},\"TotalLength\":{\"type\":\"number\"},\"TotalVolume\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"TotalArea\",\"TotalLength\",\"TotalVolume\"]}",
+              "SchemaHash": "5d10b9208ba7240d86ffcf702ef4cc23c1d3a90a505a2236e4af85ab065806e5",
+              "Key": "analyze_objects@1.0.0"
+            },
+            {
+              "Name": "boolean_difference",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Ids\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"KeepInputs\":{\"type\":\"boolean\"},\"SubtractIds\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Tolerance\":{\"type\":\"object\",\"properties\":{\"Absolute\":{\"type\":\"number\"},\"Angle\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"Absolute\",\"Angle\"]}},\"additionalProperties\":false,\"required\":[\"KeepInputs\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Count\":{\"type\":\"integer\"},\"Ids\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"additionalProperties\":false,\"required\":[\"Count\"]}",
+              "SchemaHash": "100d2ef56a46c583132c0f01d1cdb3649acf986b75b8685fb073691d0ea6af0f",
+              "Key": "boolean_difference@1.0.0"
+            },
+            {
+              "Name": "boolean_intersection",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Ids\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"KeepInputs\":{\"type\":\"boolean\"},\"SubtractIds\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Tolerance\":{\"type\":\"object\",\"properties\":{\"Absolute\":{\"type\":\"number\"},\"Angle\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"Absolute\",\"Angle\"]}},\"additionalProperties\":false,\"required\":[\"KeepInputs\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Count\":{\"type\":\"integer\"},\"Ids\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"additionalProperties\":false,\"required\":[\"Count\"]}",
+              "SchemaHash": "100d2ef56a46c583132c0f01d1cdb3649acf986b75b8685fb073691d0ea6af0f",
+              "Key": "boolean_intersection@1.0.0"
+            },
+            {
+              "Name": "boolean_union",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Ids\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"KeepInputs\":{\"type\":\"boolean\"},\"SubtractIds\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Tolerance\":{\"type\":\"object\",\"properties\":{\"Absolute\":{\"type\":\"number\"},\"Angle\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"Absolute\",\"Angle\"]}},\"additionalProperties\":false,\"required\":[\"KeepInputs\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Count\":{\"type\":\"integer\"},\"Ids\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"additionalProperties\":false,\"required\":[\"Count\"]}",
+              "SchemaHash": "100d2ef56a46c583132c0f01d1cdb3649acf986b75b8685fb073691d0ea6af0f",
+              "Key": "boolean_union@1.0.0"
+            },
+            {
+              "Name": "capture_viewport",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"AnnotateIds\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"FitSelection\":{\"type\":\"boolean\"},\"Height\":{\"type\":\"integer\"},\"ViewName\":{\"type\":\"string\"},\"Width\":{\"type\":\"integer\"},\"ZoomExtents\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"FitSelection\",\"Height\",\"Width\",\"ZoomExtents\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"AnnotatedCount\":{\"type\":\"integer\"},\"Height\":{\"type\":\"integer\"},\"PngBase64\":{\"type\":\"string\"},\"ViewName\":{\"type\":\"string\"},\"Width\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"AnnotatedCount\",\"Height\",\"Width\"]}",
+              "SchemaHash": "82ef79fa9fa801213b49ade5499efad072174cac1bc7efa2e1c94ca80b25b271",
+              "Key": "capture_viewport@1.0.0"
+            },
+            {
+              "Name": "create_layer",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Color\":{\"type\":\"object\",\"properties\":{\"A\":{\"type\":\"integer\"},\"B\":{\"type\":\"integer\"},\"G\":{\"type\":\"integer\"},\"R\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"A\",\"B\",\"G\",\"R\"]},\"FullPath\":{\"type\":\"string\"},\"Visible\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"Visible\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"FullPath\":{\"type\":\"string\"},\"Id\":{\"type\":\"string\"},\"Index\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"Id\",\"Index\"]}",
+              "SchemaHash": "3d5cb3a38b80354f0e7af2d1b9ef1936084ac92fd390d73a238b4a9e61dae5c6",
+              "Key": "create_layer@1.0.0"
+            },
+            {
+              "Name": "create_object",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Attributes\":{\"type\":\"object\",\"properties\":{\"Color\":{\"type\":\"object\",\"properties\":{\"A\":{\"type\":\"integer\"},\"B\":{\"type\":\"integer\"},\"G\":{\"type\":\"integer\"},\"R\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"A\",\"B\",\"G\",\"R\"]},\"DeleteUserStrings\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Layer\":{\"type\":\"string\"},\"Name\":{\"type\":\"string\"},\"SetUserStrings\":{\"type\":\"object\",\"additionalProperties\":{\"type\":\"string\"}},\"Visible\":{\"type\":\"boolean\"}},\"additionalProperties\":false},\"Height\":{\"type\":\"number\"},\"Kind\":{\"type\":\"string\",\"enum\":[\"Box\",\"Circle\",\"Cylinder\",\"Line\",\"Point\",\"Polyline\",\"Sphere\"]},\"Origin\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"Points\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]}},\"Radius\":{\"type\":\"number\"},\"Size\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]}},\"additionalProperties\":false,\"required\":[\"Height\",\"Kind\",\"Radius\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Id\":{\"type\":\"string\"}},\"additionalProperties\":false,\"required\":[\"Id\"]}",
+              "SchemaHash": "c9c73f3b5773c70247d680590b6a87bb4f5144de1fc23e1eb6bdb29ad09ec1b3",
+              "Key": "create_object@1.0.0"
+            },
+            {
+              "Name": "create_objects",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Items\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"Attributes\":{\"type\":\"object\",\"properties\":{\"Color\":{\"type\":\"object\",\"properties\":{\"A\":{\"type\":\"integer\"},\"B\":{\"type\":\"integer\"},\"G\":{\"type\":\"integer\"},\"R\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"A\",\"B\",\"G\",\"R\"]},\"DeleteUserStrings\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Layer\":{\"type\":\"string\"},\"Name\":{\"type\":\"string\"},\"SetUserStrings\":{\"type\":\"object\",\"additionalProperties\":{\"type\":\"string\"}},\"Visible\":{\"type\":\"boolean\"}},\"additionalProperties\":false},\"Height\":{\"type\":\"number\"},\"Kind\":{\"type\":\"string\",\"enum\":[\"Box\",\"Circle\",\"Cylinder\",\"Line\",\"Point\",\"Polyline\",\"Sphere\"]},\"Origin\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"Points\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]}},\"Radius\":{\"type\":\"number\"},\"Size\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]}},\"additionalProperties\":false,\"required\":[\"Height\",\"Kind\",\"Radius\"]}}},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Count\":{\"type\":\"integer\"},\"Ids\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"additionalProperties\":false,\"required\":[\"Count\"]}",
+              "SchemaHash": "b8a47050574d4e92e97931704e45dfa5565628f819f8c6f5e1976eaf53a122eb",
+              "Key": "create_objects@1.0.0"
+            },
+            {
+              "Name": "delete_layer",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"FullPath\":{\"type\":\"string\"}},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Deleted\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"Deleted\"]}",
+              "SchemaHash": "a9b450053afea6800cc49ae35a773f43278f4c221d923dab6b86cf389bcf6edd",
+              "Key": "delete_layer@1.0.0"
+            },
+            {
+              "Name": "delete_object",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Id\":{\"type\":\"string\"}},\"additionalProperties\":false,\"required\":[\"Id\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Deleted\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"Deleted\"]}",
+              "SchemaHash": "14f95893a95970315cfe269d4fd981bc065bbc0b7afbc35bc61ff257acffa51f",
+              "Key": "delete_object@1.0.0"
+            },
+            {
+              "Name": "describe_capabilities",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"CatalogHash\":{\"type\":\"string\"},\"Count\":{\"type\":\"integer\"},\"Operations\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"Mutability\":{\"type\":\"string\",\"enum\":[\"Mutating\",\"ReadOnly\"]},\"Name\":{\"type\":\"string\"},\"ParameterSchema\":{\"type\":\"string\"},\"ResultSchema\":{\"type\":\"string\"},\"SchemaHash\":{\"type\":\"string\"},\"Scope\":{\"type\":\"string\",\"enum\":[\"GhComponent\",\"GhDocument\",\"Host\",\"RhinoDocument\"]},\"Version\":{\"type\":\"string\"}},\"additionalProperties\":false,\"required\":[\"Mutability\",\"Scope\"]}}},\"additionalProperties\":false,\"required\":[\"Count\"]}",
+              "SchemaHash": "549b7ebb75946aa843d692fb6c3573f2dc09648fed66ddbb9e0ec1be5314a2ba",
+              "Key": "describe_capabilities@1.0.0"
+            },
+            {
+              "Name": "execute_rhinoscript_python_code",
+              "Version": "2.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Code\":{\"type\":\"string\"},\"HumanRequestedPython\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"HumanRequestedPython\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Output\":{\"type\":\"string\"},\"Succeeded\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"Succeeded\"]}",
+              "SchemaHash": "40d63ac3ded2c9e799ee2459c959cb457887f0a0513b44a3a66efbd952f3ac9f",
+              "Key": "execute_rhinoscript_python_code@2.0.0"
+            },
+            {
+              "Name": "extrude_curve",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Cap\":{\"type\":\"boolean\"},\"CurveId\":{\"type\":\"string\"},\"Direction\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"Distance\":{\"type\":\"number\"},\"KeepInputs\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"Cap\",\"CurveId\",\"Distance\",\"KeepInputs\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Count\":{\"type\":\"integer\"},\"Ids\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"additionalProperties\":false,\"required\":[\"Count\"]}",
+              "SchemaHash": "6fc849efb9b83ad0812edc5c6483ea8a271876a2673c95cfc850f5b22d24771e",
+              "Key": "extrude_curve@1.0.0"
+            },
+            {
+              "Name": "get_commands",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Filter\":{\"type\":\"string\"},\"Page\":{\"type\":\"object\",\"properties\":{\"Limit\":{\"type\":\"integer\"},\"Offset\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"Limit\",\"Offset\"]}},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Commands\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"TotalCount\":{\"type\":\"integer\"},\"Truncated\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"TotalCount\",\"Truncated\"]}",
+              "SchemaHash": "f8545e21b4331cca233459e1223ae94a71062a90699dd144e0a6cfad3d545836",
+              "Key": "get_commands@1.0.0"
+            },
+            {
+              "Name": "get_document_summary",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"AbsoluteTolerance\":{\"type\":\"number\"},\"AngleToleranceDegrees\":{\"type\":\"number\"},\"BlockDefinitionCount\":{\"type\":\"integer\"},\"BlockDefinitionObjectCount\":{\"type\":\"integer\"},\"CurrentLayer\":{\"type\":\"string\"},\"GroupCount\":{\"type\":\"integer\"},\"LayerInfos\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"Color\":{\"type\":\"object\",\"properties\":{\"A\":{\"type\":\"integer\"},\"B\":{\"type\":\"integer\"},\"G\":{\"type\":\"integer\"},\"R\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"A\",\"B\",\"G\",\"R\"]},\"FullPath\":{\"type\":\"string\"},\"Id\":{\"type\":\"string\"},\"Locked\":{\"type\":\"boolean\"},\"Name\":{\"type\":\"string\"},\"ObjectCount\":{\"type\":\"integer\"},\"Visible\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"Id\",\"Locked\",\"ObjectCount\",\"Visible\"]}},\"Layers\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"ModelUnits\":{\"type\":\"string\"},\"Name\":{\"type\":\"string\"},\"ObjectCount\":{\"type\":\"integer\"},\"Path\":{\"type\":\"string\"},\"VisibleObjectCount\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"AbsoluteTolerance\",\"AngleToleranceDegrees\",\"BlockDefinitionCount\",\"BlockDefinitionObjectCount\",\"GroupCount\",\"ObjectCount\",\"VisibleObjectCount\"]}",
+              "SchemaHash": "cf84ca970c2c613648adeec5da454717b536dbc30219626353b9e6fb0dbd947b",
+              "Key": "get_document_summary@1.0.0"
+            },
+            {
+              "Name": "get_object_attributes",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Id\":{\"type\":\"string\"},\"IncludeGeometrySummary\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"Id\",\"IncludeGeometrySummary\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Color\":{\"type\":\"object\",\"properties\":{\"A\":{\"type\":\"integer\"},\"B\":{\"type\":\"integer\"},\"G\":{\"type\":\"integer\"},\"R\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"A\",\"B\",\"G\",\"R\"]},\"ColorSource\":{\"type\":\"string\"},\"EffectivelyVisible\":{\"type\":\"boolean\"},\"GeometrySummary\":{\"type\":\"object\",\"properties\":{\"Area\":{\"type\":\"number\"},\"BoundingBoxMax\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"BoundingBoxMin\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"Centroid\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"Id\":{\"type\":\"string\"},\"IsClosed\":{\"type\":\"boolean\"},\"Length\":{\"type\":\"number\"},\"ObjectType\":{\"type\":\"string\"},\"Volume\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"Id\"]},\"HiddenByLayer\":{\"type\":\"boolean\"},\"Id\":{\"type\":\"string\"},\"Layer\":{\"type\":\"string\"},\"Locked\":{\"type\":\"boolean\"},\"MaterialId\":{\"type\":\"string\"},\"MaterialName\":{\"type\":\"string\"},\"MaterialSource\":{\"type\":\"string\"},\"Name\":{\"type\":\"string\"},\"UserStringKeys\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"UserStrings\":{\"type\":\"object\",\"additionalProperties\":{\"type\":\"string\"}},\"Visible\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"EffectivelyVisible\",\"HiddenByLayer\",\"Id\",\"Locked\",\"MaterialId\",\"Visible\"]}",
+              "SchemaHash": "0870ee1a5b2fe14ea0be86d89c7603011d9ac269d94377b4646286136197553f",
+              "Key": "get_object_attributes@1.0.0"
+            },
+            {
+              "Name": "get_object_info",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Id\":{\"type\":\"string\"}},\"additionalProperties\":false,\"required\":[\"Id\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"BlockName\":{\"type\":\"string\"},\"BoundingBoxMax\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"BoundingBoxMin\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"GroupCount\":{\"type\":\"integer\"},\"HiddenByLayer\":{\"type\":\"boolean\"},\"Id\":{\"type\":\"string\"},\"InBlockDefinition\":{\"type\":\"boolean\"},\"Layer\":{\"type\":\"string\"},\"Locked\":{\"type\":\"boolean\"},\"Name\":{\"type\":\"string\"},\"ObjectType\":{\"type\":\"string\"},\"Selected\":{\"type\":\"boolean\"},\"Visible\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"GroupCount\",\"HiddenByLayer\",\"Id\",\"InBlockDefinition\",\"Locked\",\"Selected\",\"Visible\"]}",
+              "SchemaHash": "7d45ebced68a31825bf54cfb8d3fa1f5500bb9683b9ee3b17c97153f41181a5e",
+              "Key": "get_object_info@1.0.0"
+            },
+            {
+              "Name": "get_objects",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Layer\":{\"type\":\"string\"},\"ObjectType\":{\"type\":\"string\"},\"Page\":{\"type\":\"object\",\"properties\":{\"Limit\":{\"type\":\"integer\"},\"Offset\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"Limit\",\"Offset\"]}},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Objects\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"BlockName\":{\"type\":\"string\"},\"BoundingBoxMax\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"BoundingBoxMin\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"GroupCount\":{\"type\":\"integer\"},\"HiddenByLayer\":{\"type\":\"boolean\"},\"Id\":{\"type\":\"string\"},\"InBlockDefinition\":{\"type\":\"boolean\"},\"Layer\":{\"type\":\"string\"},\"Locked\":{\"type\":\"boolean\"},\"Name\":{\"type\":\"string\"},\"ObjectType\":{\"type\":\"string\"},\"Selected\":{\"type\":\"boolean\"},\"Visible\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"GroupCount\",\"HiddenByLayer\",\"Id\",\"InBlockDefinition\",\"Locked\",\"Selected\",\"Visible\"]}},\"TotalCount\":{\"type\":\"integer\"},\"Truncated\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"TotalCount\",\"Truncated\"]}",
+              "SchemaHash": "b25dfda4acb9675f7ede4d9e990d096631483e9ecd207f1b45180a12369f722c",
+              "Key": "get_objects@1.0.0"
+            },
+            {
+              "Name": "get_objects_info",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Continuation\":{\"type\":\"string\"},\"Ids\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"IncludeGeometrySummary\":{\"type\":\"boolean\"},\"IncludeUserStrings\":{\"type\":\"boolean\"},\"Limit\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"IncludeGeometrySummary\",\"IncludeUserStrings\",\"Limit\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"NextContinuation\":{\"type\":\"string\"},\"Objects\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"BlockName\":{\"type\":\"string\"},\"BoundingBoxMax\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"BoundingBoxMin\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"Color\":{\"type\":\"object\",\"properties\":{\"A\":{\"type\":\"integer\"},\"B\":{\"type\":\"integer\"},\"G\":{\"type\":\"integer\"},\"R\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"A\",\"B\",\"G\",\"R\"]},\"ColorSource\":{\"type\":\"string\"},\"GeometrySummary\":{\"type\":\"object\",\"properties\":{\"Area\":{\"type\":\"number\"},\"BoundingBoxMax\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"BoundingBoxMin\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"Centroid\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"Id\":{\"type\":\"string\"},\"IsClosed\":{\"type\":\"boolean\"},\"Length\":{\"type\":\"number\"},\"ObjectType\":{\"type\":\"string\"},\"Volume\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"Id\"]},\"GroupCount\":{\"type\":\"integer\"},\"HiddenByLayer\":{\"type\":\"boolean\"},\"Id\":{\"type\":\"string\"},\"InBlockDefinition\":{\"type\":\"boolean\"},\"Layer\":{\"type\":\"string\"},\"Locked\":{\"type\":\"boolean\"},\"MaterialId\":{\"type\":\"string\"},\"MaterialName\":{\"type\":\"string\"},\"MaterialSource\":{\"type\":\"string\"},\"Name\":{\"type\":\"string\"},\"ObjectType\":{\"type\":\"string\"},\"Selected\":{\"type\":\"boolean\"},\"UserStrings\":{\"type\":\"object\",\"additionalProperties\":{\"type\":\"string\"}},\"Visible\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"GroupCount\",\"HiddenByLayer\",\"Id\",\"InBlockDefinition\",\"Locked\",\"MaterialId\",\"Selected\",\"Visible\"]}},\"TotalCount\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"TotalCount\"]}",
+              "SchemaHash": "df953ef967e326a7dcea0241b0c52f37fe43d2a1df5651eb27b2a0d24827fcb4",
+              "Key": "get_objects_info@1.0.0"
+            },
+            {
+              "Name": "get_or_set_current_layer",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"FullPath\":{\"type\":\"string\"}},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"FullPath\":{\"type\":\"string\"},\"Id\":{\"type\":\"string\"},\"Index\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"Id\",\"Index\"]}",
+              "SchemaHash": "a095175f5b9a04403bd89dc748cccbee9e62739005ec23d7aa8e82e799752015",
+              "Key": "get_or_set_current_layer@1.0.0"
+            },
+            {
+              "Name": "get_oriented_bounding_box",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"CustomFrame\":{\"type\":\"object\",\"properties\":{\"Origin\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"XAxis\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"YAxis\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]}},\"additionalProperties\":false},\"Ids\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Mode\":{\"type\":\"string\",\"enum\":[\"Custom\",\"Pca\",\"World\"]},\"PersistFrame\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"Mode\",\"PersistFrame\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"AppliedMode\":{\"type\":\"string\"},\"Corners\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]}},\"Frame\":{\"type\":\"object\",\"properties\":{\"Origin\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"XAxis\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"YAxis\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]}},\"additionalProperties\":false},\"PersistedTo\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Size\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"Volume\":{\"type\":\"number\"},\"VolumeRatio\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"Volume\",\"VolumeRatio\"]}",
+              "SchemaHash": "e932506529d13b665b2884919acd6d0502b34b155101edb09893b45c75b9da8f",
+              "Key": "get_oriented_bounding_box@1.0.0"
+            },
+            {
+              "Name": "get_selected_objects_info",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"IncludeGrips\":{\"type\":\"boolean\"},\"IncludeLights\":{\"type\":\"boolean\"},\"IncludeSubObjects\":{\"type\":\"boolean\"},\"Page\":{\"type\":\"object\",\"properties\":{\"Limit\":{\"type\":\"integer\"},\"Offset\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"Limit\",\"Offset\"]}},\"additionalProperties\":false,\"required\":[\"IncludeGrips\",\"IncludeLights\",\"IncludeSubObjects\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Grips\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"GripIndices\":{\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"ObjectId\":{\"type\":\"string\"},\"Positions\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]}},\"TotalGripCount\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"ObjectId\",\"TotalGripCount\"]}},\"Objects\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"BlockName\":{\"type\":\"string\"},\"BoundingBoxMax\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"BoundingBoxMin\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"GroupCount\":{\"type\":\"integer\"},\"HiddenByLayer\":{\"type\":\"boolean\"},\"Id\":{\"type\":\"string\"},\"InBlockDefinition\":{\"type\":\"boolean\"},\"Layer\":{\"type\":\"string\"},\"Locked\":{\"type\":\"boolean\"},\"Name\":{\"type\":\"string\"},\"ObjectType\":{\"type\":\"string\"},\"Selected\":{\"type\":\"boolean\"},\"Visible\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"GroupCount\",\"HiddenByLayer\",\"Id\",\"InBlockDefinition\",\"Locked\",\"Selected\",\"Visible\"]}},\"SubObjects\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"ComponentIndex\":{\"type\":\"integer\"},\"ComponentType\":{\"type\":\"string\"},\"ObjectId\":{\"type\":\"string\"}},\"additionalProperties\":false,\"required\":[\"ComponentIndex\",\"ObjectId\"]}},\"TotalCount\":{\"type\":\"integer\"},\"Truncated\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"TotalCount\",\"Truncated\"]}",
+              "SchemaHash": "03a18a9de7bf103d295ba6127b79f0317394e38160d496911af80592e91dc37d",
+              "Key": "get_selected_objects_info@1.0.0"
+            },
+            {
+              "Name": "intersect_curves",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Bake\":{\"type\":\"boolean\"},\"CurveA\":{\"type\":\"string\"},\"CurveB\":{\"type\":\"string\"},\"Tolerance\":{\"type\":\"object\",\"properties\":{\"Absolute\":{\"type\":\"number\"},\"Angle\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"Absolute\",\"Angle\"]}},\"additionalProperties\":false,\"required\":[\"Bake\",\"CurveA\",\"CurveB\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Count\":{\"type\":\"integer\"},\"Ids\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Points\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]}}},\"additionalProperties\":false,\"required\":[\"Count\"]}",
+              "SchemaHash": "5c606dc35c87c63f8489975f0cf0807149f4de09a081a1b5464685c0d438f255",
+              "Key": "intersect_curves@1.0.0"
+            },
+            {
+              "Name": "load_grasshopper",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"AlreadyLoaded\":{\"type\":\"boolean\"},\"CanvasCount\":{\"type\":\"integer\"},\"CanvasCreated\":{\"type\":\"boolean\"},\"CatalogHash\":{\"type\":\"string\"},\"DiscoveryError\":{\"type\":\"string\"},\"EditorVisible\":{\"type\":\"boolean\"},\"LaneReady\":{\"type\":\"boolean\"},\"NewOperationKeys\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"additionalProperties\":false,\"required\":[\"AlreadyLoaded\",\"CanvasCount\",\"CanvasCreated\",\"EditorVisible\",\"LaneReady\"]}",
+              "SchemaHash": "fecb02dab8572b0d3df99f1f5f2e03d18be2819c7bf7a1833927d7e6c397ae91",
+              "Key": "load_grasshopper@1.0.0"
+            },
+            {
+              "Name": "loft",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Closed\":{\"type\":\"boolean\"},\"CurveIds\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"KeepInputs\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"Closed\",\"KeepInputs\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Count\":{\"type\":\"integer\"},\"Ids\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"additionalProperties\":false,\"required\":[\"Count\"]}",
+              "SchemaHash": "3bffe9b5ade7e2929bb7a32edfa2a2621a674f885a706c9ad052ea5d5e83ca2c",
+              "Key": "loft@1.0.0"
+            },
+            {
+              "Name": "measure_objects",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"From\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"Ids\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"To\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]}},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Distance\":{\"type\":\"number\"},\"TotalArea\":{\"type\":\"number\"},\"TotalLength\":{\"type\":\"number\"},\"TotalVolume\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"TotalArea\",\"TotalLength\",\"TotalVolume\"]}",
+              "SchemaHash": "ba787c0dea2a33610ba22bb83b371eee1481c7675dbe050803b10cd68b1911ba",
+              "Key": "measure_objects@1.0.0"
+            },
+            {
+              "Name": "modify_object",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Attributes\":{\"type\":\"object\",\"properties\":{\"Color\":{\"type\":\"object\",\"properties\":{\"A\":{\"type\":\"integer\"},\"B\":{\"type\":\"integer\"},\"G\":{\"type\":\"integer\"},\"R\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"A\",\"B\",\"G\",\"R\"]},\"DeleteUserStrings\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Layer\":{\"type\":\"string\"},\"Name\":{\"type\":\"string\"},\"SetUserStrings\":{\"type\":\"object\",\"additionalProperties\":{\"type\":\"string\"}},\"Visible\":{\"type\":\"boolean\"}},\"additionalProperties\":false},\"Id\":{\"type\":\"string\"},\"RotateDegrees\":{\"type\":\"number\"},\"RotationAxis\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"RotationCenter\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"ScaleCenter\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"ScaleFactor\":{\"type\":\"number\"},\"Translate\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]}},\"additionalProperties\":false,\"required\":[\"Id\",\"RotateDegrees\",\"ScaleFactor\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Count\":{\"type\":\"integer\"},\"Ids\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"additionalProperties\":false,\"required\":[\"Count\"]}",
+              "SchemaHash": "163b931b4bb33cbcba64084660cc7e2ee03666965c3cddefd7f2f996572fa84d",
+              "Key": "modify_object@1.0.0"
+            },
+            {
+              "Name": "modify_objects",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Items\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"Attributes\":{\"type\":\"object\",\"properties\":{\"Color\":{\"type\":\"object\",\"properties\":{\"A\":{\"type\":\"integer\"},\"B\":{\"type\":\"integer\"},\"G\":{\"type\":\"integer\"},\"R\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"A\",\"B\",\"G\",\"R\"]},\"DeleteUserStrings\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Layer\":{\"type\":\"string\"},\"Name\":{\"type\":\"string\"},\"SetUserStrings\":{\"type\":\"object\",\"additionalProperties\":{\"type\":\"string\"}},\"Visible\":{\"type\":\"boolean\"}},\"additionalProperties\":false},\"Id\":{\"type\":\"string\"},\"RotateDegrees\":{\"type\":\"number\"},\"RotationAxis\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"RotationCenter\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"ScaleCenter\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"ScaleFactor\":{\"type\":\"number\"},\"Translate\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]}},\"additionalProperties\":false,\"required\":[\"Id\",\"RotateDegrees\",\"ScaleFactor\"]}}},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Count\":{\"type\":\"integer\"},\"Ids\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"additionalProperties\":false,\"required\":[\"Count\"]}",
+              "SchemaHash": "3bd8e08a8a5fe23f1a795bed640777733da662460d514f7f3f436d40bc59947c",
+              "Key": "modify_objects@1.0.0"
+            },
+            {
+              "Name": "new_document",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"TemplatePath\":{\"type\":\"string\"}},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"DocumentId\":{\"type\":\"string\"},\"DocumentName\":{\"type\":\"string\"},\"DocumentPath\":{\"type\":\"string\"},\"Modified\":{\"type\":\"boolean\"},\"WasAlreadyOpen\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"DocumentId\",\"Modified\",\"WasAlreadyOpen\"]}",
+              "SchemaHash": "3b54ded01d45bd3db2b5225bf2df052d16b493681c9db328a1fcefce9b114560",
+              "Key": "new_document@1.0.0"
+            },
+            {
+              "Name": "offset_curve",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"CurveId\":{\"type\":\"string\"},\"Distance\":{\"type\":\"number\"},\"KeepInputs\":{\"type\":\"boolean\"},\"PlaneNormal\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"Tolerance\":{\"type\":\"object\",\"properties\":{\"Absolute\":{\"type\":\"number\"},\"Angle\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"Absolute\",\"Angle\"]}},\"additionalProperties\":false,\"required\":[\"CurveId\",\"Distance\",\"KeepInputs\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Count\":{\"type\":\"integer\"},\"Ids\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"additionalProperties\":false,\"required\":[\"Count\"]}",
+              "SchemaHash": "f7f315e1c5892064866788dc1224071d2c6297d201a43a9944d6119ef7d6dd25",
+              "Key": "offset_curve@1.0.0"
+            },
+            {
+              "Name": "open_document",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Path\":{\"type\":\"string\"}},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"DocumentId\":{\"type\":\"string\"},\"DocumentName\":{\"type\":\"string\"},\"DocumentPath\":{\"type\":\"string\"},\"Modified\":{\"type\":\"boolean\"},\"WasAlreadyOpen\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"DocumentId\",\"Modified\",\"WasAlreadyOpen\"]}",
+              "SchemaHash": "f0c280d0ea47a3e617747d5954d55a61257b7d90357dcf0903d6a8ce24ed1d4c",
+              "Key": "open_document@1.0.0"
+            },
+            {
+              "Name": "pipe",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Cap\":{\"type\":\"boolean\"},\"KeepInputs\":{\"type\":\"boolean\"},\"Radius\":{\"type\":\"number\"},\"RailId\":{\"type\":\"string\"},\"Tolerance\":{\"type\":\"object\",\"properties\":{\"Absolute\":{\"type\":\"number\"},\"Angle\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"Absolute\",\"Angle\"]}},\"additionalProperties\":false,\"required\":[\"Cap\",\"KeepInputs\",\"Radius\",\"RailId\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Count\":{\"type\":\"integer\"},\"Ids\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"additionalProperties\":false,\"required\":[\"Count\"]}",
+              "SchemaHash": "b3a81755d73b806e4fce71ceaf1f52381f10f09c6a6f465ce557227edcf0d7bd",
+              "Key": "pipe@1.0.0"
+            },
+            {
+              "Name": "project_curve",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"CurveIds\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Direction\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"KeepInputs\":{\"type\":\"boolean\"},\"TargetIds\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Tolerance\":{\"type\":\"object\",\"properties\":{\"Absolute\":{\"type\":\"number\"},\"Angle\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"Absolute\",\"Angle\"]}},\"additionalProperties\":false,\"required\":[\"KeepInputs\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Count\":{\"type\":\"integer\"},\"Ids\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"additionalProperties\":false,\"required\":[\"Count\"]}",
+              "SchemaHash": "9293f8effa83abe7f70d711cdd51cbd239446df0418200fb4749711a5451a2cc",
+              "Key": "project_curve@1.0.0"
+            },
+            {
+              "Name": "query_objects",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Colors\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"A\":{\"type\":\"integer\"},\"B\":{\"type\":\"integer\"},\"G\":{\"type\":\"integer\"},\"R\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"A\",\"B\",\"G\",\"R\"]}},\"Ids\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"InBlockDefinition\":{\"type\":\"boolean\"},\"InGroup\":{\"type\":\"boolean\"},\"IncludeGeometrySummary\":{\"type\":\"boolean\"},\"IncludeUserStrings\":{\"type\":\"boolean\"},\"IsBlockInstance\":{\"type\":\"boolean\"},\"Layers\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Locked\":{\"type\":\"boolean\"},\"Materials\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Mode\":{\"type\":\"string\",\"enum\":[\"All\",\"Any\"]},\"Names\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"ObjectTypes\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Page\":{\"type\":\"object\",\"properties\":{\"Limit\":{\"type\":\"integer\"},\"Offset\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"Limit\",\"Offset\"]},\"Selected\":{\"type\":\"boolean\"},\"UserStrings\":{\"type\":\"object\",\"additionalProperties\":{\"type\":\"string\"}},\"Visible\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"IncludeGeometrySummary\",\"IncludeUserStrings\",\"Mode\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Objects\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"BlockName\":{\"type\":\"string\"},\"BoundingBoxMax\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"BoundingBoxMin\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"Color\":{\"type\":\"object\",\"properties\":{\"A\":{\"type\":\"integer\"},\"B\":{\"type\":\"integer\"},\"G\":{\"type\":\"integer\"},\"R\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"A\",\"B\",\"G\",\"R\"]},\"ColorSource\":{\"type\":\"string\"},\"GeometrySummary\":{\"type\":\"object\",\"properties\":{\"Area\":{\"type\":\"number\"},\"BoundingBoxMax\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"BoundingBoxMin\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"Centroid\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"Id\":{\"type\":\"string\"},\"IsClosed\":{\"type\":\"boolean\"},\"Length\":{\"type\":\"number\"},\"ObjectType\":{\"type\":\"string\"},\"Volume\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"Id\"]},\"GroupCount\":{\"type\":\"integer\"},\"HiddenByLayer\":{\"type\":\"boolean\"},\"Id\":{\"type\":\"string\"},\"InBlockDefinition\":{\"type\":\"boolean\"},\"Layer\":{\"type\":\"string\"},\"Locked\":{\"type\":\"boolean\"},\"MaterialId\":{\"type\":\"string\"},\"MaterialName\":{\"type\":\"string\"},\"MaterialSource\":{\"type\":\"string\"},\"Name\":{\"type\":\"string\"},\"ObjectType\":{\"type\":\"string\"},\"Selected\":{\"type\":\"boolean\"},\"UserStrings\":{\"type\":\"object\",\"additionalProperties\":{\"type\":\"string\"}},\"Visible\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"GroupCount\",\"HiddenByLayer\",\"Id\",\"InBlockDefinition\",\"Locked\",\"MaterialId\",\"Selected\",\"Visible\"]}},\"TotalCount\":{\"type\":\"integer\"},\"Truncated\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"TotalCount\",\"Truncated\"]}",
+              "SchemaHash": "b2ba5254500ae5c3508c7c2b05f629cfb0fadbe38f56c872f397df658b799b91",
+              "Key": "query_objects@1.0.0"
+            },
+            {
+              "Name": "redo",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Succeeded\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"Succeeded\"]}",
+              "SchemaHash": "186be9469c22b906ef9aa3f0f83cc1c1239648f48f41302493fa29ce601c4ddc",
+              "Key": "redo@1.0.0"
+            },
+            {
+              "Name": "run_command",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Macro\":{\"type\":\"string\"}},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Succeeded\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"Succeeded\"]}",
+              "SchemaHash": "150811dd5c5585a2012683b83e7455ae26202bddaffcbaa3be37748660de6480",
+              "Key": "run_command@1.0.0"
+            },
+            {
+              "Name": "save_document",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"DocumentId\":{\"type\":\"string\"},\"DocumentName\":{\"type\":\"string\"},\"DocumentPath\":{\"type\":\"string\"},\"Modified\":{\"type\":\"boolean\"},\"WasAlreadyOpen\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"DocumentId\",\"Modified\",\"WasAlreadyOpen\"]}",
+              "SchemaHash": "cbdfc3f521fb74134c9b11cad089a29eea44405b569e9552bf0197edf6ce23b7",
+              "Key": "save_document@1.0.0"
+            },
+            {
+              "Name": "save_document_as",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Path\":{\"type\":\"string\"}},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"DocumentId\":{\"type\":\"string\"},\"DocumentName\":{\"type\":\"string\"},\"DocumentPath\":{\"type\":\"string\"},\"Modified\":{\"type\":\"boolean\"},\"WasAlreadyOpen\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"DocumentId\",\"Modified\",\"WasAlreadyOpen\"]}",
+              "SchemaHash": "f0c280d0ea47a3e617747d5954d55a61257b7d90357dcf0903d6a8ce24ed1d4c",
+              "Key": "save_document_as@1.0.0"
+            },
+            {
+              "Name": "section_profile",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Bake\":{\"type\":\"boolean\"},\"Ids\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"PlaneNormal\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"PlaneOrigin\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]},\"Tolerance\":{\"type\":\"object\",\"properties\":{\"Absolute\":{\"type\":\"number\"},\"Angle\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"Absolute\",\"Angle\"]}},\"additionalProperties\":false,\"required\":[\"Bake\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"CurveCount\":{\"type\":\"integer\"},\"Ids\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"TotalLength\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"CurveCount\",\"TotalLength\"]}",
+              "SchemaHash": "69f2c0e056453ddac63ce2b5704672da64be17e0c775d32c47dbfb43ec614b78",
+              "Key": "section_profile@1.0.0"
+            },
+            {
+              "Name": "select_by_query",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Colors\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"A\":{\"type\":\"integer\"},\"B\":{\"type\":\"integer\"},\"G\":{\"type\":\"integer\"},\"R\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"A\",\"B\",\"G\",\"R\"]}},\"Deselect\":{\"type\":\"boolean\"},\"Ids\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"InBlockDefinition\":{\"type\":\"boolean\"},\"InGroup\":{\"type\":\"boolean\"},\"IsBlockInstance\":{\"type\":\"boolean\"},\"Layers\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Locked\":{\"type\":\"boolean\"},\"Materials\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Mode\":{\"type\":\"string\",\"enum\":[\"All\",\"Any\"]},\"Names\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"ObjectTypes\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Replace\":{\"type\":\"boolean\"},\"Selected\":{\"type\":\"boolean\"},\"UserStrings\":{\"type\":\"object\",\"additionalProperties\":{\"type\":\"string\"}},\"Visible\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"Deselect\",\"Mode\",\"Replace\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"MatchedCount\":{\"type\":\"integer\"},\"SelectedCount\":{\"type\":\"integer\"},\"UnselectableIds\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"UnselectableIdsTruncated\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"MatchedCount\",\"SelectedCount\",\"UnselectableIdsTruncated\"]}",
+              "SchemaHash": "50c751796dab013a3439d6aca9ed9664e5e7e7ac97ccf47dc369c072e7493d63",
+              "Key": "select_by_query@1.0.0"
+            },
+            {
+              "Name": "select_objects",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Deselect\":{\"type\":\"boolean\"},\"Ids\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Replace\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"Deselect\",\"Replace\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"SelectedCount\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"SelectedCount\"]}",
+              "SchemaHash": "ee67aa1be40402ca688c398019b68eea63f6f317a07fef7dfddecda44d160bb3",
+              "Key": "select_objects@1.0.0"
+            },
+            {
+              "Name": "split_curve",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"CurveId\":{\"type\":\"string\"},\"KeepInputs\":{\"type\":\"boolean\"},\"Parameters\":{\"type\":\"array\",\"items\":{\"type\":\"number\"}},\"Points\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"},\"Z\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"X\",\"Y\",\"Z\"]}}},\"additionalProperties\":false,\"required\":[\"CurveId\",\"KeepInputs\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Count\":{\"type\":\"integer\"},\"Ids\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"additionalProperties\":false,\"required\":[\"Count\"]}",
+              "SchemaHash": "e2e36262cb03fb609adad93a001e2ea2c6b54750c1598be6f7dac25d862ea95c",
+              "Key": "split_curve@1.0.0"
+            },
+            {
+              "Name": "sweep1",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Closed\":{\"type\":\"boolean\"},\"KeepInputs\":{\"type\":\"boolean\"},\"RailId\":{\"type\":\"string\"},\"ShapeIds\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Tolerance\":{\"type\":\"object\",\"properties\":{\"Absolute\":{\"type\":\"number\"},\"Angle\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"Absolute\",\"Angle\"]}},\"additionalProperties\":false,\"required\":[\"Closed\",\"KeepInputs\",\"RailId\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Count\":{\"type\":\"integer\"},\"Ids\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"additionalProperties\":false,\"required\":[\"Count\"]}",
+              "SchemaHash": "e625f8ca31b056ffeb8d849a1c67ff3638b68abff221ea9225c02c2bf4c9f7c3",
+              "Key": "sweep1@1.0.0"
+            },
+            {
+              "Name": "undo",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Succeeded\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"Succeeded\"]}",
+              "SchemaHash": "186be9469c22b906ef9aa3f0f83cc1c1239648f48f41302493fa29ce601c4ddc",
+              "Key": "undo@1.0.0"
+            },
+            {
+              "Name": "update_object_attributes",
+              "Version": "1.0.0",
+              "Scope": "RhinoDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Id\":{\"type\":\"string\"},\"Patch\":{\"type\":\"object\",\"properties\":{\"Color\":{\"type\":\"object\",\"properties\":{\"A\":{\"type\":\"integer\"},\"B\":{\"type\":\"integer\"},\"G\":{\"type\":\"integer\"},\"R\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"A\",\"B\",\"G\",\"R\"]},\"DeleteUserStrings\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Layer\":{\"type\":\"string\"},\"Name\":{\"type\":\"string\"},\"SetUserStrings\":{\"type\":\"object\",\"additionalProperties\":{\"type\":\"string\"}},\"Visible\":{\"type\":\"boolean\"}},\"additionalProperties\":false}},\"additionalProperties\":false,\"required\":[\"Id\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Updated\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"Updated\"]}",
+              "SchemaHash": "4431b51d1db0f5c86a66646cced2ec776f217701d392511c0dc29b56ba0995dd",
+              "Key": "update_object_attributes@1.0.0"
+            },
+            {
+              "Name": "gh_add_component",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"ComponentGuid\":{\"type\":\"string\"},\"Name\":{\"type\":\"string\"},\"NickName\":{\"type\":\"string\"},\"PivotX\":{\"type\":\"number\"},\"PivotY\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"ComponentGuid\",\"PivotX\",\"PivotY\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"ComponentGuid\":{\"type\":\"string\"},\"InstanceId\":{\"type\":\"string\"}},\"additionalProperties\":false,\"required\":[\"ComponentGuid\",\"InstanceId\"]}",
+              "SchemaHash": "971e82a8ac264023f2660ee1fdc2b416e36e76996161411845807419615fd9b6",
+              "Key": "gh_add_component@1.0.0"
+            },
+            {
+              "Name": "gh_batch_get_component_type_info",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Items\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"ComponentGuid\":{\"type\":\"string\"},\"Name\":{\"type\":\"string\"}},\"additionalProperties\":false,\"required\":[\"ComponentGuid\"]}}},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Components\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"Category\":{\"type\":\"string\"},\"ComponentGuid\":{\"type\":\"string\"},\"Description\":{\"type\":\"string\"},\"InputNames\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Name\":{\"type\":\"string\"},\"NickName\":{\"type\":\"string\"},\"OutputNames\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"SubCategory\":{\"type\":\"string\"}},\"additionalProperties\":false,\"required\":[\"ComponentGuid\"]}}},\"additionalProperties\":false}",
+              "SchemaHash": "bf97800cd7d82319e7259d736bf569325d5017369dc140d253065b3a7ce9e3e0",
+              "Key": "gh_batch_get_component_type_info@1.0.0"
+            },
+            {
+              "Name": "gh_batch_search_components",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Queries\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"Category\":{\"type\":\"string\"},\"Page\":{\"type\":\"object\",\"properties\":{\"Limit\":{\"type\":\"integer\"},\"Offset\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"Limit\",\"Offset\"]},\"Query\":{\"type\":\"string\"}},\"additionalProperties\":false}}},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Results\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"Components\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"Category\":{\"type\":\"string\"},\"ComponentGuid\":{\"type\":\"string\"},\"Description\":{\"type\":\"string\"},\"InputNames\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Name\":{\"type\":\"string\"},\"NickName\":{\"type\":\"string\"},\"OutputNames\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"SubCategory\":{\"type\":\"string\"}},\"additionalProperties\":false,\"required\":[\"ComponentGuid\"]}},\"TotalCount\":{\"type\":\"integer\"},\"Truncated\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"TotalCount\",\"Truncated\"]}}},\"additionalProperties\":false}",
+              "SchemaHash": "bd1649ec76a9298aacd6ac5ba2025eaffb31e75d5129ea07696140f576476b25",
+              "Key": "gh_batch_search_components@1.0.0"
+            },
+            {
+              "Name": "gh_build_graph",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Links\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"FromKey\":{\"type\":\"string\"},\"FromPort\":{\"type\":\"integer\"},\"ToKey\":{\"type\":\"string\"},\"ToPort\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"FromPort\",\"ToPort\"]}},\"Nodes\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"ComponentGuid\":{\"type\":\"string\"},\"Key\":{\"type\":\"string\"},\"Name\":{\"type\":\"string\"},\"NickName\":{\"type\":\"string\"},\"PivotX\":{\"type\":\"number\"},\"PivotY\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"ComponentGuid\",\"PivotX\",\"PivotY\"]}}},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Graph\":{\"type\":\"object\",\"properties\":{\"DocumentId\":{\"type\":\"string\"},\"Generation\":{\"type\":\"integer\"},\"GraphId\":{\"type\":\"string\"}},\"additionalProperties\":false,\"required\":[\"DocumentId\",\"Generation\",\"GraphId\"]},\"InstanceIds\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Keys\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"LinkCount\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"LinkCount\"]}",
+              "SchemaHash": "8b18069a5189465eaff3ceb5b1c658143abf563c12330509fc04d83c4da46b19",
+              "Key": "gh_build_graph@1.0.0"
+            },
+            {
+              "Name": "gh_capture_preview",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Height\":{\"type\":\"integer\"},\"Width\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"Height\",\"Width\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Height\":{\"type\":\"integer\"},\"PngBase64\":{\"type\":\"string\"},\"Width\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"Height\",\"Width\"]}",
+              "SchemaHash": "6124a6807225a1c79cb2dc3ecf48a0c637e757a2bb40d575ba86c0f30a27416c",
+              "Key": "gh_capture_preview@1.0.0"
+            },
+            {
+              "Name": "gh_clear_canvas",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"KeepIds\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"RemovedCount\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"RemovedCount\"]}",
+              "SchemaHash": "2d5bec612cb2d7da5c31fa996da4c274161a8433355beb8ad0b3b2fbc6b790c3",
+              "Key": "gh_clear_canvas@1.0.0"
+            },
+            {
+              "Name": "gh_clear_graph",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"GraphId\":{\"type\":\"string\"}},\"additionalProperties\":false,\"required\":[\"GraphId\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"RemovedCount\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"RemovedCount\"]}",
+              "SchemaHash": "ad3fb401130422fec594f921d43719738d6069cd41e517f86060861a9c37f796",
+              "Key": "gh_clear_graph@1.0.0"
+            },
+            {
+              "Name": "gh_close_document",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"DocumentId\":{\"type\":\"string\"}},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"DisplayName\":{\"type\":\"string\"},\"DocumentId\":{\"type\":\"string\"},\"FilePath\":{\"type\":\"string\"},\"Modified\":{\"type\":\"boolean\"},\"OpenDocumentCount\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"DocumentId\",\"Modified\",\"OpenDocumentCount\"]}",
+              "SchemaHash": "84fc16c3001fb903480cb314c2ba076e16ff015eadc146c36063db283e0412b9",
+              "Key": "gh_close_document@1.0.0"
+            },
+            {
+              "Name": "gh_connect_components",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Edges\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"From\":{\"type\":\"object\",\"properties\":{\"ComponentId\":{\"type\":\"string\"},\"PortIndex\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"ComponentId\",\"PortIndex\"]},\"To\":{\"type\":\"object\",\"properties\":{\"ComponentId\":{\"type\":\"string\"},\"PortIndex\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"ComponentId\",\"PortIndex\"]}},\"additionalProperties\":false}}},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"EdgeCount\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"EdgeCount\"]}",
+              "SchemaHash": "fbe216abac43c7e725db88f040c1c21c0d312aaf189ea5e9557a0c49b7e8d75d",
+              "Key": "gh_connect_components@1.0.0"
+            },
+            {
+              "Name": "gh_create_document",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"DocumentId\":{\"type\":\"string\"},\"FilePath\":{\"type\":\"string\"},\"IsModified\":{\"type\":\"boolean\"},\"Name\":{\"type\":\"string\"},\"ObjectCount\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"DocumentId\",\"IsModified\",\"ObjectCount\"]}",
+              "SchemaHash": "8700ad218db3a35243665f2668b151cdd84beea4d8b56401f3b898d9fd609996",
+              "Key": "gh_create_document@1.0.0"
+            },
+            {
+              "Name": "gh_delete_component",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"InstanceIds\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"RemovedCount\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"RemovedCount\"]}",
+              "SchemaHash": "201a279da5bd9650ab61b394a1803544546c4724936569b336687d9d2f2fe7d2",
+              "Key": "gh_delete_component@1.0.0"
+            },
+            {
+              "Name": "gh_disconnect_components",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Edges\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"From\":{\"type\":\"object\",\"properties\":{\"ComponentId\":{\"type\":\"string\"},\"PortIndex\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"ComponentId\",\"PortIndex\"]},\"To\":{\"type\":\"object\",\"properties\":{\"ComponentId\":{\"type\":\"string\"},\"PortIndex\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"ComponentId\",\"PortIndex\"]}},\"additionalProperties\":false}}},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"EdgeCount\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"EdgeCount\"]}",
+              "SchemaHash": "fbe216abac43c7e725db88f040c1c21c0d312aaf189ea5e9557a0c49b7e8d75d",
+              "Key": "gh_disconnect_components@1.0.0"
+            },
+            {
+              "Name": "gh_expire_solution",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"ExpireAll\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"ExpireAll\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Errors\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"ObjectCount\":{\"type\":\"integer\"},\"Warnings\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"additionalProperties\":false,\"required\":[\"ObjectCount\"]}",
+              "SchemaHash": "7969dc64a0e7ae6d4b2eee99967ceb5986fe611216049ba01fe86d98f96e8c9c",
+              "Key": "gh_expire_solution@1.0.0"
+            },
+            {
+              "Name": "gh_get_available_components",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Category\":{\"type\":\"string\"},\"Page\":{\"type\":\"object\",\"properties\":{\"Limit\":{\"type\":\"integer\"},\"Offset\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"Limit\",\"Offset\"]},\"Query\":{\"type\":\"string\"}},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Components\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"Category\":{\"type\":\"string\"},\"ComponentGuid\":{\"type\":\"string\"},\"Description\":{\"type\":\"string\"},\"InputNames\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Name\":{\"type\":\"string\"},\"NickName\":{\"type\":\"string\"},\"OutputNames\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"SubCategory\":{\"type\":\"string\"}},\"additionalProperties\":false,\"required\":[\"ComponentGuid\"]}},\"TotalCount\":{\"type\":\"integer\"},\"Truncated\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"TotalCount\",\"Truncated\"]}",
+              "SchemaHash": "e18a567b0e16bf819a682847df94938aeeeee4eaff3975ef8fc66beb29d06692",
+              "Key": "gh_get_available_components@1.0.0"
+            },
+            {
+              "Name": "gh_get_canvas_state",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Filter\":{\"type\":\"string\"},\"Page\":{\"type\":\"object\",\"properties\":{\"Limit\":{\"type\":\"integer\"},\"Offset\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"Limit\",\"Offset\"]}},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Components\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"ComponentGuid\":{\"type\":\"string\"},\"InputCount\":{\"type\":\"integer\"},\"InstanceId\":{\"type\":\"string\"},\"Name\":{\"type\":\"string\"},\"NickName\":{\"type\":\"string\"},\"OutputCount\":{\"type\":\"integer\"},\"PivotX\":{\"type\":\"number\"},\"PivotY\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"ComponentGuid\",\"InputCount\",\"InstanceId\",\"OutputCount\",\"PivotX\",\"PivotY\"]}},\"DocumentId\":{\"type\":\"string\"},\"TotalCount\":{\"type\":\"integer\"},\"Truncated\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"DocumentId\",\"TotalCount\",\"Truncated\"]}",
+              "SchemaHash": "c4ad36a76254b9ca29d95122b55656252f239fcec7b9bb8761bbe2c166e3dcb9",
+              "Key": "gh_get_canvas_state@1.0.0"
+            },
+            {
+              "Name": "gh_get_component_info",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"InstanceId\":{\"type\":\"string\"}},\"additionalProperties\":false,\"required\":[\"InstanceId\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"ComponentGuid\":{\"type\":\"string\"},\"Enabled\":{\"type\":\"boolean\"},\"Inputs\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"Connections\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"ComponentId\":{\"type\":\"string\"},\"PortIndex\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"ComponentId\",\"PortIndex\"]}},\"DataCount\":{\"type\":\"integer\"},\"Index\":{\"type\":\"integer\"},\"Name\":{\"type\":\"string\"},\"NickName\":{\"type\":\"string\"},\"TypeName\":{\"type\":\"string\"}},\"additionalProperties\":false,\"required\":[\"DataCount\",\"Index\"]}},\"InstanceId\":{\"type\":\"string\"},\"Name\":{\"type\":\"string\"},\"NickName\":{\"type\":\"string\"},\"Outputs\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"Connections\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"ComponentId\":{\"type\":\"string\"},\"PortIndex\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"ComponentId\",\"PortIndex\"]}},\"DataCount\":{\"type\":\"integer\"},\"Index\":{\"type\":\"integer\"},\"Name\":{\"type\":\"string\"},\"NickName\":{\"type\":\"string\"},\"TypeName\":{\"type\":\"string\"}},\"additionalProperties\":false,\"required\":[\"DataCount\",\"Index\"]}},\"PivotX\":{\"type\":\"number\"},\"PivotY\":{\"type\":\"number\"},\"RuntimeMessages\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"additionalProperties\":false,\"required\":[\"ComponentGuid\",\"Enabled\",\"InstanceId\",\"PivotX\",\"PivotY\"]}",
+              "SchemaHash": "6319d7426ca6ffda0338f485c2ef36748826ed0746266fc52171ef506de7bdc5",
+              "Key": "gh_get_component_info@1.0.0"
+            },
+            {
+              "Name": "gh_get_component_type_info",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"ComponentGuid\":{\"type\":\"string\"},\"Name\":{\"type\":\"string\"}},\"additionalProperties\":false,\"required\":[\"ComponentGuid\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Category\":{\"type\":\"string\"},\"ComponentGuid\":{\"type\":\"string\"},\"Description\":{\"type\":\"string\"},\"InputNames\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Name\":{\"type\":\"string\"},\"NickName\":{\"type\":\"string\"},\"OutputNames\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"SubCategory\":{\"type\":\"string\"}},\"additionalProperties\":false,\"required\":[\"ComponentGuid\"]}",
+              "SchemaHash": "fb4810bbff851228f40d44460e04e5fa3101f6b49d46acd3deb28ec9e44f1668",
+              "Key": "gh_get_component_type_info@1.0.0"
+            },
+            {
+              "Name": "gh_get_document_info",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"DocumentId\":{\"type\":\"string\"},\"FilePath\":{\"type\":\"string\"},\"IsModified\":{\"type\":\"boolean\"},\"Name\":{\"type\":\"string\"},\"ObjectCount\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"DocumentId\",\"IsModified\",\"ObjectCount\"]}",
+              "SchemaHash": "8700ad218db3a35243665f2668b151cdd84beea4d8b56401f3b898d9fd609996",
+              "Key": "gh_get_document_info@1.0.0"
+            },
+            {
+              "Name": "gh_get_graph",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"GraphId\":{\"type\":\"string\"}},\"additionalProperties\":false,\"required\":[\"GraphId\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Components\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"ComponentGuid\":{\"type\":\"string\"},\"Enabled\":{\"type\":\"boolean\"},\"Inputs\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"Connections\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"ComponentId\":{\"type\":\"string\"},\"PortIndex\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"ComponentId\",\"PortIndex\"]}},\"DataCount\":{\"type\":\"integer\"},\"Index\":{\"type\":\"integer\"},\"Name\":{\"type\":\"string\"},\"NickName\":{\"type\":\"string\"},\"TypeName\":{\"type\":\"string\"}},\"additionalProperties\":false,\"required\":[\"DataCount\",\"Index\"]}},\"InstanceId\":{\"type\":\"string\"},\"Name\":{\"type\":\"string\"},\"NickName\":{\"type\":\"string\"},\"Outputs\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"Connections\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"ComponentId\":{\"type\":\"string\"},\"PortIndex\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"ComponentId\",\"PortIndex\"]}},\"DataCount\":{\"type\":\"integer\"},\"Index\":{\"type\":\"integer\"},\"Name\":{\"type\":\"string\"},\"NickName\":{\"type\":\"string\"},\"TypeName\":{\"type\":\"string\"}},\"additionalProperties\":false,\"required\":[\"DataCount\",\"Index\"]}},\"PivotX\":{\"type\":\"number\"},\"PivotY\":{\"type\":\"number\"},\"RuntimeMessages\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"additionalProperties\":false,\"required\":[\"ComponentGuid\",\"Enabled\",\"InstanceId\",\"PivotX\",\"PivotY\"]}},\"Count\":{\"type\":\"integer\"},\"Graph\":{\"type\":\"object\",\"properties\":{\"DocumentId\":{\"type\":\"string\"},\"Generation\":{\"type\":\"integer\"},\"GraphId\":{\"type\":\"string\"}},\"additionalProperties\":false,\"required\":[\"DocumentId\",\"Generation\",\"GraphId\"]}},\"additionalProperties\":false,\"required\":[\"Count\"]}",
+              "SchemaHash": "2491a9261fb73d9f4125b825f782549b1fcf7919dfeaed59bb63fceb0cc51162",
+              "Key": "gh_get_graph@1.0.0"
+            },
+            {
+              "Name": "gh_get_parameter_value",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"InstanceId\":{\"type\":\"string\"},\"Output\":{\"type\":\"boolean\"},\"PortIndex\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"InstanceId\",\"Output\",\"PortIndex\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Count\":{\"type\":\"integer\"},\"Truncated\":{\"type\":\"boolean\"},\"TypeName\":{\"type\":\"string\"},\"Values\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"additionalProperties\":false,\"required\":[\"Count\",\"Truncated\"]}",
+              "SchemaHash": "79a6a3867c5090f2f57810109b361e93bf014a8ee0770fbbfc870e60b08b12f6",
+              "Key": "gh_get_parameter_value@1.0.0"
+            },
+            {
+              "Name": "gh_get_wire_graph",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Objects\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"Category\":{\"type\":\"string\"},\"ComponentGuid\":{\"type\":\"string\"},\"Id\":{\"type\":\"string\"},\"Inputs\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"Name\":{\"type\":\"string\"},\"NickName\":{\"type\":\"string\"},\"Sources\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"ObjectId\":{\"type\":\"string\"},\"PortName\":{\"type\":\"string\"}},\"additionalProperties\":false,\"required\":[\"ObjectId\"]}},\"TypeName\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"Kind\":{\"type\":\"string\"},\"LibraryId\":{\"type\":\"string\"},\"Name\":{\"type\":\"string\"},\"Outputs\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"Name\":{\"type\":\"string\"},\"NickName\":{\"type\":\"string\"},\"Sources\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"ObjectId\":{\"type\":\"string\"},\"PortName\":{\"type\":\"string\"}},\"additionalProperties\":false,\"required\":[\"ObjectId\"]}},\"TypeName\":{\"type\":\"string\"}},\"additionalProperties\":false}},\"SubCategory\":{\"type\":\"string\"},\"X\":{\"type\":\"number\"},\"Y\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"ComponentGuid\",\"Id\",\"LibraryId\",\"X\",\"Y\"]}},\"Source\":{\"type\":\"string\"},\"TotalObjectCount\":{\"type\":\"integer\"},\"TotalWireCount\":{\"type\":\"integer\"},\"Truncated\":{\"type\":\"boolean\"},\"UnavailableFields\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Wires\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"From\":{\"type\":\"object\",\"properties\":{\"ObjectId\":{\"type\":\"string\"},\"PortName\":{\"type\":\"string\"}},\"additionalProperties\":false,\"required\":[\"ObjectId\"]},\"To\":{\"type\":\"object\",\"properties\":{\"ObjectId\":{\"type\":\"string\"},\"PortName\":{\"type\":\"string\"}},\"additionalProperties\":false,\"required\":[\"ObjectId\"]}},\"additionalProperties\":false}}},\"additionalProperties\":false,\"required\":[\"TotalObjectCount\",\"TotalWireCount\",\"Truncated\"]}",
+              "SchemaHash": "9a5981826268e963559988b2243e5cc8eeee810470a6ef2b739381c238c9a618",
+              "Key": "gh_get_wire_graph@1.0.0"
+            },
+            {
+              "Name": "gh_layout_components",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"ColumnSpacing\":{\"type\":\"number\"},\"PerColumn\":{\"type\":\"integer\"},\"RowSpacing\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"ColumnSpacing\",\"PerColumn\",\"RowSpacing\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"MovedCount\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"MovedCount\"]}",
+              "SchemaHash": "11afaeceeab4f0d40e755a4bb0ed8c8c1af0ab419eef47f933f6465fb647a8cd",
+              "Key": "gh_layout_components@1.0.0"
+            },
+            {
+              "Name": "gh_list_component_categories",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Categories\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Count\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"Count\"]}",
+              "SchemaHash": "587bc4a8b25996e00714b2879c335c9ca468dd8c89e2eb6815515d8ae0d3a394",
+              "Key": "gh_list_component_categories@1.0.0"
+            },
+            {
+              "Name": "gh_list_components",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Filter\":{\"type\":\"string\"},\"Page\":{\"type\":\"object\",\"properties\":{\"Limit\":{\"type\":\"integer\"},\"Offset\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"Limit\",\"Offset\"]}},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Components\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"ComponentGuid\":{\"type\":\"string\"},\"InputCount\":{\"type\":\"integer\"},\"InstanceId\":{\"type\":\"string\"},\"Name\":{\"type\":\"string\"},\"NickName\":{\"type\":\"string\"},\"OutputCount\":{\"type\":\"integer\"},\"PivotX\":{\"type\":\"number\"},\"PivotY\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"ComponentGuid\",\"InputCount\",\"InstanceId\",\"OutputCount\",\"PivotX\",\"PivotY\"]}},\"DocumentId\":{\"type\":\"string\"},\"TotalCount\":{\"type\":\"integer\"},\"Truncated\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"DocumentId\",\"TotalCount\",\"Truncated\"]}",
+              "SchemaHash": "c4ad36a76254b9ca29d95122b55656252f239fcec7b9bb8761bbe2c166e3dcb9",
+              "Key": "gh_list_components@1.0.0"
+            },
+            {
+              "Name": "gh_mutate_graph",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"AddLinks\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"FromKey\":{\"type\":\"string\"},\"FromPort\":{\"type\":\"integer\"},\"ToKey\":{\"type\":\"string\"},\"ToPort\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"FromPort\",\"ToPort\"]}},\"AddNodes\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"ComponentGuid\":{\"type\":\"string\"},\"Key\":{\"type\":\"string\"},\"Name\":{\"type\":\"string\"},\"NickName\":{\"type\":\"string\"},\"PivotX\":{\"type\":\"number\"},\"PivotY\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"ComponentGuid\",\"PivotX\",\"PivotY\"]}},\"GraphId\":{\"type\":\"string\"},\"RemoveInstanceIds\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"additionalProperties\":false,\"required\":[\"GraphId\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Graph\":{\"type\":\"object\",\"properties\":{\"DocumentId\":{\"type\":\"string\"},\"Generation\":{\"type\":\"integer\"},\"GraphId\":{\"type\":\"string\"}},\"additionalProperties\":false,\"required\":[\"DocumentId\",\"Generation\",\"GraphId\"]},\"InstanceIds\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Keys\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"LinkCount\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"LinkCount\"]}",
+              "SchemaHash": "5892a0bff5e8b5afc48b77a9ee9bbbe46a107cc1f70441bb7de5a61f6b9eb098",
+              "Key": "gh_mutate_graph@1.0.0"
+            },
+            {
+              "Name": "gh_open_document",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Path\":{\"type\":\"string\"}},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"DisplayName\":{\"type\":\"string\"},\"DocumentId\":{\"type\":\"string\"},\"FilePath\":{\"type\":\"string\"},\"Modified\":{\"type\":\"boolean\"},\"OpenDocumentCount\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"DocumentId\",\"Modified\",\"OpenDocumentCount\"]}",
+              "SchemaHash": "9230df34092a20b9d1e0cc48ecefa78d9bd6c9ca620a2aeb6826c669466e2ecd",
+              "Key": "gh_open_document@1.0.0"
+            },
+            {
+              "Name": "gh_run_solution",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"ExpireAll\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"ExpireAll\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Errors\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"ObjectCount\":{\"type\":\"integer\"},\"Warnings\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"additionalProperties\":false,\"required\":[\"ObjectCount\"]}",
+              "SchemaHash": "7969dc64a0e7ae6d4b2eee99967ceb5986fe611216049ba01fe86d98f96e8c9c",
+              "Key": "gh_run_solution@1.0.0"
+            },
+            {
+              "Name": "gh_save_document",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"DisplayName\":{\"type\":\"string\"},\"DocumentId\":{\"type\":\"string\"},\"FilePath\":{\"type\":\"string\"},\"Modified\":{\"type\":\"boolean\"},\"OpenDocumentCount\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"DocumentId\",\"Modified\",\"OpenDocumentCount\"]}",
+              "SchemaHash": "adaa5a2707a96bfae3c98796aaed4047743230541329298ad707cb7636228021",
+              "Key": "gh_save_document@1.0.0"
+            },
+            {
+              "Name": "gh_save_document_as",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Path\":{\"type\":\"string\"}},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"DisplayName\":{\"type\":\"string\"},\"DocumentId\":{\"type\":\"string\"},\"FilePath\":{\"type\":\"string\"},\"Modified\":{\"type\":\"boolean\"},\"OpenDocumentCount\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"DocumentId\",\"Modified\",\"OpenDocumentCount\"]}",
+              "SchemaHash": "9230df34092a20b9d1e0cc48ecefa78d9bd6c9ca620a2aeb6826c669466e2ecd",
+              "Key": "gh_save_document_as@1.0.0"
+            },
+            {
+              "Name": "gh_search_components",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "ReadOnly",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Category\":{\"type\":\"string\"},\"Page\":{\"type\":\"object\",\"properties\":{\"Limit\":{\"type\":\"integer\"},\"Offset\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"Limit\",\"Offset\"]},\"Query\":{\"type\":\"string\"}},\"additionalProperties\":false}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Components\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"Category\":{\"type\":\"string\"},\"ComponentGuid\":{\"type\":\"string\"},\"Description\":{\"type\":\"string\"},\"InputNames\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"Name\":{\"type\":\"string\"},\"NickName\":{\"type\":\"string\"},\"OutputNames\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"SubCategory\":{\"type\":\"string\"}},\"additionalProperties\":false,\"required\":[\"ComponentGuid\"]}},\"TotalCount\":{\"type\":\"integer\"},\"Truncated\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"TotalCount\",\"Truncated\"]}",
+              "SchemaHash": "e18a567b0e16bf819a682847df94938aeeeee4eaff3975ef8fc66beb29d06692",
+              "Key": "gh_search_components@1.0.0"
+            },
+            {
+              "Name": "gh_set_parameter_value",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"InstanceId\":{\"type\":\"string\"},\"PortIndex\":{\"type\":\"integer\"},\"Value\":{\"type\":\"string\"}},\"additionalProperties\":false,\"required\":[\"InstanceId\",\"PortIndex\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Applied\":{\"type\":\"boolean\"},\"AppliedValue\":{\"type\":\"string\"}},\"additionalProperties\":false,\"required\":[\"Applied\"]}",
+              "SchemaHash": "9fb272ec1098970a0104514c7a21d956429e50f938dc33eb0472d257766b380d",
+              "Key": "gh_set_parameter_value@1.0.0"
+            },
+            {
+              "Name": "gh_update_component",
+              "Version": "1.0.0",
+              "Scope": "GhDocument",
+              "Mutability": "Mutating",
+              "ParameterSchema": "{\"type\":\"object\",\"properties\":{\"Enabled\":{\"type\":\"boolean\"},\"InstanceId\":{\"type\":\"string\"},\"NickName\":{\"type\":\"string\"},\"PivotX\":{\"type\":\"number\"},\"PivotY\":{\"type\":\"number\"}},\"additionalProperties\":false,\"required\":[\"InstanceId\"]}",
+              "ResultSchema": "{\"type\":\"object\",\"properties\":{\"Updated\":{\"type\":\"boolean\"}},\"additionalProperties\":false,\"required\":[\"Updated\"]}",
+              "SchemaHash": "3d06a62a9344910707daeede89c9192d2a0b3daea035cbeb883bbde582876f7a",
+              "Key": "gh_update_component@1.0.0"
+            }
+          ],
+          "CatalogHash": "cbbd6c2fd676057a47ab177ce7ade2761cbda3ae459f0deb024a926cf15c4349",
+          "Count": 77
+        },
+        "Warnings": [],
+        "Effects": null,
+        "UndoInfo": null,
+        "Grounding": {
+          "Target": "",
+          "Selection": null,
+          "ActiveView": "Perspective",
+          "DocumentObjectCount": 0,
+          "CanvasSummary": null,
+          "Summary": "0 objects",
+          "Warnings": []
+        },
+        "Summary": "describe_capabilities@1.0.0",
+        "ResultType": "null",
+        "ResultText": "",
+        "WindowShown": false,
+        "TargetHandle": "aimo:rhino/h=91fb3f37/d=e8bf8210/t=-/s=195e78d8",
+        "TargetInfo": {
+          "RhinoDocumentId": "e8bf8210-095f-42b7-ba8e-85919d2a5feb",
+          "DocumentId": "00000000-0000-0000-0000-000000000000",
+          "InstanceId": "00000000-0000-0000-0000-000000000000",
+          "TargetGeneration": 1,
+          "DocumentName": "",
+          "DocumentPath": "",
+          "ComponentName": "",
+          "DisplayTag": ""
+        },
+        "InputRequest": null,
+        "Timings": {
+          "QueuedUtc": null,
+          "StartedUtc": null,
+          "FinishedUtc": null,
+          "CompileMs": null,
+          "RunMs": null
+        }
+      },
+      "ComposerOutput": null
+    },
+    {
+      "Name": "operation-not-found",
+      "Lane": "operation",
+      "ExpectSuccess": false,
+      "Request": {
+        "schemaVersion": "aimo.skill-run/v2",
+        "runId": "c7459360-0d26-4efc-acd2-8e72c96c3253",
+        "target": {
+          "kind": "Rhino",
+          "rhinoDocumentId": "e8bf8210-095f-42b7-ba8e-85919d2a5feb"
+        },
+        "scope": "RhinoDocument",
+        "deadlineUtc": "2026-09-06T02:11:16.668695Z",
+        "hostInstanceId": "91fb3f37-c972-4569-8e1c-20a850618e30",
+        "agentId": "golden-sample-recorder",
+        "kind": "Operation",
+        "operationName": "no_such_operation",
+        "operationVersion": "1.0.0",
+        "parameters": {}
+      },
+      "Report": {
+        "SchemaVersion": "aimo.execution/v2",
+        "RunId": "c7459360-0d26-4efc-acd2-8e72c96c3253",
+        "ConversationId": "",
+        "Status": "Failed",
+        "Success": false,
+        "CompileSucceeded": false,
+        "CompileDiagnostics": [],
+        "CompilationPhase": "None",
+        "ErrorCode": "OperationNotFound",
+        "ErrorDetail": "No operation named 'no_such_operation'.",
+        "Prints": [],
+        "Payload": null,
+        "Warnings": [],
+        "Effects": null,
+        "UndoInfo": null,
+        "Grounding": null,
+        "Summary": "",
+        "ResultType": "null",
+        "ResultText": "",
+        "WindowShown": false,
+        "TargetHandle": "aimo:rhino/h=91fb3f37/d=e8bf8210/t=-/s=67a34a3d",
+        "TargetInfo": {
+          "RhinoDocumentId": "e8bf8210-095f-42b7-ba8e-85919d2a5feb",
+          "DocumentId": "00000000-0000-0000-0000-000000000000",
+          "InstanceId": "00000000-0000-0000-0000-000000000000",
+          "TargetGeneration": 0,
+          "DocumentName": "",
+          "DocumentPath": "",
+          "ComponentName": "",
+          "DisplayTag": ""
+        },
+        "InputRequest": null,
+        "Timings": {
+          "QueuedUtc": null,
+          "StartedUtc": null,
+          "FinishedUtc": null,
+          "CompileMs": null,
+          "RunMs": null
+        }
+      },
+      "ComposerOutput": null
+    },
+    {
+      "Name": "gh-code-target-busy",
+      "Lane": "gh-code",
+      "ExpectSuccess": false,
+      "Request": {
+        "schemaVersion": "aimo.skill-run/v2",
+        "runId": "926eac31-1e3e-4e9b-b05a-e0ee8ca454f4",
+        "target": {
+          "kind": "Grasshopper",
+          "documentId": "a02226df-2a8b-4786-ba30-917bca48ca23",
+          "instanceId": "71c2869f-c248-4f95-9db9-0633706f83fd"
+        },
+        "scope": "GhComponent",
+        "deadlineUtc": "2026-09-06T02:15:46.127537Z",
+        "hostInstanceId": "91fb3f37-c972-4569-8e1c-20a850618e30",
+        "agentId": "golden-sample-recorder-intrude",
+        "kind": "GhCode",
+        "fullCode": "using AiMoCore;\nusing Rhino.Geometry;\n\npublic class Script_Instance : GHCSharpScriptInstance\n{\n    public override void SolveInstance()\n    {\n        SetItem<int>(\"Count\", 3);\n        Result = true;\n    }\n}\n"
+      },
+      "Report": {
+        "SchemaVersion": "aimo.execution/v2",
+        "RunId": "926eac31-1e3e-4e9b-b05a-e0ee8ca454f4",
+        "ConversationId": "",
+        "Status": "Failed",
+        "Success": false,
+        "CompileSucceeded": true,
+        "CompileDiagnostics": [],
+        "CompilationPhase": "None",
+        "ErrorCode": "TargetAiMoGHBusy",
+        "ErrorDetail": "Target [71] AiMoGH is leased by another run.",
+        "Prints": [],
+        "Payload": null,
+        "Warnings": [],
+        "Effects": null,
+        "UndoInfo": null,
+        "Grounding": null,
+        "Summary": "",
+        "ResultType": "null",
+        "ResultText": "",
+        "WindowShown": false,
+        "TargetHandle": "aimo:gh/h=91fb3f37/d=a02226df/t=71c2869f/s=6e4e2efa",
+        "TargetInfo": {
+          "RhinoDocumentId": "e8bf8210-095f-42b7-ba8e-85919d2a5feb",
+          "DocumentId": "a02226df-2a8b-4786-ba30-917bca48ca23",
+          "InstanceId": "71c2869f-c248-4f95-9db9-0633706f83fd",
+          "TargetGeneration": 0,
+          "DocumentName": "unnamed",
+          "DocumentPath": "",
+          "ComponentName": "[71] AiMoGH",
+          "DisplayTag": "[71] AiMoGH"
+        },
+        "InputRequest": null,
+        "Timings": {
+          "QueuedUtc": null,
+          "StartedUtc": null,
+          "FinishedUtc": null,
+          "CompileMs": 209.2313,
+          "RunMs": 0.669
+        }
+      },
+      "ComposerOutput": null
+    },
+    {
+      "Name": "gh-code-target-changed",
+      "Lane": "gh-code",
+      "ExpectSuccess": false,
+      "Request": {
+        "schemaVersion": "aimo.skill-run/v2",
+        "runId": "45070ed8-5eeb-4ddc-98c1-c8a3a693bebb",
+        "target": {
+          "kind": "Grasshopper"
+        },
+        "scope": "GhComponent",
+        "deadlineUtc": "2026-09-06T02:17:55.985122Z",
+        "targetRef": "aimo:gh/h=91fb3f37/d=a02226df/t=deadbeef/s=13669b3c",
+        "agentId": "golden-sample-recorder-tc",
+        "kind": "GhCode",
+        "fullCode": "using AiMoCore;\nusing Rhino.Geometry;\n\npublic class Script_Instance : GHCSharpScriptInstance\n{\n    public override void SolveInstance()\n    {\n        SetItem<int>(\"Count\", 3);\n        Result = true;\n    }\n}\n",
+        "hostInstanceId": "91fb3f37-c972-4569-8e1c-20a850618e30"
+      },
+      "Report": {
+        "SchemaVersion": "aimo.execution/v2",
+        "RunId": "45070ed8-5eeb-4ddc-98c1-c8a3a693bebb",
+        "ConversationId": "",
+        "Status": "Failed",
+        "Success": false,
+        "CompileSucceeded": false,
+        "CompileDiagnostics": [],
+        "CompilationPhase": "None",
+        "ErrorCode": "TargetChanged",
+        "ErrorDetail": "Handle component 'deadbeef' no longer matches the live target's '71c2869f'.",
+        "Prints": [],
+        "Payload": null,
+        "Warnings": [],
+        "Effects": null,
+        "UndoInfo": null,
+        "Grounding": null,
+        "Summary": "",
+        "ResultType": "null",
+        "ResultText": "",
+        "WindowShown": false,
+        "TargetHandle": "aimo:gh/h=91fb3f37/d=a02226df/t=deadbeef/s=13669b3c",
+        "TargetInfo": null,
+        "InputRequest": null,
+        "Timings": {
+          "QueuedUtc": null,
+          "StartedUtc": null,
+          "FinishedUtc": null,
+          "CompileMs": null,
+          "RunMs": null
+        }
+      },
+      "ComposerOutput": null
+    },
+    {
+      "Name": "composer-scaffold-success",
+      "Lane": "composer-scaffold",
+      "ExpectSuccess": true,
+      "Request": null,
+      "Report": null,
+      "ComposerOutput": {
+        "Ok": true,
+        "DisplayLabel": "Golden Sample",
+        "OutputPath": "",
+        "Code": "using AiMoCore;\nusing Grasshopper;\nusing Grasshopper.Kernel;\nusing System;\nusing System.Collections.Generic;\nusing System.Globalization;\nusing System.Linq;\nusing System.Text;\n\npublic class Script_Instance : GHCSharpScriptInstance\n{\n    // Generated by aimo-gh-composer.\n    public override void SolveInstance()\n    {\n        const string WidthParam = \"Width\";\n        const string CountParam = \"Count\";\n\n        bool hasWidth = GetItem<double>(WidthParam, out double width);\n\n        SetItem<int>(CountParam, 3);\n        Result = true;\n    }\n}\n",
+        "Report": null,
+        "WireApplyReport": null,
+        "Target": null
+      }
+    },
+    {
+      "Name": "composer-scaffold-invalid-spec",
+      "Lane": "composer-scaffold",
+      "ExpectSuccess": false,
+      "Request": null,
+      "Report": null,
+      "ComposerOutput": {
+        "ok": false,
+        "errorCode": "InvalidRequest",
+        "errorDetail": "Ports 'foo-bar' and 'foo bar' both generate the identifier 'FooBar'."
+      }
+    },
+    {
+      "Name": "composer-apply-success",
+      "Lane": "composer-apply",
+      "ExpectSuccess": true,
+      "Request": null,
+      "Report": null,
+      "ComposerOutput": {
+        "Ok": true,
+        "DisplayLabel": "Golden Sample",
+        "OutputPath": "",
+        "Code": "using AiMoCore;\nusing Grasshopper;\nusing Grasshopper.Kernel;\nusing System;\nusing System.Collections.Generic;\nusing System.Globalization;\nusing System.Linq;\nusing System.Text;\n\npublic class Script_Instance : GHCSharpScriptInstance\n{\n    // Generated by aimo-gh-composer.\n    public override void SolveInstance()\n    {\n        const string WidthParam = \"Width\";\n        const string CountParam = \"Count\";\n\n        bool hasWidth = GetItem<double>(WidthParam, out double width);\n\n        SetItem<int>(CountParam, 3);\n        Result = true;\n    }\n}\n",
+        "Report": {
+          "SchemaVersion": "aimo.execution/v2",
+          "RunId": "3d821e26-0105-42f0-b62d-c7c0dd91501a",
+          "ConversationId": "",
+          "Status": "Succeeded",
+          "Success": true,
+          "CompileSucceeded": true,
+          "CompileDiagnostics": [],
+          "CompilationPhase": "None",
+          "ErrorCode": "",
+          "ErrorDetail": "",
+          "Prints": [],
+          "Payload": null,
+          "Warnings": [],
+          "Effects": null,
+          "UndoInfo": {
+            "RunId": "3d821e26-0105-42f0-b62d-c7c0dd91501a",
+            "Complete": false,
+            "Label": "Grasshopper solution"
+          },
+          "Grounding": null,
+          "Summary": "",
+          "ResultType": "bool",
+          "ResultText": "true",
+          "WindowShown": false,
+          "TargetHandle": "aimo:gh/h=9e6ad055/d=9a5e511a/t=90595808/s=29beeb91",
+          "TargetInfo": {
+            "RhinoDocumentId": "f7cfec5d-10d6-42d1-b5ab-51f3a17a6bcf",
+            "DocumentId": "9a5e511a-f0b8-4d3c-b8cc-035353655a57",
+            "InstanceId": "90595808-a7fa-4244-9773-e135bc3204a9",
+            "TargetGeneration": 0,
+            "DocumentName": "unnamed",
+            "DocumentPath": "",
+            "ComponentName": "[90] AiMoGH",
+            "DisplayTag": "[90] AiMoGH"
+          },
+          "InputRequest": null,
+          "Timings": {
+            "QueuedUtc": null,
+            "StartedUtc": null,
+            "FinishedUtc": null,
+            "CompileMs": 629.2695,
+            "RunMs": 5.0236
+          }
+        },
+        "WireApplyReport": null,
+        "Target": {
+          "RhinoDocumentId": "f7cfec5d-10d6-42d1-b5ab-51f3a17a6bcf",
+          "DocumentId": "9a5e511a-f0b8-4d3c-b8cc-035353655a57",
+          "InstanceId": "90595808-a7fa-4244-9773-e135bc3204a9",
+          "TargetGeneration": 0,
+          "DocumentName": "unnamed",
+          "DocumentPath": "",
+          "ComponentName": "[90] AiMoGH",
+          "DisplayTag": "[90] AiMoGH"
+        }
+      }
+    },
+    {
+      "Name": "composer-apply-empty-body",
+      "Lane": "composer-apply",
+      "ExpectSuccess": false,
+      "Request": null,
+      "Report": null,
+      "ComposerOutput": {
+        "ok": false,
+        "errorCode": "InvalidRequest",
+        "errorDetail": "component.body must contain at least one statement for apply."
+      }
+    }
+  ]
+}

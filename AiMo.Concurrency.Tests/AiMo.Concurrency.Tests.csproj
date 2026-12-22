@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- nullable 关闭以匹配 net48 插件工程的编译上下文(这些原语文件同时被 AiMo.Rhino/AiMo.Grasshopper 编译) -->
+    <Nullable>disable</Nullable>
+
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.0" />
+    <PackageReference Include="CsCheck" Version="4.7.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="xunit" Version="2.5.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AiMo.Common\AiMo.Common.csproj" />
+    <ProjectReference Include="..\AiMo.Host.Runtime\AiMo.Host.Runtime.csproj" />
+  </ItemGroup>
+
+  <!-- Link 块C 的纯并发原语(不依赖 RhinoCommon/GH),在本机 net8 隔离测试其并发不变量 -->
+  <ItemGroup>
+    <Compile Include="..\AiMo.Grasshopper\Connector\GhRunContext.cs" Link="Linked\GhRunContext.cs" />
+    <Compile Include="..\AiMo.Rhino\Pipeline\RhinoExecutionQueue.cs" Link="Linked\RhinoExecutionQueue.cs" />
+    <Compile Include="..\AiMo.Rhino\Pipeline\RhinoDocumentResolver.cs" Link="Linked\RhinoDocumentResolver.cs" />
+    <Compile Include="..\AiMo.Rhino\Pipeline\RunCommandArming.cs" Link="Linked\RunCommandArming.cs" />
+    <Compile Include="..\AiMo.Rhino\Pipeline\CommandCallbackPolicy.cs" Link="Linked\CommandCallbackPolicy.cs" />
+    <Compile Include="..\AiMo.Rhino\Pipeline\DisposableSlot.cs" Link="Linked\DisposableSlot.cs" />
+    <Compile Include="..\AiMo.Rhino\Pipeline\RunUndoScope.cs" Link="Linked\RunUndoScope.cs" />
+    <Compile Include="..\AiMo.Rhino\Pipeline\RunEffectWindow.cs" Link="Linked\RunEffectWindow.cs" />
+  </ItemGroup>
+
+
+  <!--
+    仓库布局的唯一来源。四个测试工程共享同一份 —— 工程改名时只改 RepoLayout 的映射表,
+    而不是让十几个源码扫描型守卫同时变红。
+  -->
+  <ItemGroup>
+    <Compile Include="..\TestSupport\RepoLayout.cs" Link="Support\RepoLayout.cs" />
+  </ItemGroup>
+
+</Project>

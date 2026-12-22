@@ -1,0 +1,123 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net48;net8.0-windows</TargetFrameworks>
+    <!-- 不设则 net48 目标会被 SDK 默认降到 C# 7.3，全仓的可空引用类型标注当场 CS8370 ×34。 -->
+    <LangVersion>latest</LangVersion>
+    <Version>1.0</Version>
+    <Title>AiMo</Title>
+    <Description>AiMo3D C# Compiler</Description>
+    <TargetExt>.rhp</TargetExt>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Company>ShenZhen ZhaiZhai Tech Co.,Ltd</Company>
+    <Product>AiMo3D</Product>
+    <Copyright>ZhaiZhai Tech All Rights Reserved</Copyright>
+    <PackageProjectUrl>https://github.com/Overbaker/PiAiMo</PackageProjectUrl>
+    <PackageIcon>Logo128.png</PackageIcon>
+    <!-- 程序集名 = 产物名 = AiMo.Rhino.rhp（M5）。
+         与**品牌**区分：<Product>/<Description>/PlugInDescription 里的 AiMo3D 是产品名，不随之改。 -->
+    <AssemblyName>AiMo.Rhino</AssemblyName>
+    <RootNamespace>AiMo.Rhino</RootNamespace>
+    <ProduceReferenceAssembly>False</ProduceReferenceAssembly>
+    <PackageOutputPath>$(OutputPath)</PackageOutputPath>
+    <!-- 用 MSBuildThisFileDirectory 而不是 $(SolutionDir)：后者只在经 .sln 构建时有定义，
+         单独构建本工程时解析成**项目目录**，产物落到 AiMo.Rhino\AiMoOutput\ 而没人去那儿找，
+         **且构建照样报 0 错误**。2026-08-30 交叉构建 Windows apphost 时又踩了一次。 -->
+    <!-- 双产物目录:两个 TFM 必须分开落盘。共用一个目录 + AppendTargetFrameworkToOutputPath=false
+         时,MSBuild 会把两个 TFM 的同名产物写到同一路径 —— **构建成功、零警告、产物只剩一份**,
+         谁最后写完谁赢且顺序不保证(2026-08-30 用最小工程复现过)。受害的不只 .rhp/.gha,
+         还有随之复制过去的四个已双目标的纯层 DLL 与 AiMo.Core.dll。
+         目录名写死 net48/net8 而不是靠 AppendTargetFrameworkToOutputPath —— 后者会给出
+         `net8.0-windows`,与 design §2 约定的名字不符。 -->
+    <OutputPath Condition="'$(TargetFramework)' == 'net48'">$(MSBuildThisFileDirectory)..\AiMoOutput\net48\</OutputPath>
+    <OutputPath Condition="'$(TargetFramework)' == 'net8.0-windows'">$(MSBuildThisFileDirectory)..\AiMoOutput\net8\</OutputPath>
+    <!-- 🔴 `AppendTargetFrameworkToOutputPath=false` **同时也去掉了中间目录的 TFM 层**,
+         于是两个 TFM 共用 obj\$(Configuration)\ —— net48 会读到 net8 生成的 AssemblyInfo.cs
+         并以 CS0234(TargetPlatformAttribute 不存在)炸掉，反之亦然。
+         症状与产物冲突同类:顺序相关、清过 obj 就消失，因此极易被"再构建一次就好了"掩盖。
+         这里把中间目录显式按 TFM 分开;最终产物目录仍由上面的 OutputPath 条件决定。 -->
+    <IntermediateOutputPath>obj\$(Configuration)\$(TargetFramework)\</IntermediateOutputPath>
+    <!-- deps.json 是 .NETCoreApp 的概念。net48 分支带上它只会向装载逻辑错误表达依赖。 -->
+    <GenerateDependencyFile Condition="'$(TargetFramework)' == 'net48'">false</GenerateDependencyFile>
+	<!-- 禁止添加目标框架名称到输出路径 -->
+	<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+	<!-- 禁止添加运行时标识符到输出路径 -->
+	<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <!-- net48 参考程序集：让多目标构建不必挑平台（与四个纯层一致）。 -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Logo128.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\.editorconfig" Link=".editorconfig" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- 钉死版本：浮动版本会拉到比安装的 Rhino 更新的 SDK，
+         插件于是引用了宿主提供不了的 RhinoCommon 版本（CS1705，2026-07-26 e2e 实测）。
+         按“构建对最低支持的 Rhino 8”的惯例钉到 8.0 GA，任何 8.x 宿主均可加载。 -->
+    <PackageReference Include="RhinoCommon" Version="8.0.23304.9001" IncludeAssets="compile;build" Condition="'$(TargetFramework)' == 'net8.0-windows'" />
+    <!-- net48 目标构建对 Rhino 7；7.38 是 windows-test-host 上装的那个 SR，也是本机缓存里的版本。 -->
+    <PackageReference Include="RhinoCommon" Version="7.38.24338.17001" IncludeAssets="compile;build" Condition="'$(TargetFramework)' == 'net48'" />
+    <PackageReference Include="System.Resources.Extensions" Version="8.0.0" />
+    <!-- 只有 net8 需要:带 ACL 的管道创建在 CoreCLR 上只能走 NamedPipeServerStreamAcl。
+         net48 的 System.Core 原生就带吃 PipeSecurity 的构造器,而这个包**虽有 net461 资产、
+         里面却没有** NamedPipeServerStreamAcl(实测 ref/net461 中该类型出现 0 次)。
+         在 net48 上留着它 = 白拉一个纯类型转发的程序集。见 AiMo.Core/Pipeline/ControlPipeServerBase.cs。 -->
+    <PackageReference Include="System.IO.Pipes.AccessControl" Version="5.0.0" Condition="'$(TargetFramework)' == 'net8.0-windows'" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\Aimo.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AiMo.Common\AiMo.Common.csproj" />
+    <ProjectReference Include="..\AiMo.Operations\AiMo.Operations.csproj" />
+    <ProjectReference Include="..\AiMo.Host.Runtime\AiMo.Host.Runtime.csproj" />
+    <ProjectReference Include="..\AiMo.Core\AiMo.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="Logo128.png">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
+  <PropertyGroup Condition="$(Configuration) == 'Debug' AND $([MSBuild]::IsOSPlatform(Windows))">
+    <StartProgram>C:\Program Files\Rhino 8\System\Rhino.exe</StartProgram>
+    <StartAction>Program</StartAction>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
+  <!--
+    这段是 Windows cmd 专用语法(%date:~0,4% 之类),在 Linux 上 sh 直接语法错,
+    于是**编译根本没开始** —— 插件的任何编译期验证都被迫上 Windows 才能做。
+    Version.cs 已入库,Release 时由这一步刷新时间戳;非 Windows 上跳过它,
+    用仓里那份即可。Windows 行为一字未变。
+  -->
+  <!-- 只在一个 TFM 上跑:多目标的内层构建默认并行,两个 TFM 各写一次 $(ProjectDir)Version.cs
+       而另一个 TFM 的编译器可能正在读它 —— 症状是 Windows Release 上间歇性失败。
+       Version.cs 已入库,刷一次时间戳就够。 -->
+  <Target Name="PreBuild" BeforeTargets="PreBuildEvent" Condition="'$(OS)' == 'Windows_NT' AND '$(TargetFramework)' == 'net8.0-windows'">
+    <Exec Command="set time=%25date:~0,4%25.%25date:~5,2%25.%25date:~8,2%25.%25time:~0,2%25%25time:~3,2%25&#xD;&#xA;If $(ConfigurationName) == Release echo namespace $(RootNamespace) { internal class Version { internal const string version = &quot;%25time: =0%25&quot;; } }&gt; $(ProjectDir)Version.cs" />
+  </Target>
+</Project>

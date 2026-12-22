@@ -1,0 +1,11 @@
+{
+  "writeWindowUtc": [
+    "2026-10-21T16:01:33.315Z",
+    "2026-10-21T16:01:34.749Z"
+  ],
+  "source": "release-owner report of concurrent durable-host rebuild",
+  "reportedModelsJsMtimeUtc": "2026-10-21T16:01:34.543Z",
+  "affectedRound": 3,
+  "moduleLoadEvidence": "Runner awaits import of durable-host/index.js before report.startedAt; index statically reexports buildModels; every trial uses the same imported host.buildModels. This bounds that static module load before 16:00:56.309Z but does not capture a full immutable dependency graph.",
+  "qualificationAccepted": false
+}

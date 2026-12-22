@@ -1,0 +1,5167 @@
+{
+  "schemaVersion": "aimo/fixtures/v1",
+  "valid": [
+    {
+      "name": "H1-google-login-start",
+      "schema": "GoogleLoginStart",
+      "value": {
+        "returnTo": "/"
+      },
+      "description": "Only application-controlled return paths are admitted by the service."
+    },
+    {
+      "name": "H4-browser-device-login",
+      "schema": "ConnectorLoginStart",
+      "value": {
+        "deviceIdentity": "12d5c0a1-3c8b-49f9-8d50-f9846974cf00",
+        "connectorInstanceId": "22d5c0a1-3c8b-49f9-8d50-f9846974cf00",
+        "connectorVersion": "0.1.0",
+        "displayName": "Designer PC",
+        "redirectUri": "http://127.0.0.1:45678/aimo/callback",
+        "state": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "codeChallenge": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "codeChallengeMethod": "S256"
+      },
+      "description": "Device login binds loopback callback and a PKCE challenge."
+    },
+    {
+      "name": "H4-approve-account-device",
+      "schema": "DeviceAuthorizationDecision",
+      "value": {
+        "decision": "approve"
+      },
+      "description": "The authenticated browser approves account ownership without selecting a project."
+    },
+    {
+      "name": "project-with-preview-artifact",
+      "schema": "Project",
+      "value": {
+        "projectId": "32d5c0a1-3c8b-49f9-8d50-f9846974cf00",
+        "name": "Riverside Tower",
+        "defaultBoardId": "42d5c0a1-3c8b-49f9-8d50-f9846974cf00",
+        "createdAt": "2026-09-20T08:00:00.000Z",
+        "updatedAt": "2026-09-24T08:00:00.000Z",
+        "previewArtifactRef": {
+          "artifactId": "52d5c0a1-3c8b-49f9-8d50-f9846974cf00",
+          "version": 1
+        }
+      },
+      "description": "Project listing may project a thumbnail pointer; clients fetch it through a preview download ticket and fall back when it is absent."
+    },
+    {
+      "name": "H4-deny-device",
+      "schema": "DeviceAuthorizationDecision",
+      "value": {
+        "decision": "deny"
+      },
+      "description": "Denial has no project binding."
+    },
+    {
+      "name": "H1-run-intent",
+      "schema": "RunIntent",
+      "value": {
+        "clientRequestId": "client.one",
+        "intent": "Inspect available targets",
+        "boardId": "board.one",
+        "expectedBoardRevision": 0,
+        "inputArtifactRefs": [],
+        "selectionRefs": [],
+        "annotations": []
+      },
+      "description": "Frozen browser intent, no authority fields."
+    },
+    {
+      "name": "H1-accepted-not-executed",
+      "schema": "RunReceipt",
+      "value": {
+        "runId": "run.one",
+        "conversationId": "conversation.one",
+        "phase": "accepted",
+        "outcome": null,
+        "acceptedAt": "2026-09-05T12:00:00.000Z",
+        "revision": 1,
+        "eventCursor": 1
+      },
+      "description": "Acceptance only, outcome null."
+    },
+    {
+      "name": "H1-conversation-snapshot",
+      "schema": "Conversation",
+      "value": {
+        "conversationId": "conversation.one",
+        "projectId": "project.one",
+        "title": "First design",
+        "createdAt": "2026-09-05T12:00:00.000Z",
+        "updatedAt": "2026-09-05T12:00:00.000Z",
+        "messages": [],
+        "currentRun": {
+          "runId": "run.one",
+          "conversationId": "conversation.one",
+          "phase": "accepted",
+          "outcome": null,
+          "acceptedAt": "2026-09-05T12:00:00.000Z",
+          "revision": 1,
+          "eventCursor": 1,
+          "frozenInput": {
+            "clientRequestId": "client.one",
+            "intent": "Inspect available targets",
+            "boardId": "board.one",
+            "expectedBoardRevision": 0,
+            "inputArtifactRefs": [],
+            "selectionRefs": [],
+            "annotations": []
+          },
+          "frozenInputRefs": [],
+          "executionSummaries": [
+            {
+              "executionId": "execution.one",
+              "revision": 1,
+              "dispatchState": "pending",
+              "cancelState": "none",
+              "outcome": "unknown",
+              "resultCompleteness": "pending",
+              "targetObservation": {
+                "state": "unknown",
+                "observedAt": null
+              },
+              "artifactRefs": []
+            }
+          ],
+          "artifactRefs": [],
+          "cancelSummary": {
+            "requested": false,
+            "modelStopped": false,
+            "executions": []
+          }
+        },
+        "eventCursor": 1
+      },
+      "description": "Consistent snapshot carries current run and cursor."
+    },
+    {
+      "name": "H2-session-context",
+      "schema": "SessionRunContext",
+      "value": {
+        "conversationId": "conversation.one",
+        "runId": "run.one",
+        "agentId": "agent.one",
+        "frozenInput": {
+          "clientRequestId": "client.one",
+          "intent": "Inspect available targets",
+          "boardId": "board.one",
+          "expectedBoardRevision": 0,
+          "inputArtifactRefs": [],
+          "selectionRefs": [],
+          "annotations": []
+        },
+        "skillBundleRef": {
+          "bundleId": "aimo",
+          "version": "1.0.0",
+          "contentHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "authorizedArtifactRefs": []
+      },
+      "description": "Pi callbacks retain authority in closure."
+    },
+    {
+      "name": "H3-managed-skill",
+      "schema": "SkillBundle",
+      "value": {
+        "bundleId": "aimo",
+        "version": "1.0.0",
+        "contentHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "source": "repository:skills/aimo",
+        "trustRef": "trust.aimo",
+        "skills": [
+          {
+            "name": "aimo",
+            "description": "AiMo design tools",
+            "relativePath": "aimo/SKILL.md",
+            "relatedTo": [],
+            "runtimeNeeds": [
+              "host"
+            ]
+          }
+        ]
+      },
+      "description": "Managed skills declare runtime needs."
+    },
+    {
+      "name": "H4-pre-epoch-hello",
+      "schema": "ConnectorHello",
+      "value": {
+        "schemaVersion": "aimo/handshake/v1",
+        "kind": "hello",
+        "deviceId": "device.one",
+        "connectorVersion": "0.1.0",
+        "supportedVersions": [
+          "aimo/v1"
+        ],
+        "capabilities": {
+          "maxConcurrentExecutions": 16,
+          "supportsArtifacts": true,
+          "supportsCancel": true,
+          "supportsHostContinuation": false
+        },
+        "unsettledExecutions": [
+          {
+            "executionId": "execution.one",
+            "revision": 1,
+            "dispatchState": "pending",
+            "cancelState": "none",
+            "outcome": "unknown",
+            "resultCompleteness": "pending",
+            "targetObservation": {
+              "state": "unknown",
+              "observedAt": null
+            },
+            "artifactRefs": []
+          }
+        ],
+        "connectorInstanceId": "connector.one"
+      },
+      "description": "Hello never requires an epoch that has not been assigned."
+    },
+    {
+      "name": "H4-pre-epoch-welcome",
+      "schema": "ConnectorWelcome",
+      "value": {
+        "schemaVersion": "aimo/handshake/v1",
+        "kind": "welcome",
+        "deviceId": "device.one",
+        "protocolVersion": "aimo/v1",
+        "connectionEpoch": "epoch.one",
+        "heartbeatIntervalMs": 10000,
+        "maxMessageBytes": 4194304,
+        "serverTime": "2026-09-05T12:00:00.000Z"
+      },
+      "description": "Cloud chooses protocol and epoch."
+    },
+    {
+      "name": "H4-execution-submit",
+      "schema": "ExecutionSubmit",
+      "value": {
+        "executionId": "execution.one",
+        "runId": "run.one",
+        "conversationId": "conversation.one",
+        "agentId": "agent.one",
+        "requestDigest": "sha256:8b476dff88805ef667696d2dc728afb5af68da47f691971374eb8ee7a88f416c",
+        "deadlineUtc": "2026-09-05T12:05:00.000Z",
+        "target": {
+          "kind": "router_local",
+          "deviceId": "device.one"
+        },
+        "operationOrCode": {
+          "kind": "operation",
+          "name": "router_status",
+          "version": "1.0.0",
+          "parameters": {}
+        },
+        "inputBindings": [],
+        "projectId": "project.one"
+      },
+      "description": "Digest vector populated after canonical hashing."
+    },
+    {
+      "name": "H4-received-not-dispatched",
+      "schema": "DeviceEnvelope",
+      "value": {
+        "schemaVersion": "aimo/v1",
+        "commandId": "command.one",
+        "connectionEpoch": "epoch.one",
+        "kind": "execution.received",
+        "sentAt": "2026-09-05T12:00:00.000Z",
+        "payload": {
+          "executionId": "execution.one",
+          "requestDigest": "sha256:6cd38979ee4cda30bb2a7b49cc8d7a018db356332c73c665e41adf40f860f4bb",
+          "revision": 1,
+          "receivedAt": "2026-09-05T12:00:00.000Z",
+          "dispatchState": "pending"
+        }
+      },
+      "description": "Durable receipt is not host success."
+    },
+    {
+      "name": "H4-cancel-ack-host-unknown",
+      "schema": "DeviceEnvelope",
+      "value": {
+        "schemaVersion": "aimo/v1",
+        "commandId": "command.one",
+        "connectionEpoch": "epoch.one",
+        "kind": "execution.cancelAck",
+        "sentAt": "2026-09-05T12:00:00.000Z",
+        "payload": {
+          "executionId": "execution.one",
+          "cancelState": "acknowledged",
+          "disposition": "accepted",
+          "revision": 2
+        }
+      },
+      "description": "Cancellation acceptance does not claim host termination."
+    },
+    {
+      "name": "H4-raw-result-sanitized",
+      "schema": "DeviceEnvelope",
+      "value": {
+        "schemaVersion": "aimo/v1",
+        "commandId": "command.one",
+        "connectionEpoch": "epoch.one",
+        "kind": "execution.result",
+        "sentAt": "2026-09-05T12:00:00.000Z",
+        "payload": {
+          "snapshot": {
+            "executionId": "execution.one",
+            "revision": 1,
+            "dispatchState": "terminal",
+            "cancelState": "none",
+            "outcome": "succeeded",
+            "resultCompleteness": "complete",
+            "targetObservation": {
+              "state": "unknown",
+              "observedAt": null
+            },
+            "artifactRefs": []
+          },
+          "report": {
+            "success": true,
+            "status": "succeeded",
+            "code": "",
+            "summary": "Available targets inspected.",
+            "compilation": {
+              "phase": "None",
+              "succeeded": false,
+              "diagnostics": []
+            },
+            "effects": null,
+            "target": null,
+            "warnings": []
+          },
+          "sourceEvidence": "router_response"
+        }
+      },
+      "description": "Public result retains explicit safe report fields."
+    },
+    {
+      "name": "H5-router-local-no-host",
+      "schema": "ExecutionResult",
+      "value": {
+        "snapshot": {
+          "executionId": "execution.one",
+          "revision": 1,
+          "dispatchState": "terminal",
+          "cancelState": "none",
+          "outcome": "succeeded",
+          "resultCompleteness": "complete",
+          "targetObservation": {
+            "state": "unknown",
+            "observedAt": null
+          },
+          "artifactRefs": []
+        },
+        "report": {
+          "success": true,
+          "status": "succeeded",
+          "code": "",
+          "summary": "Available targets inspected.",
+          "compilation": {
+            "phase": "None",
+            "succeeded": false,
+            "diagnostics": []
+          },
+          "effects": null,
+          "target": null,
+          "warnings": []
+        },
+        "sourceEvidence": "router_response"
+      },
+      "description": "Router-local report legitimately has no host target."
+    },
+    {
+      "name": "H5-explicit-selector",
+      "schema": "TargetAddress",
+      "value": {
+        "kind": "host_selector",
+        "deviceId": "device.one",
+        "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+        "targetKind": "Grasshopper",
+        "scope": "GhComponent",
+        "documentId": "22222222-2222-4222-8222-222222222222",
+        "componentId": "33333333-3333-4333-8333-333333333333"
+      },
+      "description": "Document and component identity are explicit UUIDs."
+    },
+    {
+      "name": "H5-host-handle",
+      "schema": "TargetAddress",
+      "value": {
+        "kind": "host_handle",
+        "deviceId": "device.one",
+        "opaqueHandle": "gh:h=11111111111141118111111111111111;d=22222222222242228222222222222222;c=33333333333343338333333333333333;s=session-one",
+        "metadata": {
+          "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+          "targetKind": "Grasshopper",
+          "scope": "GhComponent",
+          "documentId": "22222222-2222-4222-8222-222222222222",
+          "componentId": "33333333-3333-4333-8333-333333333333"
+        }
+      },
+      "description": "Observed opaque handle carries verified selector metadata."
+    },
+    {
+      "name": "H6-uploaded-reference",
+      "schema": "Artifact",
+      "value": {
+        "artifactId": "artifact.reference",
+        "version": 1,
+        "projectId": "project.one",
+        "name": "reference.png",
+        "origin": "uploaded",
+        "mediaType": "image/png",
+        "kind": "image",
+        "size": 3,
+        "contentHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "availability": "available",
+        "previewRefs": [],
+        "uploadedBy": "principal.one",
+        "parentRefs": [],
+        "createdAt": "2026-09-05T12:00:00.000Z"
+      },
+      "description": "Uploaded origin requires uploader but no generated run."
+    },
+    {
+      "name": "H6-artifact-upload",
+      "schema": "UploadRequest",
+      "value": {
+        "name": "reference.png",
+        "mediaType": "image/png",
+        "size": 3,
+        "purpose": "reference",
+        "kind": "image",
+        "parentRefs": []
+      },
+      "description": "Reference upload does not invent source execution."
+    },
+    {
+      "name": "H7-event-replay",
+      "schema": "ProductEvent",
+      "value": {
+        "schemaVersion": "aimo/events/v1",
+        "eventId": "event.one",
+        "conversationId": "conversation.one",
+        "runId": "run.one",
+        "sequence": 1,
+        "type": "run.accepted",
+        "occurredAt": "2026-09-05T12:00:00.000Z",
+        "payload": {
+          "runId": "run.one",
+          "conversationId": "conversation.one",
+          "phase": "accepted",
+          "outcome": null,
+          "acceptedAt": "2026-09-05T12:00:00.000Z",
+          "revision": 1,
+          "eventCursor": 1
+        }
+      },
+      "description": "Persisted sequence and eventId deduplicate replay."
+    },
+    {
+      "name": "H5-compose-typed-scaffold",
+      "schema": "ComposeCall",
+      "value": {
+        "kind": "compose",
+        "action": "ComponentScaffold",
+        "spec": {
+          "displayLabel": "AiMo panel",
+          "summary": "Controlled panel controller",
+          "inputs": [
+            {
+              "name": "size",
+              "type": "double",
+              "access": "Item"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "result",
+              "type": "double",
+              "access": "Item"
+            }
+          ]
+        }
+      },
+      "description": "Matches ComponentSpec.cs canonical field names and port shapes."
+    },
+    {
+      "name": "W8-intent-link-confirmed",
+      "schema": "DesignGraphRelationUpdate",
+      "value": {
+        "kind": "references",
+        "sourceResourceId": "res-a",
+        "targetResourceId": "res-b",
+        "purpose": "reference",
+        "note": "only the vertical rhythm",
+        "provenance": "user",
+        "sourceVersion": "artifact:photo-1@1"
+      },
+      "description": "A confirmed intent link binds the versions the user saw."
+    },
+    {
+      "name": "W8-device-file-resource",
+      "schema": "DesignResourceCreate",
+      "value": {
+        "kind": "file",
+        "title": "Site.3dm",
+        "location": {
+          "deviceId": "device-1",
+          "path": "D:\\Projects\\Site.3dm"
+        },
+        "observedVersion": {
+          "size": 1024,
+          "mtime": "2026-09-23T08:00:00Z",
+          "sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "description": "A file resource references a saved device path with its observed version."
+    },
+    {
+      "name": "W8-relation-context",
+      "schema": "DesignRelationContext",
+      "value": {
+        "schemaVersion": "aimo/relation-context/v1",
+        "inputResourceIds": [
+          "res-a"
+        ],
+        "links": [
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          }
+        ],
+        "totalLinks": 1,
+        "truncated": false
+      },
+      "description": "Server-frozen relation context; neighbours contribute metadata only."
+    },
+    {
+      "name": "F1-workflow-run-controls",
+      "schema": "DesignWorkflowRunControls",
+      "value": {
+        "workflowRunId": "run-wf-1",
+        "runPhase": "cancelling",
+        "runOutcome": null,
+        "scheduling": {
+          "order": "sequential",
+          "workPackageId": "run-wf-1",
+          "activeInstancePath": [
+            "n2"
+          ],
+          "delegation": "none",
+          "workerExecutionIds": [],
+          "writers": [
+            {
+              "target": {
+                "kind": "router_local",
+                "deviceId": "device.one"
+              },
+              "instancePaths": [
+                [
+                  "n1"
+                ],
+                [
+                  "n2"
+                ]
+              ],
+              "otherActiveRuns": [
+                {
+                  "workflowRunId": "run-wf-2",
+                  "instancePaths": [
+                    [
+                      "n1"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "cancel": {
+          "state": "requested",
+          "requested": true,
+          "modelStopped": false,
+          "executions": [
+            {
+              "executionId": "exec-2",
+              "instancePath": [
+                "n2"
+              ],
+              "cancelState": "acknowledged",
+              "terminalConfirmed": false
+            }
+          ]
+        },
+        "workerUsage": {
+          "rawUsed": 1500,
+          "inputEquivalent": 1200,
+          "cost": 0.0042,
+          "priceIncomplete": false,
+          "cacheHitRatio": null,
+          "observedAt": 1790000000000
+        },
+        "nodes": [
+          {
+            "instancePath": [
+              "n1"
+            ],
+            "effects": "writes_host",
+            "stepStatus": "completed",
+            "executionIds": [
+              "exec-1"
+            ]
+          },
+          {
+            "instancePath": [
+              "n2"
+            ],
+            "effects": "writes_host",
+            "stepStatus": "running",
+            "executionIds": [
+              "exec-2"
+            ]
+          }
+        ],
+        "adoption": [
+          {
+            "areaId": "area-1",
+            "artifactRef": {
+              "artifactId": "artifact-1",
+              "version": 1
+            },
+            "instancePath": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "description": "Run controls show one active leaf, same-document writers, a requested but unconfirmed cancel and recorded worker usage."
+    },
+    {
+      "name": "TDG-link-purpose-suggestion-request",
+      "schema": "DesignRelationPurposeSuggestionRequest",
+      "value": {
+        "relationId": "rel-suggested-1",
+        "sourceResourceId": "res-a",
+        "targetResourceId": "res-b"
+      },
+      "description": "A new intent link asks the link_purpose gate for a suggestion."
+    },
+    {
+      "name": "TDG-link-purpose-suggested",
+      "schema": "DesignRelationPurposeSuggestion",
+      "value": {
+        "relation": {
+          "relationId": "rel-suggested-1",
+          "projectId": "project-1",
+          "kind": "references",
+          "sourceResourceId": "res-a",
+          "targetResourceId": "res-b",
+          "owner": "user",
+          "purpose": "reference",
+          "provenance": "decision_gate",
+          "sourceVersion": "artifact:photo-1@1",
+          "revision": 0,
+          "createdAt": "2026-09-24T08:00:00.000Z",
+          "updatedAt": "2026-09-24T08:00:00.000Z"
+        },
+        "status": "suggested",
+        "suggestion": {
+          "gate": "link_purpose",
+          "purpose": "reference",
+          "confidence": 0.93,
+          "fallback": false,
+          "suggestedAt": "2026-09-24T08:00:00.000Z"
+        }
+      },
+      "description": "A confident suggestion is stored with provenance decision_gate."
+    },
+    {
+      "name": "TDG-link-purpose-fallback",
+      "schema": "DesignRelationPurposeSuggestion",
+      "value": {
+        "relation": {
+          "relationId": "rel-suggested-1",
+          "projectId": "project-1",
+          "kind": "references",
+          "sourceResourceId": "res-a",
+          "targetResourceId": "res-b",
+          "owner": "user",
+          "purpose": "unspecified",
+          "provenance": "decision_gate",
+          "sourceVersion": "artifact:photo-1@1",
+          "revision": 0,
+          "createdAt": "2026-09-24T08:00:00.000Z",
+          "updatedAt": "2026-09-24T08:00:00.000Z"
+        },
+        "status": "suggested",
+        "suggestion": {
+          "gate": "link_purpose",
+          "purpose": "unspecified",
+          "fallback": true,
+          "reason": "timeout",
+          "suggestedAt": "2026-09-24T08:00:00.000Z"
+        }
+      },
+      "description": "A fallback creates the link with purpose unspecified and names the reason."
+    },
+    {
+      "name": "TDG-link-purpose-confirmed-exists",
+      "schema": "DesignRelationPurposeSuggestion",
+      "value": {
+        "relation": {
+          "relationId": "rel-suggested-1",
+          "projectId": "project-1",
+          "kind": "references",
+          "sourceResourceId": "res-a",
+          "targetResourceId": "res-b",
+          "owner": "user",
+          "purpose": "constraint",
+          "provenance": "user",
+          "sourceVersion": "artifact:photo-1@1",
+          "revision": 1,
+          "createdAt": "2026-09-24T08:00:00.000Z",
+          "updatedAt": "2026-09-24T08:00:00.000Z"
+        },
+        "status": "confirmed_exists"
+      },
+      "description": "A user-confirmed link is returned unchanged without a suggestion."
+    },
+    {
+      "name": "W3.4-code-package-support-files",
+      "schema": "CodeCall",
+      "value": {
+        "kind": "code",
+        "lane": "CSharpCode",
+        "codeArtifactRef": {
+          "artifactId": "artifact.entry",
+          "version": 1
+        },
+        "supportFiles": [
+          {
+            "path": "lib/Geometry.cs",
+            "artifactRef": {
+              "artifactId": "artifact.lib",
+              "version": 1
+            }
+          },
+          {
+            "path": "Helpers.CS",
+            "artifactRef": {
+              "artifactId": "artifact.helpers",
+              "version": 1
+            }
+          }
+        ]
+      },
+      "description": "A CSharpCode run may carry portable relative .cs package files by immutable artifact reference."
+    },
+    {
+      "name": "W3.4-catalog-code-package-lane",
+      "schema": "CapabilityCatalog",
+      "value": {
+        "deviceId": "device.one",
+        "catalogHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "observedAt": "2026-09-24T08:00:00.000Z",
+        "completeness": "complete",
+        "routerStatus": "Ready",
+        "hostStatus": "Ready",
+        "operations": [],
+        "codeLanes": [
+          "CSharpCode",
+          "CSharpCodePackage"
+        ],
+        "supportsHostContinuation": false
+      },
+      "description": "A Connector advertises the package lane only when its Router reports CSharpCodePackage."
+    },
+    {
+      "name": "W3.5-canvas-open-exact",
+      "schema": "CanvasDocumentAction",
+      "value": {
+        "clientRequestId": "open-exact.one",
+        "action": "open_exact",
+        "target": {
+          "kind": "host_selector",
+          "deviceId": "device.one",
+          "hostInstanceId": "5a0f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b",
+          "targetKind": "Grasshopper",
+          "scope": "GhDocument",
+          "documentId": "6b1f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b"
+        },
+        "moduleRef": {
+          "moduleId": "module.gh.one",
+          "version": 2
+        }
+      },
+      "description": "Exact open names the pinned module version; the file binding comes from the Cloud plan."
+    },
+    {
+      "name": "W3.5-native-rebind",
+      "schema": "DesignNativeModuleRebind",
+      "value": {
+        "clientRequestId": "rebind.one",
+        "openExecutionId": "execution.open",
+        "snapshotExecutionId": "execution.snapshot",
+        "snapshotRef": {
+          "artifactId": "artifact.snapshot",
+          "version": 1
+        }
+      },
+      "description": "Rebinding cites the verified open and an unmodified snapshot of that document."
+    },
+    {
+      "name": "W3.2-gh-interface-unverified",
+      "schema": "DesignGhInterface",
+      "value": {
+        "moduleRef": {
+          "moduleId": "module.gh.one",
+          "version": 2
+        },
+        "entry": "definition.gh",
+        "report": {
+          "verified": false,
+          "reason": "gh_archive_reader_unavailable",
+          "parameters": [],
+          "portCount": {
+            "input": 0,
+            "output": 0
+          },
+          "trees": [],
+          "plugins": [],
+          "objectTypesWithoutLibrary": 0,
+          "dependenciesComplete": false
+        },
+        "availability": {
+          "archived": true,
+          "viewable": true,
+          "runnable": false,
+          "reasons": [
+            "gh_archive_reader_unavailable",
+            "execution_context_required"
+          ]
+        }
+      },
+      "description": "A missing offline reader stays an explicit unverified report, never inferred facts."
+    },
+    {
+      "name": "W8.4-discovered-saved-document-path",
+      "schema": "DiscoveredTarget",
+      "value": {
+        "target": {
+          "kind": "host_selector",
+          "deviceId": "device.one",
+          "hostInstanceId": "5a0f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b",
+          "targetKind": "Rhino",
+          "scope": "RhinoDocument",
+          "documentId": "6b1f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b"
+        },
+        "observation": {
+          "state": "available",
+          "observedAt": "2026-09-24T08:00:00Z"
+        },
+        "availability": "Ready",
+        "displayName": "Site.3dm",
+        "filePath": "D:\\Projects\\Site.3dm"
+      },
+      "description": "Discovery reports the absolute path of a saved host document beside, not inside, its target identity."
+    },
+    {
+      "name": "W8.4-file-resource-from-document",
+      "schema": "DesignResourceCreate",
+      "value": {
+        "kind": "file",
+        "title": "Site.3dm",
+        "fromDocument": {
+          "deviceId": "device.one",
+          "hostInstanceId": "5a0f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b",
+          "targetKind": "Rhino",
+          "documentId": "6b1f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b"
+        }
+      },
+      "description": "A path reference is created from a currently observed saved document; the server supplies the path."
+    },
+    {
+      "name": "W8.4-open-from-path-resource",
+      "schema": "CanvasDocumentAction",
+      "value": {
+        "clientRequestId": "open-path.one",
+        "action": "open",
+        "target": {
+          "kind": "host_selector",
+          "deviceId": "device.one",
+          "hostInstanceId": "5a0f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b",
+          "targetKind": "Rhino",
+          "scope": "RhinoDocument",
+          "documentId": "6b1f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b"
+        },
+        "resourceId": "file-res.one"
+      },
+      "description": "Open may take a device-path file resource instead of an uploaded project file."
+    },
+    {
+      "name": "W8.4-execution-device-file-input",
+      "schema": "ExecutionSubmit",
+      "value": {
+        "executionId": "execution.one",
+        "runId": "run.one",
+        "conversationId": "conversation.one",
+        "agentId": "agent.one",
+        "requestDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "deadlineUtc": "2026-09-05T12:05:00.000Z",
+        "target": {
+          "kind": "host_selector",
+          "deviceId": "device.one",
+          "hostInstanceId": "5a0f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b",
+          "targetKind": "Rhino",
+          "scope": "RhinoDocument",
+          "documentId": "6b1f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b"
+        },
+        "operationOrCode": {
+          "kind": "operation",
+          "name": "open_document",
+          "version": "1.0.0",
+          "parameters": {
+            "Path": ""
+          }
+        },
+        "inputBindings": [],
+        "deviceFileInputs": [
+          {
+            "slot": {
+              "kind": "parameter",
+              "pointer": "/Path"
+            },
+            "path": "D:\\Projects\\Site.3dm"
+          }
+        ],
+        "projectId": "project.one"
+      },
+      "description": "A saved device path is bound into a declared file parameter, not written into parameters."
+    },
+    {
+      "name": "DW7.1-task-step-evidence-readiness",
+      "schema": "TaskPlan",
+      "value": {
+        "schemaVersion": "aimo/task-plan/v1",
+        "planId": "plan-1",
+        "runId": "run-1",
+        "revision": 3,
+        "goal": "立面细节迁移",
+        "steps": [
+          {
+            "stepId": "step-model",
+            "title": "建立立面模块",
+            "activity": "",
+            "proposedStatus": "pending",
+            "status": "pending",
+            "dependencies": [
+              "step-survey"
+            ],
+            "artifactRefs": [],
+            "messageIds": [],
+            "toolCallIds": [],
+            "kind": "execution",
+            "method": "aimo-design/facade-transfer",
+            "inputEvidence": [
+              {
+                "kind": "step",
+                "stepId": "step-survey",
+                "readiness": "stale",
+                "readinessNote": "Replaced by rework step step-survey-2 after it was consumed."
+              },
+              {
+                "kind": "artifact",
+                "artifactRef": {
+                  "artifactId": "mapping-1",
+                  "version": 2
+                },
+                "note": "mapping",
+                "readiness": "ready"
+              }
+            ],
+            "readiness": "stale"
+          }
+        ],
+        "updatedAt": "2026-09-24T00:00:00.000Z"
+      },
+      "description": "Steps may carry a method, declared input evidence and derived readiness; all three are optional."
+    },
+    {
+      "name": "C9.2-mark-answer",
+      "schema": "TaskActionDecision",
+      "value": {
+        "expectedRevision": 0,
+        "clientRequestId": "decision-1",
+        "answers": [
+          {
+            "questionId": "where",
+            "kind": "text",
+            "text": "",
+            "contextLabel": "总平面图",
+            "mark": {
+              "artifactRef": {
+                "artifactId": "sketch-1",
+                "version": 1
+              },
+              "sourceArtifactRef": {
+                "artifactId": "plan-1",
+                "version": 3
+              },
+              "region": {
+                "x": 0.1,
+                "y": 0.2,
+                "width": 0.3,
+                "height": 0.4
+              }
+            }
+          }
+        ]
+      },
+      "description": "A text answer may carry the card label it came from and a sketch drawn over a project image with its normalized region."
+    },
+    {
+      "name": "C6.1-structured-refusal-location",
+      "schema": "ApiError",
+      "value": {
+        "code": "workflow_binding_required",
+        "category": "conflict",
+        "message": "Select one authorized document for role Model.",
+        "retryPolicy": "never",
+        "traceId": "trace-1",
+        "details": {
+          "roleId": "model",
+          "scopePath": [
+            "facade"
+          ],
+          "instancePath": [
+            "facade",
+            "edit"
+          ],
+          "instancePaths": [
+            [
+              "facade",
+              "edit"
+            ]
+          ],
+          "portId": "height"
+        }
+      },
+      "description": "Workflow refusals name the exact expanded instance path, port, role and scope in structured details."
+    },
+    {
+      "name": "C6.1-version-freeze",
+      "schema": "DesignWorkflowVersionFreeze",
+      "value": {
+        "clientRequestId": "freeze-v1"
+      },
+      "description": "A published version freezes with only a request identity; the version comes from the path."
+    },
+    {
+      "name": "WS4.1-openspec-overview",
+      "schema": "ProjectOpenSpecOverview",
+      "value": {
+        "initialized": true,
+        "changes": [
+          {
+            "name": "d1-courtyard",
+            "completedTasks": 1,
+            "totalTasks": 4,
+            "lastModified": "2026-09-25T00:00:00.000Z",
+            "status": "in-progress"
+          }
+        ],
+        "specs": [
+          {
+            "id": "design-basis",
+            "requirementCount": 3
+          }
+        ]
+      },
+      "description": "OpenSpec list entries pass through as JSON objects."
+    },
+    {
+      "name": "WS4.1-openspec-uninitialized",
+      "schema": "ProjectOpenSpecOverview",
+      "value": {
+        "initialized": false,
+        "changes": [],
+        "specs": []
+      },
+      "description": "A project folder without an OpenSpec root is empty, not an error."
+    },
+    {
+      "name": "WS4.1-openspec-item",
+      "schema": "ProjectOpenSpecItem",
+      "value": {
+        "kind": "spec",
+        "name": "design-basis",
+        "item": {
+          "id": "design-basis",
+          "title": "design-basis",
+          "requirementCount": 1,
+          "requirements": [
+            {
+              "text": "FAR SHALL be at most 3.5.",
+              "scenarios": []
+            }
+          ]
+        }
+      },
+      "description": "openspec show output passes through unchanged."
+    },
+    {
+      "name": "WS4.1-file-list",
+      "schema": "ProjectFileList",
+      "value": {
+        "path": "openspec",
+        "entries": [
+          {
+            "name": "changes",
+            "path": "openspec/changes",
+            "type": "directory",
+            "size": 4096,
+            "modifiedAt": "2026-09-25T00:00:00.000Z"
+          },
+          {
+            "name": "config.yaml",
+            "path": "openspec/config.yaml",
+            "type": "file",
+            "size": 812,
+            "modifiedAt": "2026-09-25T00:00:00.000Z"
+          }
+        ],
+        "truncated": false
+      },
+      "description": "Directory listing with lstat types."
+    },
+    {
+      "name": "WS4.1-file-list-root",
+      "schema": "ProjectFileList",
+      "value": {
+        "path": "",
+        "entries": [],
+        "truncated": false
+      },
+      "description": "The project folder itself is the empty path."
+    },
+    {
+      "name": "DW8.6-execution-result-device-file-read",
+      "schema": "ExecutionResult",
+      "value": {
+        "snapshot": {
+          "executionId": "execution.one",
+          "revision": 1,
+          "dispatchState": "terminal",
+          "cancelState": "none",
+          "outcome": "succeeded",
+          "resultCompleteness": "complete",
+          "targetObservation": {
+            "state": "unknown",
+            "observedAt": null
+          },
+          "artifactRefs": []
+        },
+        "report": {
+          "success": true,
+          "status": "succeeded",
+          "code": "",
+          "summary": "Available targets inspected.",
+          "compilation": {
+            "phase": "None",
+            "succeeded": false,
+            "diagnostics": []
+          },
+          "effects": null,
+          "target": null,
+          "warnings": []
+        },
+        "sourceEvidence": "router_response",
+        "deviceFileReads": [
+          {
+            "slot": {
+              "kind": "parameter",
+              "pointer": "/Path"
+            },
+            "path": "C:\\models\\site.3dm",
+            "version": {
+              "size": 13,
+              "mtime": "2026-09-25T01:00:00.000Z",
+              "sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          }
+        ]
+      },
+      "description": "A Connector reports the hash of the saved device file it bound into /Path, only to a Cloud that advertised acceptsDeviceFileReads."
+    },
+    {
+      "name": "DW5.3-representation-save",
+      "schema": "DesignRepresentationSave",
+      "value": {
+        "clientRequestId": "save-plan",
+        "representation": {
+          "representationId": "rep",
+          "kind": "plan",
+          "sourceRef": {
+            "sourceModelRef": {
+              "artifactId": "model",
+              "version": 2
+            }
+          },
+          "coordinateFrame": {
+            "system": "view_2d",
+            "unit": "m",
+            "dimension": 2,
+            "name": "plan"
+          },
+          "viewBinding": {
+            "viewId": "plan",
+            "viewVersion": 1,
+            "viewType": "plan",
+            "sourceModelRef": {
+              "artifactId": "model",
+              "version": 2
+            },
+            "camera": {
+              "position": [
+                0,
+                0,
+                50
+              ],
+              "target": [
+                0,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                1,
+                0
+              ],
+              "fov": 45,
+              "near": 0.1,
+              "far": 1000
+            },
+            "transformToWorld": {
+              "fromFrame": {
+                "system": "view_2d",
+                "unit": "m",
+                "dimension": 2,
+                "name": "plan"
+              },
+              "toFrame": {
+                "system": "world_3d",
+                "unit": "mm",
+                "dimension": 3
+              },
+              "matrix": [
+                1,
+                0,
+                0,
+                100,
+                0,
+                1,
+                0,
+                200,
+                0,
+                0,
+                1,
+                7500,
+                0,
+                0,
+                0,
+                1
+              ],
+              "unitScale": 1000
+            }
+          },
+          "coordinateTransform": {
+            "fromFrame": {
+              "system": "view_2d",
+              "unit": "m",
+              "dimension": 2,
+              "name": "plan"
+            },
+            "toFrame": {
+              "system": "world_3d",
+              "unit": "mm",
+              "dimension": 3
+            },
+            "matrix": [
+              1,
+              0,
+              0,
+              100,
+              0,
+              1,
+              0,
+              200,
+              0,
+              0,
+              1,
+              7500,
+              0,
+              0,
+              0,
+              1
+            ],
+            "unitScale": 1000
+          },
+          "elementMapping": {
+            "meaning": "visual_reference",
+            "hasObjectMapping": false
+          }
+        }
+      },
+      "description": "A plan representation keeps its exact source version, frames, transform and view; the domain validates the body."
+    },
+    {
+      "name": "DW5.3-annotation-save",
+      "schema": "DesignRepresentationAnnotationSave",
+      "value": {
+        "clientRequestId": "mark-1",
+        "annotation": {
+          "annotationId": "a",
+          "targetViewId": "plan",
+          "targetViewVersion": 1,
+          "sourceModelRef": {
+            "artifactId": "model",
+            "version": 2
+          },
+          "positionFrame": {
+            "system": "view_2d",
+            "unit": "m",
+            "dimension": 2,
+            "name": "plan"
+          },
+          "position2D": [
+            1,
+            2
+          ]
+        }
+      },
+      "description": "An annotation names its exact view version, source version and plane position."
+    },
+    {
+      "name": "XP-library-list",
+      "schema": "ExperienceLibraryList",
+      "description": "Home page Libraries section: one project library and the shared library",
+      "value": {
+        "autoCapture": true,
+        "libraries": [
+          {
+            "libraryId": "shared",
+            "kind": "shared",
+            "name": "共享经验库",
+            "enabled": true,
+            "entryCount": 0
+          },
+          {
+            "libraryId": "p1",
+            "kind": "project",
+            "projectId": "p1",
+            "name": "立面研究",
+            "enabled": true,
+            "entryCount": 1,
+            "updatedAt": "2026-09-28T09:05:00.000Z"
+          }
+        ]
+      }
+    },
+    {
+      "name": "XP-entry-detail",
+      "schema": "ExperienceEntryDetail",
+      "description": "Entry detail with its source run, revision history and the run that recalled it",
+      "value": {
+        "entry": {
+          "entryId": "e1",
+          "libraryId": "p1",
+          "revision": 2,
+          "kind": "parameter",
+          "title": "南向立面百叶间距",
+          "summary": "按日照角度渐变的遮阳百叶，间距 450–600 mm 在两种密度方案里都成立。",
+          "evidenceLevel": "observed",
+          "state": "published",
+          "createdAt": "2026-09-28T09:00:00.000Z",
+          "updatedAt": "2026-09-28T09:05:00.000Z",
+          "recalledCount": 1
+        },
+        "detail": "两种密度方案（450 与 600 mm）都满足日照遮挡要求；600 mm 更省材料。",
+        "facts": [
+          "间距 450–600 mm 均可行",
+          "600 mm 更省材料"
+        ],
+        "sources": [
+          {
+            "runId": "run-1",
+            "projectId": "p1",
+            "capturedAt": "2026-09-28T09:00:00.000Z",
+            "trigger": "run_completed",
+            "artifactRefs": [
+              {
+                "artifactId": "a1",
+                "version": 1
+              }
+            ]
+          }
+        ],
+        "versions": [
+          {
+            "revision": 1,
+            "state": "published",
+            "at": "2026-09-28T09:00:00.000Z",
+            "actor": "experience-capture",
+            "reason": "auto_observed:execution_unconfirmed"
+          },
+          {
+            "revision": 2,
+            "state": "published",
+            "at": "2026-09-28T09:05:00.000Z",
+            "actor": "experience-digest",
+            "reason": "supersede"
+          }
+        ],
+        "recalledIn": [
+          {
+            "runId": "run-2",
+            "projectId": "p1",
+            "at": "2026-09-28T09:10:00.000Z"
+          }
+        ],
+        "supersedes": [
+          "e0"
+        ]
+      }
+    },
+    {
+      "name": "XP-entry-write",
+      "schema": "ExperienceEntryWrite",
+      "description": "Manual write from a task card with a note",
+      "value": {
+        "projectId": "p1",
+        "runId": "run-1",
+        "note": "这个间距以后可以直接用。"
+      }
+    },
+    {
+      "name": "XP-entry-lifecycle",
+      "schema": "ExperienceEntryLifecycle",
+      "description": "Archive an entry at its displayed revision",
+      "value": {
+        "libraryId": "p1",
+        "action": "archive",
+        "expectedRevision": 2
+      }
+    },
+    {
+      "name": "XP-recall-evidence",
+      "schema": "ExperienceRecallEvidence",
+      "description": "A run recalled one project entry within the byte budget",
+      "value": {
+        "at": "2026-09-28T09:10:00.000Z",
+        "budgetBytes": 6000,
+        "bytes": 312,
+        "queryDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "entries": [
+          {
+            "entryId": "e1",
+            "revision": 2,
+            "libraryId": "p1",
+            "evidenceLevel": "observed",
+            "bytes": 312
+          }
+        ]
+      }
+    },
+    {
+      "name": "target-recovery-awaiting-candidates",
+      "schema": "Run",
+      "value": {
+        "runId": "run.recovery",
+        "conversationId": "conversation.one",
+        "phase": "running",
+        "outcome": null,
+        "acceptedAt": "2026-10-05T12:00:01.000Z",
+        "revision": 1,
+        "eventCursor": 1,
+        "frozenInput": {
+          "clientRequestId": "client.one",
+          "intent": "Inspect available targets",
+          "boardId": "board.one",
+          "expectedBoardRevision": 0,
+          "inputArtifactRefs": [],
+          "selectionRefs": [],
+          "annotations": []
+        },
+        "frozenInputRefs": [],
+        "executionSummaries": [],
+        "artifactRefs": [],
+        "cancelSummary": {
+          "requested": false,
+          "modelStopped": false,
+          "executions": []
+        },
+        "targetRecovery": {
+          "status": "awaiting_confirmation",
+          "revision": 0,
+          "reason": "target_not_ready",
+          "previousTarget": {
+            "kind": "host_selector",
+            "deviceId": "device.one",
+            "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+            "targetKind": "Rhino",
+            "scope": "RhinoDocument",
+            "documentId": "22222222-2222-4222-8222-222222222222"
+          },
+          "previous": {
+            "deviceName": "Designer PC",
+            "hostKind": "Rhino",
+            "documentName": "Original model",
+            "filePath": "D:\\Projects\\Original.3dm",
+            "labelSource": "design_resource"
+          },
+          "candidates": [
+            {
+              "target": {
+                "kind": "host_selector",
+                "deviceId": "device.one",
+                "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+                "targetKind": "Rhino",
+                "scope": "RhinoDocument",
+                "documentId": "33333333-3333-4333-8333-333333333333"
+              },
+              "deviceName": "Designer PC",
+              "hostKind": "Rhino",
+              "documentName": "Current model",
+              "filePath": "D:\\Projects\\Current.3dm"
+            },
+            {
+              "target": {
+                "kind": "host_selector",
+                "deviceId": "device.one",
+                "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+                "targetKind": "Grasshopper",
+                "scope": "GhDocument",
+                "documentId": "44444444-4444-4444-8444-444444444444",
+                "rhinoDocumentId": "33333333-3333-4333-8333-333333333333"
+              },
+              "hostKind": "Grasshopper",
+              "documentName": "Facade"
+            }
+          ],
+          "candidatesTruncated": false,
+          "discoveryComplete": true,
+          "observedAt": "2026-10-05T12:00:00.000Z",
+          "detectedAt": "2026-10-05T12:00:01.000Z"
+        },
+        "recovery": {
+          "state": "waiting",
+          "cause": "target",
+          "attempt": 0,
+          "transportAttempts": 0,
+          "message": "Select a document to continue."
+        }
+      },
+      "description": "An inherited stale target waits for confirmation with two available candidates."
+    },
+    {
+      "name": "target-recovery-awaiting-empty",
+      "schema": "Run",
+      "value": {
+        "runId": "run.recovery",
+        "conversationId": "conversation.one",
+        "phase": "running",
+        "outcome": null,
+        "acceptedAt": "2026-10-05T12:00:01.000Z",
+        "revision": 1,
+        "eventCursor": 1,
+        "frozenInput": {
+          "clientRequestId": "client.one",
+          "intent": "Inspect available targets",
+          "boardId": "board.one",
+          "expectedBoardRevision": 0,
+          "inputArtifactRefs": [],
+          "selectionRefs": [],
+          "annotations": []
+        },
+        "frozenInputRefs": [],
+        "executionSummaries": [],
+        "artifactRefs": [],
+        "cancelSummary": {
+          "requested": false,
+          "modelStopped": false,
+          "executions": []
+        },
+        "targetRecovery": {
+          "status": "awaiting_confirmation",
+          "revision": 0,
+          "reason": "device_offline",
+          "previousTarget": {
+            "kind": "host_selector",
+            "deviceId": "device.one",
+            "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+            "targetKind": "Rhino",
+            "scope": "RhinoDocument",
+            "documentId": "22222222-2222-4222-8222-222222222222"
+          },
+          "previous": {
+            "hostKind": "Rhino",
+            "labelSource": "address"
+          },
+          "candidates": [],
+          "candidatesTruncated": false,
+          "discoveryComplete": false,
+          "detectedAt": "2026-10-05T12:00:01.000Z"
+        }
+      },
+      "description": "Recovery remains valid with no candidates and no successful observation."
+    },
+    {
+      "name": "target-recovery-rebound",
+      "schema": "Run",
+      "value": {
+        "runId": "run.recovery",
+        "conversationId": "conversation.one",
+        "phase": "running",
+        "outcome": null,
+        "acceptedAt": "2026-10-05T12:00:01.000Z",
+        "revision": 1,
+        "eventCursor": 1,
+        "frozenInput": {
+          "clientRequestId": "client.one",
+          "intent": "Inspect available targets",
+          "boardId": "board.one",
+          "expectedBoardRevision": 0,
+          "inputArtifactRefs": [],
+          "selectionRefs": [],
+          "annotations": []
+        },
+        "frozenInputRefs": [],
+        "executionSummaries": [],
+        "artifactRefs": [],
+        "cancelSummary": {
+          "requested": false,
+          "modelStopped": false,
+          "executions": []
+        },
+        "selectedTarget": {
+          "kind": "host_selector",
+          "deviceId": "device.one",
+          "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+          "targetKind": "Rhino",
+          "scope": "RhinoDocument",
+          "documentId": "33333333-3333-4333-8333-333333333333"
+        },
+        "targetRecovery": {
+          "status": "rebound",
+          "revision": 1,
+          "reason": "target_not_ready",
+          "previousTarget": {
+            "kind": "host_selector",
+            "deviceId": "device.one",
+            "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+            "targetKind": "Rhino",
+            "scope": "RhinoDocument",
+            "documentId": "22222222-2222-4222-8222-222222222222"
+          },
+          "previous": {
+            "deviceName": "Designer PC",
+            "hostKind": "Rhino",
+            "documentName": "Original model",
+            "filePath": "D:\\Projects\\Original.3dm",
+            "labelSource": "design_resource"
+          },
+          "candidates": [
+            {
+              "target": {
+                "kind": "host_selector",
+                "deviceId": "device.one",
+                "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+                "targetKind": "Rhino",
+                "scope": "RhinoDocument",
+                "documentId": "33333333-3333-4333-8333-333333333333"
+              },
+              "deviceName": "Designer PC",
+              "hostKind": "Rhino",
+              "documentName": "Current model",
+              "filePath": "D:\\Projects\\Current.3dm"
+            },
+            {
+              "target": {
+                "kind": "host_selector",
+                "deviceId": "device.one",
+                "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+                "targetKind": "Grasshopper",
+                "scope": "GhDocument",
+                "documentId": "44444444-4444-4444-8444-444444444444",
+                "rhinoDocumentId": "33333333-3333-4333-8333-333333333333"
+              },
+              "hostKind": "Grasshopper",
+              "documentName": "Facade"
+            }
+          ],
+          "candidatesTruncated": false,
+          "discoveryComplete": true,
+          "observedAt": "2026-10-05T12:00:00.000Z",
+          "detectedAt": "2026-10-05T12:00:01.000Z",
+          "explainedAt": "2026-10-05T12:00:02.000Z",
+          "resolvedTarget": {
+            "kind": "host_selector",
+            "deviceId": "device.one",
+            "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+            "targetKind": "Rhino",
+            "scope": "RhinoDocument",
+            "documentId": "33333333-3333-4333-8333-333333333333"
+          },
+          "resolvedAt": "2026-10-05T12:00:03.000Z"
+        }
+      },
+      "description": "A confirmed candidate records the resolved target and time."
+    },
+    {
+      "name": "target-recovery-history-only",
+      "schema": "Run",
+      "value": {
+        "runId": "run.recovery",
+        "conversationId": "conversation.one",
+        "phase": "terminal",
+        "outcome": "blocked",
+        "acceptedAt": "2026-10-05T12:00:01.000Z",
+        "revision": 1,
+        "eventCursor": 1,
+        "frozenInput": {
+          "clientRequestId": "client.one",
+          "intent": "Inspect available targets",
+          "boardId": "board.one",
+          "expectedBoardRevision": 0,
+          "inputArtifactRefs": [],
+          "selectionRefs": [],
+          "annotations": []
+        },
+        "frozenInputRefs": [],
+        "executionSummaries": [],
+        "artifactRefs": [],
+        "cancelSummary": {
+          "requested": false,
+          "modelStopped": true,
+          "executions": []
+        },
+        "targetRecovery": {
+          "status": "history_only",
+          "revision": 1,
+          "reason": "target_not_ready",
+          "previousTarget": {
+            "kind": "host_selector",
+            "deviceId": "device.one",
+            "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+            "targetKind": "Rhino",
+            "scope": "RhinoDocument",
+            "documentId": "22222222-2222-4222-8222-222222222222"
+          },
+          "previous": {
+            "deviceName": "Designer PC",
+            "hostKind": "Rhino",
+            "documentName": "Original model",
+            "filePath": "D:\\Projects\\Original.3dm",
+            "labelSource": "design_resource"
+          },
+          "candidates": [
+            {
+              "target": {
+                "kind": "host_selector",
+                "deviceId": "device.one",
+                "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+                "targetKind": "Rhino",
+                "scope": "RhinoDocument",
+                "documentId": "33333333-3333-4333-8333-333333333333"
+              },
+              "deviceName": "Designer PC",
+              "hostKind": "Rhino",
+              "documentName": "Current model",
+              "filePath": "D:\\Projects\\Current.3dm"
+            },
+            {
+              "target": {
+                "kind": "host_selector",
+                "deviceId": "device.one",
+                "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+                "targetKind": "Grasshopper",
+                "scope": "GhDocument",
+                "documentId": "44444444-4444-4444-8444-444444444444",
+                "rhinoDocumentId": "33333333-3333-4333-8333-333333333333"
+              },
+              "hostKind": "Grasshopper",
+              "documentName": "Facade"
+            }
+          ],
+          "candidatesTruncated": false,
+          "discoveryComplete": true,
+          "observedAt": "2026-10-05T12:00:00.000Z",
+          "detectedAt": "2026-10-05T12:00:01.000Z",
+          "explainedAt": "2026-10-05T12:00:02.000Z"
+        },
+        "blockers": [
+          {
+            "blockedBy": "host",
+            "code": "target_not_observed",
+            "message": "The original document is unavailable.",
+            "next": {
+              "hint": "Start a new task to modify a document."
+            }
+          }
+        ]
+      },
+      "description": "History-only recovery terminates blocked without a run error or resolved target."
+    },
+    {
+      "name": "target-not-observed-explicit",
+      "schema": "ApiError",
+      "value": {
+        "code": "target_not_observed",
+        "category": "conflict",
+        "message": "请在 Rhino 中打开原文件后刷新，或改选当前可用的文档：所选文档当前不可用。",
+        "retryPolicy": "never",
+        "traceId": "trace.target",
+        "details": {
+          "sourceLayer": "cloud",
+          "field": "selectedTarget",
+          "dispatched": false,
+          "targetSource": "explicit",
+          "targetReason": "target_not_ready",
+          "currentTargets": [
+            {
+              "target": {
+                "kind": "host_selector",
+                "deviceId": "device.one",
+                "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+                "targetKind": "Rhino",
+                "scope": "RhinoDocument",
+                "documentId": "33333333-3333-4333-8333-333333333333"
+              },
+              "deviceName": "Designer PC",
+              "hostKind": "Rhino",
+              "documentName": "Current model",
+              "filePath": "D:\\Projects\\Current.3dm"
+            },
+            {
+              "target": {
+                "kind": "host_selector",
+                "deviceId": "device.one",
+                "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+                "targetKind": "Grasshopper",
+                "scope": "GhDocument",
+                "documentId": "44444444-4444-4444-8444-444444444444",
+                "rhinoDocumentId": "33333333-3333-4333-8333-333333333333"
+              },
+              "hostKind": "Grasshopper",
+              "documentName": "Facade"
+            }
+          ],
+          "currentTargetsTruncated": false,
+          "discoveryComplete": true,
+          "observedAt": "2026-10-05T12:00:00.000Z",
+          "actions": [
+            "refresh_devices",
+            "select_target",
+            "send_without_target"
+          ]
+        }
+      },
+      "description": "An explicit stale target returns actionable details without dispatching."
+    },
+    {
+      "name": "target-recovery-request-select",
+      "schema": "TargetRecoveryRequest",
+      "value": {
+        "action": "select",
+        "expectedRevision": 0,
+        "target": {
+          "kind": "host_selector",
+          "deviceId": "device.one",
+          "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+          "targetKind": "Rhino",
+          "scope": "RhinoDocument",
+          "documentId": "33333333-3333-4333-8333-333333333333"
+        }
+      },
+      "description": "Recovery action select carries an expected revision; only select carries a target."
+    },
+    {
+      "name": "target-recovery-request-refresh",
+      "schema": "TargetRecoveryRequest",
+      "value": {
+        "action": "refresh",
+        "expectedRevision": 0
+      },
+      "description": "Recovery action refresh carries an expected revision; only select carries a target."
+    },
+    {
+      "name": "target-recovery-request-history_only",
+      "schema": "TargetRecoveryRequest",
+      "value": {
+        "action": "history_only",
+        "expectedRevision": 0
+      },
+      "description": "Recovery action history_only carries an expected revision; only select carries a target."
+    },
+    {
+      "name": "document-lineage-discovered-modified-with-file-info",
+      "schema": "DiscoveredTarget",
+      "value": {
+        "target": {
+          "kind": "host_selector",
+          "deviceId": "12d5c0a1-3c8b-49f9-8d50-f9846974cf00",
+          "hostInstanceId": "22d5c0a1-3c8b-49f9-8d50-f9846974cf00",
+          "targetKind": "Rhino",
+          "scope": "RhinoDocument",
+          "documentId": "62d5c0a1-3c8b-49f9-8d50-f9846974cf00"
+        },
+        "observation": {
+          "state": "available",
+          "observedAt": "2026-10-05T08:00:00.000Z"
+        },
+        "availability": "Ready",
+        "displayName": "tower.3dm",
+        "filePath": "D:\\proj\\tower.3dm",
+        "modified": true,
+        "fileInfo": {
+          "size": 10485760,
+          "mtime": "2026-10-05T07:58:00.000Z"
+        }
+      },
+      "description": "A saved document carries host-reported unsaved changes and stat-only file metadata."
+    },
+    {
+      "name": "document-lineage-discovered-file-missing",
+      "schema": "DiscoveredTarget",
+      "value": {
+        "target": {
+          "kind": "host_selector",
+          "deviceId": "12d5c0a1-3c8b-49f9-8d50-f9846974cf00",
+          "hostInstanceId": "22d5c0a1-3c8b-49f9-8d50-f9846974cf00",
+          "targetKind": "Grasshopper",
+          "scope": "GhDocument",
+          "documentId": "72d5c0a1-3c8b-49f9-8d50-f9846974cf00"
+        },
+        "observation": {
+          "state": "available",
+          "observedAt": "2026-10-05T08:00:00.000Z"
+        },
+        "availability": "Ready",
+        "displayName": "Wallacei.gh",
+        "filePath": "D:\\proj\\Wallacei.gh",
+        "fileInfo": {
+          "unavailable": "not_found"
+        }
+      },
+      "description": "The document stays discoverable when its path no longer exists on disk."
+    },
+    {
+      "name": "document-lineage-status-reattach",
+      "schema": "DesignDocumentStatus",
+      "value": {
+        "state": "reattach_ready",
+        "lastSessionModified": true,
+        "lastLiveDocument": {
+          "deviceId": "12d5c0a1-3c8b-49f9-8d50-f9846974cf00",
+          "hostInstanceId": "22d5c0a1-3c8b-49f9-8d50-f9846974cf00",
+          "targetKind": "Rhino",
+          "documentId": "62d5c0a1-3c8b-49f9-8d50-f9846974cf00"
+        }
+      },
+      "description": "A reopened same-path file waits for the user; the previous working copy had unsaved changes."
+    },
+    {
+      "name": "document-lineage-version-page",
+      "schema": "DesignDocumentVersionPage",
+      "value": {
+        "resourceId": "52d5c0a1-3c8b-49f9-8d50-f9846974cf00",
+        "versions": [
+          {
+            "seq": 3,
+            "observedAt": "2026-10-05T08:00:00.000Z",
+            "size": 10485760,
+            "mtime": "2026-10-05T07:58:00.000Z",
+            "source": "external"
+          },
+          {
+            "seq": 2,
+            "observedAt": "2026-09-30T11:20:00.000Z",
+            "size": 10420000,
+            "mtime": "2026-09-30T11:19:30.000Z",
+            "source": "aimo",
+            "runId": "82d5c0a1-3c8b-49f9-8d50-f9846974cf00",
+            "executionId": "92d5c0a1-3c8b-49f9-8d50-f9846974cf00"
+          }
+        ],
+        "nextCursor": "1"
+      },
+      "description": "Newest first; versions hold metadata only."
+    },
+    {
+      "name": "document-lineage-same-path-candidate",
+      "schema": "TargetCandidate",
+      "value": {
+        "target": {
+          "kind": "host_selector",
+          "deviceId": "12d5c0a1-3c8b-49f9-8d50-f9846974cf00",
+          "hostInstanceId": "32d5c0a1-3c8b-49f9-8d50-f9846974cf00",
+          "targetKind": "Grasshopper",
+          "scope": "GhDocument",
+          "documentId": "72d5c0a1-3c8b-49f9-8d50-f9846974cf00"
+        },
+        "hostKind": "Grasshopper",
+        "deviceName": "我的 Rhino 工作站",
+        "documentName": "Wallacei.gh",
+        "filePath": "D:\\proj\\Wallacei.gh",
+        "match": "same_path",
+        "resourceId": "52d5c0a1-3c8b-49f9-8d50-f9846974cf00",
+        "fileInfo": {
+          "size": 2048,
+          "mtime": "2026-10-05T03:12:00.000Z"
+        },
+        "lastRecorded": {
+          "mtime": "2026-09-30T11:20:00.000Z",
+          "size": 2000,
+          "source": "aimo",
+          "runId": "82d5c0a1-3c8b-49f9-8d50-f9846974cf00"
+        },
+        "lastSessionModified": true
+      },
+      "description": "A reopened same-path document carries facts for the user to judge; match is never a claim that the file is unchanged."
+    },
+    {
+      "name": "CA1-stroke-annotation-text",
+      "schema": "Annotation",
+      "value": {
+        "annotationId": "annotation.one",
+        "artifactRef": {
+          "artifactId": "artifact.one",
+          "version": 1
+        },
+        "pageId": "page-1",
+        "coordinateSpace": {
+          "kind": "normalized",
+          "width": 1,
+          "height": 1
+        },
+        "color": "#E5484D",
+        "kind": "stroke",
+        "points": [
+          {
+            "x": 0.1,
+            "y": 0.1
+          },
+          {
+            "x": 0.4,
+            "y": 0.1
+          },
+          {
+            "x": 0.4,
+            "y": 0.3
+          },
+          {
+            "x": 0.1,
+            "y": 0.3
+          },
+          {
+            "x": 0.1,
+            "y": 0.1
+          }
+        ],
+        "width": 0.01,
+        "text": "窗洞改成落地窗"
+      },
+      "description": "A region mark carries the user's note."
+    },
+    {
+      "name": "CA1-stroke-annotation-without-text",
+      "schema": "Annotation",
+      "value": {
+        "annotationId": "annotation.one",
+        "artifactRef": {
+          "artifactId": "artifact.one",
+          "version": 1
+        },
+        "pageId": "page-1",
+        "coordinateSpace": {
+          "kind": "normalized",
+          "width": 1,
+          "height": 1
+        },
+        "color": "#E5484D",
+        "kind": "stroke",
+        "points": [
+          {
+            "x": 0.1,
+            "y": 0.1
+          },
+          {
+            "x": 0.4,
+            "y": 0.1
+          },
+          {
+            "x": 0.4,
+            "y": 0.3
+          },
+          {
+            "x": 0.1,
+            "y": 0.3
+          },
+          {
+            "x": 0.1,
+            "y": 0.1
+          }
+        ],
+        "width": 0.01
+      },
+      "description": "Strokes saved before notes existed stay valid."
+    },
+    {
+      "name": "VC1-canvas-view-capture",
+      "schema": "CanvasDocumentAction",
+      "value": {
+        "clientRequestId": "capture.one",
+        "action": "view_capture",
+        "target": {
+          "kind": "host_selector",
+          "deviceId": "device.one",
+          "hostInstanceId": "5a0f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b",
+          "targetKind": "Rhino",
+          "scope": "RhinoDocument",
+          "documentId": "6b1f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b"
+        },
+        "labelSelection": true
+      },
+      "description": "Capture the active Rhino viewport, labelling the selection."
+    },
+    {
+      "name": "VC1-canvas-view-restore",
+      "schema": "CanvasDocumentAction",
+      "value": {
+        "clientRequestId": "restore.one",
+        "action": "view_restore",
+        "target": {
+          "kind": "host_selector",
+          "deviceId": "device.one",
+          "hostInstanceId": "5a0f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b",
+          "targetKind": "Rhino",
+          "scope": "RhinoDocument",
+          "documentId": "6b1f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b"
+        },
+        "artifactRef": {
+          "artifactId": "artifact.record",
+          "version": 1
+        }
+      },
+      "description": "Restore names the stored capture record."
+    },
+    {
+      "name": "VC1-view-capture-record",
+      "schema": "ViewCaptureRecord",
+      "value": {
+        "schemaVersion": "aimo/view-capture/v1",
+        "document": {
+          "deviceId": "device.one",
+          "hostInstanceId": "5a0f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b",
+          "targetKind": "Rhino",
+          "documentId": "6b1f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b"
+        },
+        "imageRef": {
+          "artifactId": "artifact.capture",
+          "version": 1
+        },
+        "viewportId": "7c1f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b",
+        "viewportName": "Perspective",
+        "displayMode": {
+          "id": "8d1f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b",
+          "name": "Shaded"
+        },
+        "projection": "Perspective",
+        "camera": {
+          "location": {
+            "x": 10,
+            "y": -20,
+            "z": 15
+          },
+          "target": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "up": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "lensLengthMillimeters": 50
+        },
+        "size": {
+          "width": 1280,
+          "height": 720
+        },
+        "selection": {
+          "objects": [
+            {
+              "id": "9e1f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b",
+              "type": "Brep",
+              "layer": "Structure::Columns",
+              "name": "C-01"
+            }
+          ],
+          "total": 1,
+          "truncated": false
+        },
+        "labelled": 1,
+        "capturedAt": "2026-10-06T08:00:00Z"
+      },
+      "description": "Camera, display mode and selection the image was captured with."
+    },
+    {
+      "name": "local-draft-upload-intent",
+      "schema": "UploadRequest",
+      "value": {
+        "name": "reference.png",
+        "mediaType": "image/png",
+        "size": 3,
+        "purpose": "reference",
+        "kind": "image",
+        "parentRefs": [],
+        "clientRequestId": "draft.intent.one",
+        "expectedContentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "description": "Optional intent and content identity preserve the legacy UploadRequest fields."
+    },
+    {
+      "name": "local-draft-upload-pending",
+      "schema": "UploadIntentStatus",
+      "value": {
+        "state": "pending",
+        "ticket": {
+          "uploadId": "upload.one",
+          "maxBytes": 3,
+          "expiresAt": "2026-10-06T12:00:00.000Z",
+          "uploadUrl": "/api/v1/uploads/upload.one/content",
+          "uploadToken": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "description": "An authorized intent lookup returns the existing ticket without inventing a cloud artifact."
+    },
+    {
+      "name": "local-draft-upload-received",
+      "schema": "UploadIntentStatus",
+      "value": {
+        "state": "received",
+        "ticket": {
+          "uploadId": "upload.one",
+          "maxBytes": 3,
+          "expiresAt": "2026-10-06T12:00:00.000Z",
+          "uploadUrl": "/api/v1/uploads/upload.one/content",
+          "uploadToken": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "received": {
+          "size": 3,
+          "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "description": "Received bytes remain uncommitted until immutable completion."
+    },
+    {
+      "name": "web-capability-catalog-without-executor-profile",
+      "schema": "WebCapabilityCatalog",
+      "value": {
+        "deviceId": "device.one",
+        "catalogHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "observedAt": "2026-09-24T08:00:00.000Z",
+        "completeness": "complete",
+        "routerStatus": "Ready",
+        "hostStatus": "Ready",
+        "operations": [],
+        "codeLanes": [
+          "CSharpCode",
+          "CSharpCodePackage"
+        ],
+        "supportsHostContinuation": false
+      },
+      "description": "A Connector advertises the package lane only when its Router reports CSharpCodePackage."
+    },
+    {
+      "name": "W1-srt-windows-runtime",
+      "schema": "LocalAgentRuntime",
+      "value": {
+        "available": true,
+        "sandbox": "srt-windows",
+        "protocolVersion": 2,
+        "mode": "tool-executor",
+        "piVersion": "1.4.0",
+        "srtVersion": "0.0.81",
+        "runtimeDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "operations": [
+          "read",
+          "write",
+          "edit",
+          "powershell",
+          "mcp_list",
+          "mcp_call"
+        ]
+      },
+      "description": "A Windows-native backend advertises only the operations it verified; bash is absent without Git for Windows."
+    },
+    {
+      "name": "W1-powershell-operation",
+      "schema": "LocalToolOperation",
+      "value": {
+        "kind": "powershell",
+        "arguments": {
+          "command": "Get-ChildItem -Name",
+          "timeout": 30
+        }
+      },
+      "description": "PowerShell is an explicit cloud-selected operation kind."
+    }
+  ],
+  "invalid": [
+    {
+      "name": "H4-login-plain-pkce-rejected",
+      "schema": "ConnectorLoginStart",
+      "value": {
+        "deviceIdentity": "12d5c0a1-3c8b-49f9-8d50-f9846974cf00",
+        "connectorInstanceId": "22d5c0a1-3c8b-49f9-8d50-f9846974cf00",
+        "connectorVersion": "0.1.0",
+        "displayName": "Designer PC",
+        "redirectUri": "http://127.0.0.1:45678/aimo/callback",
+        "state": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "codeChallenge": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "codeChallengeMethod": "plain"
+      },
+      "description": "Only S256 is supported."
+    },
+    {
+      "name": "H4-legacy-project-approval-rejected",
+      "schema": "DeviceAuthorizationDecision",
+      "value": {
+        "decision": "approve",
+        "projectId": "project.old"
+      },
+      "description": "Legacy project-scoped approval must not silently change ownership semantics."
+    },
+    {
+      "name": "H4-approval-cannot-supply-device-credential",
+      "schema": "DeviceAuthorizationDecision",
+      "value": {
+        "decision": "approve",
+        "deviceCredential": "injected"
+      },
+      "description": "The browser cannot choose or receive a long-lived device credential."
+    },
+    {
+      "name": "H1-browser-authority-injection",
+      "schema": "RunIntent",
+      "value": {
+        "clientRequestId": "client.one",
+        "intent": "Inspect available targets",
+        "boardId": "board.one",
+        "expectedBoardRevision": 0,
+        "inputArtifactRefs": [],
+        "selectionRefs": [],
+        "annotations": [],
+        "agentId": "attacker"
+      },
+      "description": "Unknown authority field rejected."
+    },
+    {
+      "name": "H1-acceptance-promoted-success",
+      "schema": "RunReceipt",
+      "value": {
+        "runId": "run.one",
+        "conversationId": "conversation.one",
+        "phase": "accepted",
+        "outcome": "succeeded",
+        "acceptedAt": "2026-09-05T12:00:00.000Z",
+        "revision": 1,
+        "eventCursor": 1
+      },
+      "description": "Nonterminal run cannot have outcome."
+    },
+    {
+      "name": "H1-terminal-missing-outcome",
+      "schema": "RunReceipt",
+      "value": {
+        "runId": "run.one",
+        "conversationId": "conversation.one",
+        "phase": "terminal",
+        "outcome": null,
+        "acceptedAt": "2026-09-05T12:00:00.000Z",
+        "revision": 1,
+        "eventCursor": 1
+      },
+      "description": "Terminal run requires outcome."
+    },
+    {
+      "name": "H3-unmanaged-skill-path",
+      "schema": "SkillManifest",
+      "value": {
+        "name": "escape",
+        "description": "escape",
+        "relativePath": "../outside/SKILL.md",
+        "relatedTo": [],
+        "runtimeNeeds": [
+          "cloud"
+        ]
+      },
+      "description": "Skills cannot traverse bundle root."
+    },
+    {
+      "name": "H4-received-as-result",
+      "schema": "ExecutionResult",
+      "value": {
+        "executionId": "execution.one",
+        "requestDigest": "sha256:6cd38979ee4cda30bb2a7b49cc8d7a018db356332c73c665e41adf40f860f4bb",
+        "revision": 1,
+        "receivedAt": "2026-09-05T12:00:00.000Z",
+        "dispatchState": "pending"
+      },
+      "description": "Receipt shape cannot be parsed as result."
+    },
+    {
+      "name": "H4-ack-promoted-success",
+      "schema": "ExecutionSnapshot",
+      "value": {
+        "executionId": "execution.one",
+        "revision": 1,
+        "dispatchState": "pending",
+        "cancelState": "acknowledged",
+        "outcome": "succeeded",
+        "resultCompleteness": "pending",
+        "targetObservation": {
+          "state": "unknown",
+          "observedAt": null
+        },
+        "artifactRefs": []
+      },
+      "description": "ACK never creates terminal facts."
+    },
+    {
+      "name": "H4-handshake-missing-version",
+      "schema": "ConnectorHello",
+      "value": {
+        "schemaVersion": "aimo/handshake/v1",
+        "kind": "hello",
+        "deviceId": "device.one",
+        "connectorVersion": "0.1.0",
+        "capabilities": {
+          "maxConcurrentExecutions": 16,
+          "supportsArtifacts": true,
+          "supportsCancel": true,
+          "supportsHostContinuation": false
+        },
+        "unsettledExecutions": [
+          {
+            "executionId": "execution.one",
+            "revision": 1,
+            "dispatchState": "pending",
+            "cancelState": "none",
+            "outcome": "unknown",
+            "resultCompleteness": "pending",
+            "targetObservation": {
+              "state": "unknown",
+              "observedAt": null
+            },
+            "artifactRefs": []
+          }
+        ],
+        "connectorInstanceId": "connector.one"
+      },
+      "description": "Handshake must advertise supported protocol."
+    },
+    {
+      "name": "H4-non-UTC-deadline",
+      "schema": "ExecutionSubmit",
+      "value": {
+        "executionId": "execution.one",
+        "runId": "run.one",
+        "conversationId": "conversation.one",
+        "agentId": "agent.one",
+        "requestDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "deadlineUtc": "2026-09-05T08:05:00-04:00",
+        "target": {
+          "kind": "router_local",
+          "deviceId": "device.one"
+        },
+        "operationOrCode": {
+          "kind": "operation",
+          "name": "router_status",
+          "version": "1.0.0",
+          "parameters": {}
+        },
+        "inputBindings": [],
+        "projectId": "project.one"
+      },
+      "description": "UTC Z deadline required."
+    },
+    {
+      "name": "H4-payload-kind-mismatch",
+      "schema": "DeviceEnvelope",
+      "value": {
+        "schemaVersion": "aimo/v1",
+        "commandId": "command.one",
+        "connectionEpoch": "epoch.one",
+        "kind": "execution.cancel",
+        "sentAt": "2026-09-05T12:00:00.000Z",
+        "payload": {
+          "executionId": "execution.one",
+          "runId": "run.one",
+          "conversationId": "conversation.one",
+          "agentId": "agent.one",
+          "requestDigest": "sha256:6cd38979ee4cda30bb2a7b49cc8d7a018db356332c73c665e41adf40f860f4bb",
+          "deadlineUtc": "2026-09-05T12:05:00.000Z",
+          "target": {
+            "kind": "router_local",
+            "deviceId": "device.one"
+          },
+          "operationOrCode": {
+            "kind": "operation",
+            "name": "router_status",
+            "version": "1.0.0",
+            "parameters": {}
+          },
+          "inputBindings": [],
+          "projectId": "project.one"
+        }
+      },
+      "description": "Envelope discriminant constrains payload."
+    },
+    {
+      "name": "H5-router-local-host-leak",
+      "schema": "TargetAddress",
+      "value": {
+        "kind": "router_local",
+        "deviceId": "device.one",
+        "hostInstanceId": "11111111-1111-4111-8111-111111111111"
+      },
+      "description": "Local lane cannot carry host selector."
+    },
+    {
+      "name": "H5-gh-component-missing-document",
+      "schema": "TargetAddress",
+      "value": {
+        "kind": "host_selector",
+        "deviceId": "device.one",
+        "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+        "targetKind": "Grasshopper",
+        "scope": "GhComponent",
+        "componentId": "33333333-3333-4333-8333-333333333333"
+      },
+      "description": "GH component requires document identity."
+    },
+    {
+      "name": "H5-rhino-component-conflict",
+      "schema": "TargetAddress",
+      "value": {
+        "kind": "host_selector",
+        "deviceId": "device.one",
+        "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+        "targetKind": "Rhino",
+        "scope": "RhinoDocument",
+        "documentId": "22222222-2222-4222-8222-222222222222",
+        "componentId": "33333333-3333-4333-8333-333333333333"
+      },
+      "description": "Rhino selector rejects component."
+    },
+    {
+      "name": "H5-host-handle-sequence-not-supported",
+      "schema": "ExecutionSubmit",
+      "value": {
+        "executionId": "execution.one",
+        "runId": "run.one",
+        "conversationId": "conversation.one",
+        "agentId": "agent.one",
+        "requestDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "deadlineUtc": "2026-09-05T12:05:00.000Z",
+        "target": {
+          "kind": "host_handle",
+          "deviceId": "device.one",
+          "opaqueHandle": "gh:h=11111111111141118111111111111111;d=22222222222242228222222222222222;c=33333333333343338333333333333333;s=session-one",
+          "metadata": {
+            "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+            "targetKind": "Grasshopper",
+            "scope": "GhComponent",
+            "documentId": "22222222-2222-4222-8222-222222222222",
+            "componentId": "33333333-3333-4333-8333-333333333333"
+          }
+        },
+        "operationOrCode": {
+          "kind": "sequence",
+          "steps": [
+            {
+              "kind": "operation",
+              "name": "router_status",
+              "version": "1.0.0",
+              "parameters": {}
+            }
+          ],
+          "onFailure": "Abort"
+        },
+        "inputBindings": [],
+        "projectId": "project.one"
+      },
+      "description": "Router v3 sequence has no targetRef mapping."
+    },
+    {
+      "name": "H5-sequence-rollback-not-supported",
+      "schema": "ExecutionSubmit",
+      "value": {
+        "executionId": "execution.one",
+        "runId": "run.one",
+        "conversationId": "conversation.one",
+        "agentId": "agent.one",
+        "requestDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "deadlineUtc": "2026-09-05T12:05:00.000Z",
+        "target": {
+          "kind": "host_selector",
+          "deviceId": "device.one",
+          "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+          "targetKind": "Grasshopper",
+          "scope": "GhComponent",
+          "documentId": "22222222-2222-4222-8222-222222222222",
+          "componentId": "33333333-3333-4333-8333-333333333333"
+        },
+        "operationOrCode": {
+          "kind": "sequence",
+          "steps": [
+            {
+              "kind": "operation",
+              "name": "router_status",
+              "version": "1.0.0",
+              "parameters": {}
+            }
+          ],
+          "onFailure": "Rollback"
+        },
+        "inputBindings": [],
+        "projectId": "project.one"
+      },
+      "description": "Only Abort or Continue is supported."
+    },
+    {
+      "name": "H5-code-inline-not-artifact",
+      "schema": "ExecutionSubmit",
+      "value": {
+        "executionId": "execution.one",
+        "runId": "run.one",
+        "conversationId": "conversation.one",
+        "agentId": "agent.one",
+        "requestDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "deadlineUtc": "2026-09-05T12:05:00.000Z",
+        "target": {
+          "kind": "host_selector",
+          "deviceId": "device.one",
+          "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+          "targetKind": "Grasshopper",
+          "scope": "GhComponent",
+          "documentId": "22222222-2222-4222-8222-222222222222",
+          "componentId": "33333333-3333-4333-8333-333333333333"
+        },
+        "operationOrCode": {
+          "kind": "code",
+          "lane": "GhCode",
+          "fullCode": "return null;"
+        },
+        "inputBindings": [],
+        "projectId": "project.one"
+      },
+      "description": "Code crosses via artifact ref."
+    },
+    {
+      "name": "H5-raw-report-path-leak",
+      "schema": "ReportSummary",
+      "value": {
+        "success": true,
+        "status": "succeeded",
+        "code": "",
+        "summary": "Available targets inspected.",
+        "compilation": {
+          "phase": "None",
+          "succeeded": false,
+          "diagnostics": []
+        },
+        "effects": null,
+        "target": null,
+        "warnings": [],
+        "localPath": "C:\\Users\\secret\\file.gh"
+      },
+      "description": "Raw local fields never cross public boundary."
+    },
+    {
+      "name": "H5-inconsistent-report-success",
+      "schema": "ReportSummary",
+      "value": {
+        "success": true,
+        "status": "failed",
+        "code": "CompileFailed",
+        "summary": "Available targets inspected.",
+        "compilation": {
+          "phase": "None",
+          "succeeded": false,
+          "diagnostics": []
+        },
+        "effects": null,
+        "target": null,
+        "warnings": []
+      },
+      "description": "success is equivalent to succeeded status."
+    },
+    {
+      "name": "H6-generated-missing-run",
+      "schema": "Artifact",
+      "value": {
+        "artifactId": "artifact.reference",
+        "version": 1,
+        "projectId": "project.one",
+        "name": "reference.png",
+        "origin": "generated",
+        "mediaType": "image/png",
+        "kind": "image",
+        "size": 3,
+        "contentHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "availability": "available",
+        "previewRefs": [],
+        "uploadedBy": "principal.one",
+        "parentRefs": [],
+        "createdAt": "2026-09-05T12:00:00.000Z"
+      },
+      "description": "Generated artifact requires source run."
+    },
+    {
+      "name": "H7-finished-without-terminal",
+      "schema": "ProductEvent",
+      "value": {
+        "schemaVersion": "aimo/events/v1",
+        "eventId": "event.two",
+        "conversationId": "conversation.one",
+        "runId": "run.one",
+        "sequence": 2,
+        "type": "run.finished",
+        "occurredAt": "2026-09-05T12:00:00.000Z",
+        "payload": {
+          "runId": "run.one",
+          "conversationId": "conversation.one",
+          "phase": "accepted",
+          "outcome": null,
+          "acceptedAt": "2026-09-05T12:00:00.000Z",
+          "revision": 1,
+          "eventCursor": 1
+        }
+      },
+      "description": "run.finished must contain terminal receipt."
+    },
+    {
+      "name": "H5-compose-unknown-field",
+      "schema": "ComposeCall",
+      "value": {
+        "kind": "compose",
+        "action": "ComponentScaffold",
+        "spec": {
+          "displayLabel": "AiMo panel",
+          "summary": "Controlled panel controller",
+          "inputs": [
+            {
+              "name": "size",
+              "type": "double",
+              "access": "Item"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "result",
+              "type": "double",
+              "access": "Item"
+            }
+          ],
+          "display_label": "wrong alias"
+        }
+      },
+      "description": "Canonical Composer spec rejects aliases."
+    },
+    {
+      "name": "H5-compose-empty-apply",
+      "schema": "ComposeCall",
+      "value": {
+        "kind": "compose",
+        "action": "ComponentApply",
+        "spec": {
+          "displayLabel": "AiMo panel",
+          "summary": "Controlled panel controller",
+          "inputs": [
+            {
+              "name": "size",
+              "type": "double",
+              "access": "Item"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "result",
+              "type": "double",
+              "access": "Item"
+            }
+          ],
+          "body": [
+            "   "
+          ]
+        }
+      },
+      "description": "ComponentApply cannot clear a user script via an empty body."
+    },
+    {
+      "name": "W8-intent-purpose-on-containment",
+      "schema": "DesignGraphRelationUpdate",
+      "value": {
+        "kind": "contains",
+        "sourceResourceId": "res-a",
+        "targetResourceId": "res-b",
+        "purpose": "reference",
+        "provenance": "user"
+      },
+      "description": "Intent purposes only apply to reference links."
+    },
+    {
+      "name": "W8-intent-link-without-provenance",
+      "schema": "DesignGraphRelationUpdate",
+      "value": {
+        "kind": "references",
+        "sourceResourceId": "res-a",
+        "targetResourceId": "res-b",
+        "purpose": "compare"
+      },
+      "description": "An intent link states whether it is a suggestion or confirmed."
+    },
+    {
+      "name": "W8-file-resource-without-location",
+      "schema": "DesignResourceCreate",
+      "value": {
+        "kind": "file",
+        "title": "Site.3dm"
+      },
+      "description": "A file resource needs a device path or upload location."
+    },
+    {
+      "name": "W8-relation-context-over-limit",
+      "schema": "DesignRelationContext",
+      "value": {
+        "schemaVersion": "aimo/relation-context/v1",
+        "inputResourceIds": [
+          "res-a"
+        ],
+        "links": [
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          },
+          {
+            "relationId": "rel-1",
+            "purpose": "reference",
+            "note": "only the vertical rhythm",
+            "sourceVersion": "artifact:photo-1@1",
+            "targetVersion": "generation:4",
+            "stale": false,
+            "source": {
+              "resourceId": "res-a",
+              "kind": "artifact",
+              "title": "Facade photo",
+              "version": "artifact:photo-1@1",
+              "inInputSet": true
+            },
+            "target": {
+              "resourceId": "live:0123456789abcdef0123456789abcdef01234567",
+              "kind": "live_document",
+              "title": "Tower.3dm",
+              "version": "generation:4",
+              "inInputSet": false
+            }
+          }
+        ],
+        "totalLinks": 51,
+        "truncated": false
+      },
+      "description": "Relation context carries at most 50 links."
+    },
+    {
+      "name": "F1-workflow-run-controls-second-scheduler",
+      "schema": "DesignWorkflowRunControls",
+      "value": {
+        "workflowRunId": "run-wf-1",
+        "runPhase": "cancelling",
+        "runOutcome": null,
+        "scheduling": {
+          "order": "parallel",
+          "workPackageId": "run-wf-1",
+          "activeInstancePath": [
+            "n2"
+          ],
+          "delegation": "none",
+          "workerExecutionIds": [],
+          "writers": [
+            {
+              "target": {
+                "kind": "router_local",
+                "deviceId": "device.one"
+              },
+              "instancePaths": [
+                [
+                  "n1"
+                ],
+                [
+                  "n2"
+                ]
+              ],
+              "otherActiveRuns": [
+                {
+                  "workflowRunId": "run-wf-2",
+                  "instancePaths": [
+                    [
+                      "n1"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "lane": "host"
+        },
+        "cancel": {
+          "state": "requested",
+          "requested": true,
+          "modelStopped": false,
+          "executions": [
+            {
+              "executionId": "exec-2",
+              "instancePath": [
+                "n2"
+              ],
+              "cancelState": "acknowledged",
+              "terminalConfirmed": false
+            }
+          ]
+        },
+        "workerUsage": {
+          "rawUsed": 1500,
+          "inputEquivalent": 1200,
+          "cost": 0.0042,
+          "priceIncomplete": false,
+          "cacheHitRatio": null,
+          "observedAt": 1790000000000
+        },
+        "nodes": [
+          {
+            "instancePath": [
+              "n1"
+            ],
+            "effects": "writes_host",
+            "stepStatus": "completed",
+            "executionIds": [
+              "exec-1"
+            ]
+          },
+          {
+            "instancePath": [
+              "n2"
+            ],
+            "effects": "writes_host",
+            "stepStatus": "running",
+            "executionIds": [
+              "exec-2"
+            ]
+          }
+        ],
+        "adoption": [
+          {
+            "areaId": "area-1",
+            "artifactRef": {
+              "artifactId": "artifact-1",
+              "version": 1
+            },
+            "instancePath": [
+              "n1"
+            ]
+          }
+        ]
+      },
+      "description": "Run controls cannot claim another scheduling order or a lane; workflow runs have no second scheduler."
+    },
+    {
+      "name": "TDG-link-purpose-request-with-purpose",
+      "schema": "DesignRelationPurposeSuggestionRequest",
+      "value": {
+        "sourceResourceId": "res-a",
+        "targetResourceId": "res-b",
+        "purpose": "reference"
+      },
+      "description": "The client cannot choose the suggested purpose."
+    },
+    {
+      "name": "TDG-link-purpose-request-missing-target",
+      "schema": "DesignRelationPurposeSuggestionRequest",
+      "value": {
+        "sourceResourceId": "res-a"
+      },
+      "description": "A suggestion names both link endpoints."
+    },
+    {
+      "name": "TDG-link-purpose-fallback-with-purpose",
+      "schema": "DesignRelationPurposeSuggestion",
+      "value": {
+        "relation": {
+          "relationId": "rel-suggested-1",
+          "projectId": "project-1",
+          "kind": "references",
+          "sourceResourceId": "res-a",
+          "targetResourceId": "res-b",
+          "owner": "user",
+          "purpose": "reference",
+          "provenance": "decision_gate",
+          "sourceVersion": "artifact:photo-1@1",
+          "revision": 0,
+          "createdAt": "2026-09-24T08:00:00.000Z",
+          "updatedAt": "2026-09-24T08:00:00.000Z"
+        },
+        "status": "suggested",
+        "suggestion": {
+          "gate": "link_purpose",
+          "purpose": "reference",
+          "fallback": true,
+          "reason": "low_confidence",
+          "suggestedAt": "2026-09-24T08:00:00.000Z"
+        }
+      },
+      "description": "A fallback never carries a non-fallback purpose."
+    },
+    {
+      "name": "TDG-link-purpose-suggested-without-result",
+      "schema": "DesignRelationPurposeSuggestion",
+      "value": {
+        "relation": {
+          "relationId": "rel-suggested-1",
+          "projectId": "project-1",
+          "kind": "references",
+          "sourceResourceId": "res-a",
+          "targetResourceId": "res-b",
+          "owner": "user",
+          "purpose": "reference",
+          "provenance": "decision_gate",
+          "sourceVersion": "artifact:photo-1@1",
+          "revision": 0,
+          "createdAt": "2026-09-24T08:00:00.000Z",
+          "updatedAt": "2026-09-24T08:00:00.000Z"
+        },
+        "status": "suggested"
+      },
+      "description": "A suggestion response carries the gate outcome."
+    },
+    {
+      "name": "TDG-link-purpose-confidence-out-of-range",
+      "schema": "DesignRelationPurposeSuggestion",
+      "value": {
+        "relation": {
+          "relationId": "rel-suggested-1",
+          "projectId": "project-1",
+          "kind": "references",
+          "sourceResourceId": "res-a",
+          "targetResourceId": "res-b",
+          "owner": "user",
+          "purpose": "reference",
+          "provenance": "decision_gate",
+          "sourceVersion": "artifact:photo-1@1",
+          "revision": 0,
+          "createdAt": "2026-09-24T08:00:00.000Z",
+          "updatedAt": "2026-09-24T08:00:00.000Z"
+        },
+        "status": "suggested",
+        "suggestion": {
+          "gate": "link_purpose",
+          "purpose": "reference",
+          "confidence": 1.4,
+          "fallback": false,
+          "suggestedAt": "2026-09-24T08:00:00.000Z"
+        }
+      },
+      "description": "Confidence is a probability in [0, 1]."
+    },
+    {
+      "name": "W3.4-support-file-parent-segment",
+      "schema": "CodeCall",
+      "value": {
+        "kind": "code",
+        "lane": "CSharpCode",
+        "codeArtifactRef": {
+          "artifactId": "artifact.entry",
+          "version": 1
+        },
+        "supportFiles": [
+          {
+            "path": "lib/../Escape.cs",
+            "artifactRef": {
+              "artifactId": "artifact.lib",
+              "version": 1
+            }
+          }
+        ]
+      },
+      "description": "Package paths are portable relative .cs paths without dot segments."
+    },
+    {
+      "name": "W3.4-support-file-not-csharp",
+      "schema": "CodeCall",
+      "value": {
+        "kind": "code",
+        "lane": "CSharpCode",
+        "codeArtifactRef": {
+          "artifactId": "artifact.entry",
+          "version": 1
+        },
+        "supportFiles": [
+          {
+            "path": "lib/data.json",
+            "artifactRef": {
+              "artifactId": "artifact.lib",
+              "version": 1
+            }
+          }
+        ]
+      },
+      "description": "Only C# source files join the package compilation."
+    },
+    {
+      "name": "W3.4-support-files-in-sequence",
+      "schema": "SequenceCall",
+      "value": {
+        "kind": "sequence",
+        "onFailure": "Abort",
+        "steps": [
+          {
+            "kind": "code",
+            "lane": "CSharpCode",
+            "codeArtifactRef": {
+              "artifactId": "artifact.entry",
+              "version": 1
+            },
+            "supportFiles": [
+              {
+                "path": "Lib.cs",
+                "artifactRef": {
+                  "artifactId": "artifact.lib",
+                  "version": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "description": "The Router accepts support files only on a single CSharpCode run."
+    },
+    {
+      "name": "W3.5-open-exact-without-module",
+      "schema": "CanvasDocumentAction",
+      "value": {
+        "clientRequestId": "open-exact.two",
+        "action": "open_exact",
+        "target": {
+          "kind": "host_selector",
+          "deviceId": "device.one",
+          "hostInstanceId": "5a0f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b",
+          "targetKind": "Grasshopper",
+          "scope": "GhDocument",
+          "documentId": "6b1f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b"
+        }
+      },
+      "description": "Exact open requires the pinned module version."
+    },
+    {
+      "name": "W3.5-open-with-module-ref",
+      "schema": "CanvasDocumentAction",
+      "value": {
+        "clientRequestId": "open.one",
+        "action": "open",
+        "target": {
+          "kind": "host_selector",
+          "deviceId": "device.one",
+          "hostInstanceId": "5a0f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b",
+          "targetKind": "Grasshopper",
+          "scope": "GhDocument",
+          "documentId": "6b1f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b"
+        },
+        "artifactRef": {
+          "artifactId": "artifact.gh",
+          "version": 1
+        },
+        "moduleRef": {
+          "moduleId": "module.gh.one",
+          "version": 2
+        }
+      },
+      "description": "Only exact open accepts a module reference."
+    },
+    {
+      "name": "W8.4-discovered-relative-path",
+      "schema": "DiscoveredTarget",
+      "value": {
+        "target": {
+          "kind": "host_selector",
+          "deviceId": "device.one",
+          "hostInstanceId": "5a0f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b",
+          "targetKind": "Rhino",
+          "scope": "RhinoDocument",
+          "documentId": "6b1f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b"
+        },
+        "observation": {
+          "state": "available",
+          "observedAt": "2026-09-24T08:00:00Z"
+        },
+        "availability": "Ready",
+        "displayName": "Site.3dm",
+        "filePath": "Projects\\Site.3dm"
+      },
+      "description": "A discovered document path must be absolute."
+    },
+    {
+      "name": "W8.4-discovered-path-control-character",
+      "schema": "DiscoveredTarget",
+      "value": {
+        "target": {
+          "kind": "host_selector",
+          "deviceId": "device.one",
+          "hostInstanceId": "5a0f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b",
+          "targetKind": "Rhino",
+          "scope": "RhinoDocument",
+          "documentId": "6b1f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b"
+        },
+        "observation": {
+          "state": "available",
+          "observedAt": "2026-09-24T08:00:00Z"
+        },
+        "availability": "Ready",
+        "displayName": "Site.3dm",
+        "filePath": "D:\\Projects\\Site\n.3dm"
+      },
+      "description": "A discovered document path cannot contain control characters."
+    },
+    {
+      "name": "W8.4-file-resource-location-and-document",
+      "schema": "DesignResourceCreate",
+      "value": {
+        "kind": "file",
+        "title": "Site.3dm",
+        "location": {
+          "deviceId": "device.one",
+          "path": "D:\\Projects\\Site.3dm"
+        },
+        "fromDocument": {
+          "deviceId": "device.one",
+          "hostInstanceId": "5a0f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b",
+          "targetKind": "Rhino",
+          "documentId": "6b1f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b"
+        }
+      },
+      "description": "A path reference names either a declared location or an observed document, not both."
+    },
+    {
+      "name": "W8.4-live-document-from-document",
+      "schema": "DesignResourceCreate",
+      "value": {
+        "kind": "live_document",
+        "title": "Site.3dm",
+        "fromDocument": {
+          "deviceId": "device.one",
+          "hostInstanceId": "5a0f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b",
+          "targetKind": "Rhino",
+          "documentId": "6b1f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b"
+        }
+      },
+      "description": "fromDocument is only for file resources."
+    },
+    {
+      "name": "W8.4-save-as-with-path-resource",
+      "schema": "CanvasDocumentAction",
+      "value": {
+        "clientRequestId": "save.one",
+        "action": "save_as",
+        "target": {
+          "kind": "host_selector",
+          "deviceId": "device.one",
+          "hostInstanceId": "5a0f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b",
+          "targetKind": "Rhino",
+          "scope": "RhinoDocument",
+          "documentId": "6b1f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b"
+        },
+        "name": "Site.3dm",
+        "resourceId": "file-res.one"
+      },
+      "description": "Only open takes a file resource."
+    },
+    {
+      "name": "DW7.1-task-step-evidence-without-readiness",
+      "schema": "TaskPlan",
+      "value": {
+        "schemaVersion": "aimo/task-plan/v1",
+        "planId": "plan-1",
+        "runId": "run-1",
+        "revision": 3,
+        "goal": "立面细节迁移",
+        "steps": [
+          {
+            "stepId": "step-model",
+            "title": "建立立面模块",
+            "activity": "",
+            "proposedStatus": "pending",
+            "status": "pending",
+            "dependencies": [
+              "step-survey"
+            ],
+            "artifactRefs": [],
+            "messageIds": [],
+            "toolCallIds": [],
+            "kind": "execution",
+            "method": "aimo-design/facade-transfer",
+            "inputEvidence": [
+              {
+                "kind": "artifact",
+                "artifactRef": {
+                  "artifactId": "mapping-1",
+                  "version": 2
+                }
+              }
+            ],
+            "readiness": "stale"
+          }
+        ],
+        "updatedAt": "2026-09-24T00:00:00.000Z"
+      },
+      "description": "Every projected evidence entry states its derived readiness."
+    },
+    {
+      "name": "C9.2-mark-region-outside-image",
+      "schema": "TaskActionDecision",
+      "value": {
+        "expectedRevision": 0,
+        "clientRequestId": "decision-1",
+        "answers": [
+          {
+            "questionId": "where",
+            "kind": "text",
+            "text": "",
+            "mark": {
+              "artifactRef": {
+                "artifactId": "sketch-1",
+                "version": 1
+              },
+              "sourceArtifactRef": {
+                "artifactId": "plan-1",
+                "version": 3
+              },
+              "region": {
+                "x": 0,
+                "y": 0,
+                "width": 1.5,
+                "height": 1
+              }
+            }
+          }
+        ]
+      },
+      "description": "A mark region is normalized to the image."
+    },
+    {
+      "name": "C9.2-mark-on-choice-answer",
+      "schema": "TaskActionDecision",
+      "value": {
+        "expectedRevision": 0,
+        "clientRequestId": "decision-1",
+        "answers": [
+          {
+            "questionId": "pick",
+            "kind": "choice",
+            "optionId": "a",
+            "mark": {
+              "artifactRef": {
+                "artifactId": "sketch-1",
+                "version": 1
+              },
+              "sourceArtifactRef": {
+                "artifactId": "plan-1",
+                "version": 3
+              },
+              "region": {
+                "x": 0.1,
+                "y": 0.2,
+                "width": 0.3,
+                "height": 0.4
+              }
+            }
+          }
+        ]
+      },
+      "description": "Only text answers carry marks."
+    },
+    {
+      "name": "WS4.1-openspec-name-not-kebab",
+      "schema": "ProjectOpenSpecName",
+      "value": "../etc",
+      "description": "OpenSpec names are kebab-case identifiers only."
+    },
+    {
+      "name": "WS4.1-openspec-kind-unknown",
+      "schema": "ProjectOpenSpecKind",
+      "value": "archive",
+      "description": "Only change and spec are readable kinds."
+    },
+    {
+      "name": "WS4.1-file-path-absolute",
+      "schema": "ProjectFilePath",
+      "value": "/etc/passwd",
+      "description": "Project file paths are relative to the project folder."
+    },
+    {
+      "name": "WS4.1-file-path-nul",
+      "schema": "ProjectFilePath",
+      "value": "a\u0000b",
+      "description": "Project file paths never contain NUL."
+    },
+    {
+      "name": "WS4.1-file-entry-unknown-type",
+      "schema": "ProjectFileEntry",
+      "value": {
+        "name": "x",
+        "path": "x",
+        "type": "socket",
+        "size": 0,
+        "modifiedAt": "2026-09-25T00:00:00.000Z"
+      },
+      "description": "Entry types are file, directory, symlink or other."
+    },
+    {
+      "name": "WS4.1-file-list-extra-field",
+      "schema": "ProjectFileList",
+      "value": {
+        "path": "",
+        "entries": [],
+        "truncated": false,
+        "hostPath": "/var/lib/aimo/projects/p"
+      },
+      "description": "Listings never carry host paths."
+    },
+    {
+      "name": "DW8.6-device-file-read-relative-path",
+      "schema": "ExecutionResult",
+      "value": {
+        "snapshot": {
+          "executionId": "execution.one",
+          "revision": 1,
+          "dispatchState": "terminal",
+          "cancelState": "none",
+          "outcome": "succeeded",
+          "resultCompleteness": "complete",
+          "targetObservation": {
+            "state": "unknown",
+            "observedAt": null
+          },
+          "artifactRefs": []
+        },
+        "report": {
+          "success": true,
+          "status": "succeeded",
+          "code": "",
+          "summary": "Available targets inspected.",
+          "compilation": {
+            "phase": "None",
+            "succeeded": false,
+            "diagnostics": []
+          },
+          "effects": null,
+          "target": null,
+          "warnings": []
+        },
+        "sourceEvidence": "router_response",
+        "deviceFileReads": [
+          {
+            "slot": {
+              "kind": "parameter",
+              "pointer": "/Path"
+            },
+            "path": "models/site.3dm",
+            "version": {
+              "size": 13,
+              "mtime": "2026-09-25T01:00:00.000Z",
+              "sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          }
+        ]
+      },
+      "description": "A device file read names an absolute saved path, never a relative one."
+    },
+    {
+      "name": "DW8.6-device-file-read-without-hash",
+      "schema": "ExecutionResult",
+      "value": {
+        "snapshot": {
+          "executionId": "execution.one",
+          "revision": 1,
+          "dispatchState": "terminal",
+          "cancelState": "none",
+          "outcome": "succeeded",
+          "resultCompleteness": "complete",
+          "targetObservation": {
+            "state": "unknown",
+            "observedAt": null
+          },
+          "artifactRefs": []
+        },
+        "report": {
+          "success": true,
+          "status": "succeeded",
+          "code": "",
+          "summary": "Available targets inspected.",
+          "compilation": {
+            "phase": "None",
+            "succeeded": false,
+            "diagnostics": []
+          },
+          "effects": null,
+          "target": null,
+          "warnings": []
+        },
+        "sourceEvidence": "router_response",
+        "deviceFileReads": [
+          {
+            "slot": {
+              "kind": "parameter",
+              "pointer": "/Path"
+            },
+            "path": "C:\\models\\site.3dm",
+            "version": {
+              "size": 13,
+              "mtime": "2026-09-25T01:00:00.000Z"
+            }
+          }
+        ]
+      },
+      "description": "A device file read always carries the hash of the bytes read."
+    },
+    {
+      "name": "DW5.3-representation-save-without-request-id",
+      "schema": "DesignRepresentationSave",
+      "value": {
+        "representation": {
+          "representationId": "rep",
+          "kind": "plan",
+          "sourceRef": {
+            "sourceModelRef": {
+              "artifactId": "model",
+              "version": 2
+            }
+          },
+          "coordinateFrame": {
+            "system": "view_2d",
+            "unit": "m",
+            "dimension": 2,
+            "name": "plan"
+          },
+          "viewBinding": {
+            "viewId": "plan",
+            "viewVersion": 1,
+            "viewType": "plan",
+            "sourceModelRef": {
+              "artifactId": "model",
+              "version": 2
+            },
+            "camera": {
+              "position": [
+                0,
+                0,
+                50
+              ],
+              "target": [
+                0,
+                0,
+                0
+              ],
+              "up": [
+                0,
+                1,
+                0
+              ],
+              "fov": 45,
+              "near": 0.1,
+              "far": 1000
+            },
+            "transformToWorld": {
+              "fromFrame": {
+                "system": "view_2d",
+                "unit": "m",
+                "dimension": 2,
+                "name": "plan"
+              },
+              "toFrame": {
+                "system": "world_3d",
+                "unit": "mm",
+                "dimension": 3
+              },
+              "matrix": [
+                1,
+                0,
+                0,
+                100,
+                0,
+                1,
+                0,
+                200,
+                0,
+                0,
+                1,
+                7500,
+                0,
+                0,
+                0,
+                1
+              ],
+              "unitScale": 1000
+            }
+          },
+          "coordinateTransform": {
+            "fromFrame": {
+              "system": "view_2d",
+              "unit": "m",
+              "dimension": 2,
+              "name": "plan"
+            },
+            "toFrame": {
+              "system": "world_3d",
+              "unit": "mm",
+              "dimension": 3
+            },
+            "matrix": [
+              1,
+              0,
+              0,
+              100,
+              0,
+              1,
+              0,
+              200,
+              0,
+              0,
+              1,
+              7500,
+              0,
+              0,
+              0,
+              1
+            ],
+            "unitScale": 1000
+          },
+          "elementMapping": {
+            "meaning": "visual_reference",
+            "hasObjectMapping": false
+          }
+        }
+      },
+      "description": "Saving a representation needs a request identity for idempotent replay."
+    },
+    {
+      "name": "XP-entry-lifecycle-unknown-action",
+      "schema": "ExperienceEntryLifecycle",
+      "description": "Only archive and restore are lifecycle actions from the Libraries section",
+      "value": {
+        "libraryId": "p1",
+        "action": "delete",
+        "expectedRevision": 1
+      }
+    },
+    {
+      "name": "target-recovery-select-without-target",
+      "schema": "TargetRecoveryRequest",
+      "value": {
+        "action": "select",
+        "expectedRevision": 0
+      },
+      "description": "Selecting requires an explicit target."
+    },
+    {
+      "name": "target-recovery-too-many-candidates",
+      "schema": "TargetRecovery",
+      "value": {
+        "status": "awaiting_confirmation",
+        "revision": 0,
+        "reason": "target_not_ready",
+        "previousTarget": {
+          "kind": "host_selector",
+          "deviceId": "device.one",
+          "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+          "targetKind": "Rhino",
+          "scope": "RhinoDocument",
+          "documentId": "22222222-2222-4222-8222-222222222222"
+        },
+        "previous": {
+          "deviceName": "Designer PC",
+          "hostKind": "Rhino",
+          "documentName": "Original model",
+          "filePath": "D:\\Projects\\Original.3dm",
+          "labelSource": "design_resource"
+        },
+        "candidates": [
+          {
+            "target": {
+              "kind": "host_selector",
+              "deviceId": "device.one",
+              "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+              "targetKind": "Rhino",
+              "scope": "RhinoDocument",
+              "documentId": "33333333-3333-4333-8333-333333333333"
+            },
+            "hostKind": "Rhino"
+          },
+          {
+            "target": {
+              "kind": "host_selector",
+              "deviceId": "device.one",
+              "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+              "targetKind": "Rhino",
+              "scope": "RhinoDocument",
+              "documentId": "33333333-3333-4333-8333-333333333333"
+            },
+            "hostKind": "Rhino"
+          },
+          {
+            "target": {
+              "kind": "host_selector",
+              "deviceId": "device.one",
+              "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+              "targetKind": "Rhino",
+              "scope": "RhinoDocument",
+              "documentId": "33333333-3333-4333-8333-333333333333"
+            },
+            "hostKind": "Rhino"
+          },
+          {
+            "target": {
+              "kind": "host_selector",
+              "deviceId": "device.one",
+              "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+              "targetKind": "Rhino",
+              "scope": "RhinoDocument",
+              "documentId": "33333333-3333-4333-8333-333333333333"
+            },
+            "hostKind": "Rhino"
+          },
+          {
+            "target": {
+              "kind": "host_selector",
+              "deviceId": "device.one",
+              "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+              "targetKind": "Rhino",
+              "scope": "RhinoDocument",
+              "documentId": "33333333-3333-4333-8333-333333333333"
+            },
+            "hostKind": "Rhino"
+          },
+          {
+            "target": {
+              "kind": "host_selector",
+              "deviceId": "device.one",
+              "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+              "targetKind": "Rhino",
+              "scope": "RhinoDocument",
+              "documentId": "33333333-3333-4333-8333-333333333333"
+            },
+            "hostKind": "Rhino"
+          },
+          {
+            "target": {
+              "kind": "host_selector",
+              "deviceId": "device.one",
+              "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+              "targetKind": "Rhino",
+              "scope": "RhinoDocument",
+              "documentId": "33333333-3333-4333-8333-333333333333"
+            },
+            "hostKind": "Rhino"
+          },
+          {
+            "target": {
+              "kind": "host_selector",
+              "deviceId": "device.one",
+              "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+              "targetKind": "Rhino",
+              "scope": "RhinoDocument",
+              "documentId": "33333333-3333-4333-8333-333333333333"
+            },
+            "hostKind": "Rhino"
+          },
+          {
+            "target": {
+              "kind": "host_selector",
+              "deviceId": "device.one",
+              "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+              "targetKind": "Rhino",
+              "scope": "RhinoDocument",
+              "documentId": "33333333-3333-4333-8333-333333333333"
+            },
+            "hostKind": "Rhino"
+          }
+        ],
+        "candidatesTruncated": false,
+        "discoveryComplete": true,
+        "observedAt": "2026-10-05T12:00:00.000Z",
+        "detectedAt": "2026-10-05T12:00:01.000Z"
+      },
+      "description": "Recovery candidates are bounded to eight."
+    },
+    {
+      "name": "target-recovery-refresh-with-target",
+      "schema": "TargetRecoveryRequest",
+      "value": {
+        "action": "refresh",
+        "expectedRevision": 0,
+        "target": {
+          "kind": "host_selector",
+          "deviceId": "device.one",
+          "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+          "targetKind": "Rhino",
+          "scope": "RhinoDocument",
+          "documentId": "33333333-3333-4333-8333-333333333333"
+        }
+      },
+      "description": "Only select may carry a target."
+    },
+    {
+      "name": "target-recovery-history_only-with-target",
+      "schema": "TargetRecoveryRequest",
+      "value": {
+        "action": "history_only",
+        "expectedRevision": 0,
+        "target": {
+          "kind": "host_selector",
+          "deviceId": "device.one",
+          "hostInstanceId": "11111111-1111-4111-8111-111111111111",
+          "targetKind": "Rhino",
+          "scope": "RhinoDocument",
+          "documentId": "33333333-3333-4333-8333-333333333333"
+        }
+      },
+      "description": "Only select may carry a target."
+    },
+    {
+      "name": "document-lineage-file-info-mixed",
+      "schema": "DeviceFileInfo",
+      "value": {
+        "size": 1,
+        "mtime": "2026-10-05T08:00:00.000Z",
+        "unavailable": "error"
+      },
+      "description": "Metadata and an unavailable reason are exclusive."
+    },
+    {
+      "name": "document-lineage-version-no-hash",
+      "schema": "DesignDocumentVersion",
+      "value": {
+        "seq": 1,
+        "observedAt": "2026-10-05T08:00:00.000Z",
+        "size": 1,
+        "mtime": "2026-10-05T08:00:00.000Z",
+        "source": "manual",
+        "sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "description": "Versions never carry content hashes."
+    },
+    {
+      "name": "VC1-label-selection-outside-capture",
+      "schema": "CanvasDocumentAction",
+      "value": {
+        "clientRequestId": "snap.one",
+        "action": "snapshot",
+        "target": {
+          "kind": "host_selector",
+          "deviceId": "device.one",
+          "hostInstanceId": "5a0f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b",
+          "targetKind": "Rhino",
+          "scope": "RhinoDocument",
+          "documentId": "6b1f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b"
+        },
+        "labelSelection": false
+      },
+      "description": "labelSelection belongs to view_capture only."
+    },
+    {
+      "name": "VC1-restore-without-record",
+      "schema": "CanvasDocumentAction",
+      "value": {
+        "clientRequestId": "restore.two",
+        "action": "view_restore",
+        "target": {
+          "kind": "host_selector",
+          "deviceId": "device.one",
+          "hostInstanceId": "5a0f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b",
+          "targetKind": "Rhino",
+          "scope": "RhinoDocument",
+          "documentId": "6b1f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b"
+        }
+      },
+      "description": "Restore must name a capture record."
+    },
+    {
+      "name": "CA1-stroke-annotation-empty-text",
+      "schema": "Annotation",
+      "value": {
+        "annotationId": "annotation.one",
+        "artifactRef": {
+          "artifactId": "artifact.one",
+          "version": 1
+        },
+        "pageId": "page-1",
+        "coordinateSpace": {
+          "kind": "normalized",
+          "width": 1,
+          "height": 1
+        },
+        "color": "#E5484D",
+        "kind": "stroke",
+        "points": [
+          {
+            "x": 0.1,
+            "y": 0.1
+          },
+          {
+            "x": 0.4,
+            "y": 0.1
+          },
+          {
+            "x": 0.4,
+            "y": 0.3
+          },
+          {
+            "x": 0.1,
+            "y": 0.3
+          },
+          {
+            "x": 0.1,
+            "y": 0.1
+          }
+        ],
+        "width": 0.01,
+        "text": ""
+      },
+      "description": "A note is never empty."
+    },
+    {
+      "name": "local-draft-upload-bad-hash",
+      "schema": "UploadRequest",
+      "value": {
+        "name": "reference.png",
+        "mediaType": "image/png",
+        "size": 3,
+        "purpose": "reference",
+        "kind": "image",
+        "parentRefs": [],
+        "clientRequestId": "draft.intent.one",
+        "expectedContentHash": "md5:unverified"
+      },
+      "description": "Expected content identity must be exact SHA-256."
+    },
+    {
+      "name": "local-draft-completed-without-artifact",
+      "schema": "UploadIntentStatus",
+      "value": {
+        "state": "completed",
+        "ticket": {
+          "uploadId": "upload.one",
+          "maxBytes": 3,
+          "expiresAt": "2026-10-06T12:00:00.000Z",
+          "uploadUrl": "/api/v1/uploads/upload.one/content",
+          "uploadToken": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "description": "A completed recovery response must contain the durable artifact receipt."
+    },
+    {
+      "name": "W1-unknown-sandbox-rejected",
+      "schema": "LocalAgentRuntime",
+      "value": {
+        "available": true,
+        "sandbox": "wsl",
+        "protocolVersion": 2,
+        "mode": "tool-executor"
+      },
+      "description": "Only verified backend identities are admitted."
+    },
+    {
+      "name": "W1-duplicate-operations-rejected",
+      "schema": "LocalAgentRuntime",
+      "value": {
+        "available": true,
+        "sandbox": "srt-windows",
+        "protocolVersion": 2,
+        "mode": "tool-executor",
+        "operations": [
+          "read",
+          "read"
+        ]
+      },
+      "description": "Advertised operations are a set."
+    },
+    {
+      "name": "W1-unknown-operation-kind-rejected",
+      "schema": "LocalToolOperation",
+      "value": {
+        "kind": "cmd",
+        "arguments": {}
+      },
+      "description": "Operation kinds are a closed set."
+    }
+  ],
+  "digestVectors": [
+    {
+      "name": "execution-submit-canonical",
+      "input": {
+        "executionId": "execution.one",
+        "runId": "run.one",
+        "conversationId": "conversation.one",
+        "agentId": "agent.one",
+        "requestDigest": "sha256:8b476dff88805ef667696d2dc728afb5af68da47f691971374eb8ee7a88f416c",
+        "deadlineUtc": "2026-09-05T12:05:00.000Z",
+        "target": {
+          "kind": "router_local",
+          "deviceId": "device.one"
+        },
+        "operationOrCode": {
+          "kind": "operation",
+          "name": "router_status",
+          "version": "1.0.0",
+          "parameters": {}
+        },
+        "inputBindings": [],
+        "projectId": "project.one"
+      },
+      "expectedDigest": "sha256:8b476dff88805ef667696d2dc728afb5af68da47f691971374eb8ee7a88f416c"
+    }
+  ]
+}

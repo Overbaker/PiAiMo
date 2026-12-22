@@ -1,0 +1,80 @@
+{
+  "Document": {
+    "deviceId": "local.capture",
+    "hostInstanceId": "5a0f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b",
+    "targetKind": "Rhino",
+    "documentId": "6b1f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b"
+  },
+  "Viewport": {
+    "Id": "7c1f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b",
+    "Name": null,
+    "DisplayModeId": null,
+    "DisplayMode": null,
+    "Projection": "Parallel",
+    "IsPageView": false,
+    "CameraValid": true,
+    "CameraLocation": {
+      "X": 10.0,
+      "Y": -20.0,
+      "Z": 15.0
+    },
+    "CameraTarget": {
+      "X": 0.0,
+      "Y": 0.0,
+      "Z": 0.0
+    },
+    "CameraUp": {
+      "X": 0.0,
+      "Y": 0.0,
+      "Z": 1.0
+    },
+    "LensLengthMillimeters": null,
+    "Width": 5120,
+    "Height": 2880
+  },
+  "Selection": {
+    "Objects": [
+      {
+        "Id": "1e1f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b",
+        "ObjectType": null,
+        "Layer": null,
+        "Name": null,
+        "BoundingBoxMin": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "BoundingBoxMax": {
+          "X": 600.0,
+          "Y": 600.0,
+          "Z": 4200.0
+        },
+        "ScreenBox": {
+          "X": 1280.0,
+          "Y": 720.0,
+          "W": 2560.0,
+          "H": 1440.0
+        }
+      },
+      {
+        "Id": "2e1f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b",
+        "ObjectType": "Brep",
+        "Layer": "Default",
+        "Name": "",
+        "BoundingBoxMin": null,
+        "BoundingBoxMax": null,
+        "ScreenBox": null
+      }
+    ],
+    "TotalCount": 2,
+    "Truncated": false,
+    "SubObjects": null,
+    "Grips": null
+  },
+  "Details": [
+    {
+      "Id": "1e1f3b7e-1c2d-4e5f-8a9b-0c1d2e3f4a5b",
+      "UserStrings": null
+    }
+  ]
+}

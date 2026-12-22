@@ -1,0 +1,33 @@
+{
+  "providers": {
+    "openai-codex": {
+      "models": [
+        {
+          "id": "gpt-6-astra",
+          "contextWindow": 800000
+        }
+      ]
+    }
+  },
+  "models": {
+    "parent": {
+      "provider": "openai-codex",
+      "id": "gpt-6-astra",
+      "thinkingLevel": "high",
+      "contextWindow": 800000
+    },
+    "compaction": {
+      "provider": "openai-codex",
+      "id": "gpt-6-luna",
+      "thinkingLevel": "medium"
+    },
+    "classifier": {
+      "provider": "openai-codex",
+      "id": "gpt-6-luna"
+    },
+    "visualReview": {
+      "provider": "openai-codex",
+      "id": "gpt-6-luna"
+    }
+  }
+}

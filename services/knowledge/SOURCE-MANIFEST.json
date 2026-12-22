@@ -1,0 +1,11 @@
+{
+  "repository": "https://gitea.aimo3d.org/han/medix-agent-swarm.git",
+  "commit": "81bffb44dc7f1041277567061878d7cdeb1411f5",
+  "sources": [
+    {"source":"knowledge/milvus_kb.py","sha256":"bf42534552cca048d37e75d53c9e7a4f2500ccf653b493d9ce06430dde0eb1ce","target":"knowledge_index.py","symbols":["ArchitectureKnowledgeBase","_chunk_text","add_documents","search"],"changes":"Explicit immutable embedding profile, no global singleton/cache substitution, validated offsets, stable scoped primary keys and upsert, project/profile collections, active-generation filter, preserved signed COSINE scores and file owner lock.","tests":["test_index.py","../../apps/cloud/test/knowledge.test.ts"]},
+    {"source":"knowledge/scripts/import_hardcoded_data.py","sha256":"74b0722a3c687f437d9ada6f749d67579e2f968add6c52415e8925900ccf9e2f","target":"documents.py","symbols":["parse_frontmatter","split_clauses"],"changes":"Consumes authorized text rather than scanning a development directory; no destructive collection rebuild; supplied metadata cannot grant normative authority.","tests":["test_index.py"]}
+  ],
+  "newAdapters": ["worker.py", "../../apps/cloud/src/knowledge/process.ts", "../../apps/cloud/src/knowledge/service.ts"],
+  "notImported": ["Medix AgentLoop/Swarm", "Mem0", "Redis", "Qdrant", "demo milvus_lite.db", "private config.py"],
+  "notice": "User-provided reference source adapted for AiMo. Preserve source attribution. No claim that the Medix repository carries pi-subagents' MIT license."
+}

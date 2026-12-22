@@ -1,0 +1,464 @@
+{
+  "analyze_objects": {
+    "version": "1.0.0",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "Ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "capture_viewport": {
+    "version": "1.1.0",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "AnnotateIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "FitSelection": {
+          "type": "boolean"
+        },
+        "Height": {
+          "type": "integer"
+        },
+        "ViewName": {
+          "type": "string"
+        },
+        "Width": {
+          "type": "integer"
+        },
+        "ZoomExtents": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "create_objects": {
+    "version": "1.1.0",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "Items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "Attributes": {
+                "type": "object",
+                "properties": {
+                  "Color": {
+                    "type": "object",
+                    "properties": {
+                      "A": {
+                        "type": "integer"
+                      },
+                      "B": {
+                        "type": "integer"
+                      },
+                      "G": {
+                        "type": "integer"
+                      },
+                      "R": {
+                        "type": "integer"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "A",
+                      "B",
+                      "G",
+                      "R"
+                    ]
+                  },
+                  "DeleteUserStrings": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "Layer": {
+                    "type": "string"
+                  },
+                  "Name": {
+                    "type": "string"
+                  },
+                  "SetUserStrings": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  },
+                  "Visible": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "Height": {
+                "type": "number"
+              },
+              "Kind": {
+                "type": "string",
+                "enum": [
+                  "Box",
+                  "Circle",
+                  "Cylinder",
+                  "Line",
+                  "Point",
+                  "Polyline",
+                  "Sphere"
+                ]
+              },
+              "Origin": {
+                "type": "object",
+                "properties": {
+                  "X": {
+                    "type": "number"
+                  },
+                  "Y": {
+                    "type": "number"
+                  },
+                  "Z": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "X",
+                  "Y",
+                  "Z"
+                ]
+              },
+              "Points": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "X": {
+                      "type": "number"
+                    },
+                    "Y": {
+                      "type": "number"
+                    },
+                    "Z": {
+                      "type": "number"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "X",
+                    "Y",
+                    "Z"
+                  ]
+                }
+              },
+              "Radius": {
+                "type": "number"
+              },
+              "Size": {
+                "type": "object",
+                "properties": {
+                  "X": {
+                    "type": "number"
+                  },
+                  "Y": {
+                    "type": "number"
+                  },
+                  "Z": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "X",
+                  "Y",
+                  "Z"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "Kind"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "get_document_summary": {
+    "version": "1.0.0",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  "get_objects_info": {
+    "version": "1.1.0",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "Continuation": {
+          "type": "string"
+        },
+        "Ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "IncludeGeometrySummary": {
+          "type": "boolean"
+        },
+        "IncludeUserStrings": {
+          "type": "boolean"
+        },
+        "Limit": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "measure_objects": {
+    "version": "1.0.0",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "From": {
+          "type": "object",
+          "properties": {
+            "X": {
+              "type": "number"
+            },
+            "Y": {
+              "type": "number"
+            },
+            "Z": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "X",
+            "Y",
+            "Z"
+          ]
+        },
+        "Ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "To": {
+          "type": "object",
+          "properties": {
+            "X": {
+              "type": "number"
+            },
+            "Y": {
+              "type": "number"
+            },
+            "Z": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "X",
+            "Y",
+            "Z"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "new_document": {
+    "version": "1.0.0",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "TemplatePath": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "prepare_viewport": {
+    "version": "1.0.0",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "CameraLocation": {
+          "type": "object",
+          "properties": {
+            "X": {
+              "type": "number"
+            },
+            "Y": {
+              "type": "number"
+            },
+            "Z": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "X",
+            "Y",
+            "Z"
+          ]
+        },
+        "CameraTarget": {
+          "type": "object",
+          "properties": {
+            "X": {
+              "type": "number"
+            },
+            "Y": {
+              "type": "number"
+            },
+            "Z": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "X",
+            "Y",
+            "Z"
+          ]
+        },
+        "CameraUp": {
+          "type": "object",
+          "properties": {
+            "X": {
+              "type": "number"
+            },
+            "Y": {
+              "type": "number"
+            },
+            "Z": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "X",
+            "Y",
+            "Z"
+          ]
+        },
+        "DisplayMode": {
+          "type": "string"
+        },
+        "DisplayModeId": {
+          "type": "string"
+        },
+        "FitBounds": {
+          "type": "object",
+          "properties": {
+            "Max": {
+              "type": "object",
+              "properties": {
+                "X": {
+                  "type": "number"
+                },
+                "Y": {
+                  "type": "number"
+                },
+                "Z": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "X",
+                "Y",
+                "Z"
+              ]
+            },
+            "Min": {
+              "type": "object",
+              "properties": {
+                "X": {
+                  "type": "number"
+                },
+                "Y": {
+                  "type": "number"
+                },
+                "Z": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "X",
+                "Y",
+                "Z"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "FitDocumentExtents": {
+          "type": "boolean"
+        },
+        "FitIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "LensLengthMillimeters": {
+          "type": "number"
+        },
+        "Projection": {
+          "type": "string",
+          "enum": [
+            "Parallel",
+            "Perspective",
+            "TwoPointPerspective"
+          ]
+        },
+        "ViewName": {
+          "type": "string"
+        },
+        "ViewportId": {
+          "type": "string"
+        },
+        "Zoom": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "save_document": {
+    "version": "1.1.0",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "Path": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

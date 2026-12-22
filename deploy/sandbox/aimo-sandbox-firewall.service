@@ -1,0 +1,20 @@
+# Install: cp deploy/sandbox/firewall.sh /usr/local/sbin/aimo-sandbox-firewall
+#          cp deploy/sandbox/aimo-sandbox-firewall.service /etc/systemd/system/
+#          systemctl daemon-reload && systemctl enable --now aimo-sandbox-firewall.service
+# PartOf + WantedBy docker.service: re-applied at boot and whenever docker (re)starts, before sandboxes are used.
+# No ExecStop: the rules only match aimo-sbx0 and stay in place while docker is down. Remove them explicitly with
+# `aimo-sandbox-firewall remove`.
+[Unit]
+Description=AiMo sandbox network and host firewall (aimo-sbx0)
+After=docker.service network-online.target
+Wants=network-online.target
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/aimo-sandbox-firewall apply
+ExecReload=/usr/local/sbin/aimo-sandbox-firewall apply
+
+[Install]
+WantedBy=docker.service multi-user.target

@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Console Exe:router 没有窗口。WinExe 会给它一个消息循环,窗口就有了藏身之处。 -->
+    <OutputType>Exe</OutputType>
+    <RootNamespace>AiMo.Router</RootNamespace>
+    <AssemblyName>AiMo.Router</AssemblyName>
+    <Deterministic>true</Deterministic>
+    <!-- Grasshopper 包只提供 lib/net48。GH_IO 是纯 .NET Framework 程序集，在 net8.0 下实测可正常加载。 -->
+    <NoWarn>NU1701</NoWarn>
+    <!--
+      **不用 `$(SolutionDir)`**:它只在经 .sln 构建时有定义;单独构建本工程时 MSBuild 会把它
+      回落成工程目录,产物于是落进 `AiMo.Router\AiMoOutput\lib\` —— 一个没人会去跑的地方。
+      真机上正因如此跑了一次陈旧的 exe,而构建报告的是"0 错误",看不出任何异样。
+      `MSBuildThisFileDirectory` 恒有定义,两种构建方式产出同一个路径。
+    -->
+    <OutputPath>$(MSBuildThisFileDirectory)..\AiMoOutput\lib\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <Configurations>Debug;Release;DebugGH;DebugWithRhino</Configurations>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 机器可读的第一跳 wire spec。内嵌是为了让守卫能拿它与 router 实际接受的帧对账 ——
+         放在磁盘上的一份规范只要没人对账,就会安静地漂移成一份说明性小说。 -->
+    <EmbeddedResource Include="wire-spec.v3.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AiMo.Common\AiMo.Common.csproj" />
+    <ProjectReference Include="..\AiMo.GhArchive\AiMo.GhArchive.csproj" />
+    <ProjectReference Include="..\AiMo.Router.Core\AiMo.Router.Core.csproj" />
+    <ProjectReference Include="..\AiMo.Router.Dispatch\AiMo.Router.Dispatch.csproj" />
+    <ProjectReference Include="..\AiMo.Router.NamedPipes\AiMo.Router.NamedPipes.csproj" />
+    <ProjectReference Include="..\AiMo.Compile\AiMo.Compile.csproj" />
+    <ProjectReference Include="..\AiMo.Operations\AiMo.Operations.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      router 自己执行离线归档操作,于是 GH_IO.dll 必须落到 router 的产物目录里。
+      `<Reference>` 不传递给消费者(AiMo.GhArchive 那份只管它自己的输出),所以这里必须再写一遍 ——
+      版本与 AiMo.Grasshopper / AiMo.GhArchive 逐字一致,GrasshopperVersionGuardTests 守着这一条。
+      ExcludeAssets="all" 保住"离线读归档不需要 Rhino":整包引用会把 RhinoCommon 拖进来,
+      而那种失效不会有任何编译错误提醒你。
+    -->
+    <PackageReference Include="Grasshopper" Version="8.0.23304.9001" ExcludeAssets="all" GeneratePathProperty="true" />
+    <Reference Include="GH_IO">
+      <HintPath>$(PkgGrasshopper)/lib/net48/GH_IO.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

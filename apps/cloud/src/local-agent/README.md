@@ -1,0 +1,16 @@
+# Cloud-owned local execution
+
+The cloud Durable is the sole owner of conversation, provider calls, agent loop and tool selection. Connector is a protocol v2 `tool-executor`: it receives one explicit read/write/edit/bash/MCP operation, never prompts, model credentials, conversations or independent reasoning. Protocol v1 callback envelopes are rejected by the contract and have no gateway handler.
+
+Run admission freezes the selected workspace grant, exact Rhino/GH working set and selected local MCP registration revisions. A local start must carry the actual cloud Durable task/call identity bound to this parent run; user HTTP requests can observe or cancel existing jobs but cannot manufacture cloud tool calls. Local MCP registrations remain on their owning device. Cloud imports authorized descriptors and routes `aimo_mcp` local calls/discovery to the same sandbox executor, without copying credentials or configuration commands.
+
+Actual Durable tools capture the existing conversation commit fence before asynchronous discovery and recheck request cancellation, frozen conversation, admission epoch and scope before reserving or dispatching an effect. A suspended call cannot regain write authority after takeover.
+
+The persistent cloud job journal reserves request identity before dispatch. Identical retries return the same operation; changed content conflicts. A recovering cloud process reconciles the existing Connector job via status and never resubmits an uncertain effect. Device disconnect does not move the agent loop or change Durable ownership. Actual executor results are exposed in `job.result`; acceptance alone is never completion. Unknown outcomes prevent final delivery until resolved. Human changes continue through the cloud conversation; operations themselves cannot be steered.
+
+The two-second monitor checks parent, principal/device grant, working-set and deadline authority, reconciles status, and requests cancellation after revocation. Local deadline enforcement bounds offline work. Short/long task deadlines remain inherited from the parent run. Cancellation after a possible effect is reported as unknown rather than a false rollback.
+
+
+Project folder consent is implemented in `../project-folders/service.ts`, separately from model tools and runtime readiness. User-only session/CSRF routes create/status/cancel a native confirmation request and manage principal/project folder bindings with CAS revisions. Native confirmation is committed and reconciled before Cloud admits the grant. Proposed path hints are transient and hashed for request idempotency, not retained in request records. The public registry does not expose absolute canonical paths.
+
+Task-area creation copies a project's current default only into a new draft; existing drafts and accepted runs are not retargeted. Admission checks the project grant without requiring a coding-tool sandbox; actual local tool dispatch still requires the verified sandbox. Newly arriving result content is withheld after project grant revocation while truthful observed tool outcomes remain recorded. Durable cleanup handles lost commit acknowledgements, expiry and revoked project/device access without relying on a former user's polling.

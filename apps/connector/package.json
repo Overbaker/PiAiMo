@@ -1,0 +1,38 @@
+{
+  "name": "@aimo/connector",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "build": "npm run generate:router && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run generate:router && tsx --test test/*.test.ts",
+    "start": "node dist/main.js",
+    "generate:router": "node scripts/sync-router-client.mjs"
+  },
+  "dependencies": {
+    "@aimo/contracts": "0.1.0",
+    "@anthropic-ai/sandbox-runtime": "0.0.81",
+    "@earendil-works/pi-coding-agent": "1.5.0",
+    "@earendil-works/pi-mcp": "1.5.0",
+    "ajv": "8.20.0",
+    "ws": "8.21.3"
+  },
+  "devDependencies": {
+    "@types/ws": "8.18.1"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ]
+}

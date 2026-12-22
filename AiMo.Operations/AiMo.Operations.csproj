@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net48;net8.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <!-- 根命名空间保持不变，理由同 AiMo.Canvas：拆工程与改命名空间分开做。 -->
+    <RootNamespace>AiMo.Common.Operations</RootNamespace>
+    <AssemblyName>AiMo.Operations</AssemblyName>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <!-- net48 参考程序集：让多目标构建不必挑平台。带 RhinoCommon 的工程仍只能在 Windows 上验。 -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      **分派机制**，不含线上契约。切线判据：`describe_capabilities` 的返回载荷是
+      `CapabilityCatalog` + `OperationDescriptor` —— 那是线上的，留在契约层；
+      而 `OperationCatalog<TContext>` / `OperationHost<TContext>` / 参数绑定器从不上线
+      （Router 对 operation 参数完全无知，原样转发 JObject）。
+
+      `CapabilityRegistry` 也留在契约层：两个插件必须解析到**同一份**它，
+      否则跨插件的能力汇总就断了 —— 症状是「GH 的算子在发现面里消失」，不是崩溃。
+      见 ExtensionPointGuardTests。
+    -->
+    <ProjectReference Include="..\AiMo.Common\AiMo.Common.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+</Project>

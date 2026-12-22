@@ -1,0 +1,884 @@
+{
+  "benchmark": "aimo-architectural-hybrid",
+  "version": 1,
+  "generatedBy": "@aimo/hybrid-modeling/benchmarks@1",
+  "samples": [
+    {
+      "id": "massing-l-podium-tower",
+      "version": 1,
+      "category": "massing",
+      "modality": "text",
+      "prompt": "An L-shaped four-storey podium with a slender tower rising from its east wing.",
+      "scale": {
+        "assumption": "measured",
+        "unit": "m",
+        "note": "Storey heights and footprint stated in the brief."
+      },
+      "source": {
+        "kind": "synthetic-generator",
+        "generator": "@aimo/hybrid-modeling/benchmarks@1",
+        "license": "LicenseRef-AiMo-Repository",
+        "realPhoto": false,
+        "thirdPartyContent": false,
+        "note": "Geometry and reference drawings are generated deterministically; no external image or model is used."
+      },
+      "parameters": {
+        "towerHeight": {
+          "value": 40,
+          "min": 20,
+          "max": 80,
+          "unit": "m"
+        }
+      },
+      "edit": {
+        "parameter": "towerHeight",
+        "to": 52,
+        "description": "Raise the tower; the podium stays."
+      },
+      "expectedTopology": {
+        "podium": "closed-solid",
+        "tower": "closed-solid"
+      },
+      "relations": [
+        {
+          "a": "podium",
+          "b": "tower",
+          "kind": "intended-union"
+        }
+      ],
+      "protectedAnchors": [
+        "podium-roof-west",
+        "podium-roof-sw"
+      ],
+      "editProbe": "tower-top",
+      "openings": [],
+      "geometry": {
+        "hash": "sha256:e6dc4472744d28a3a48c8dbe049bf995613280bbdede173fef44157ac31f76eb",
+        "triangles": 24,
+        "diagonal": 70.114192572
+      },
+      "reference": {
+        "kind": "text",
+        "hash": "sha256:01b0840a4672ed528943ab6c6aff29aa2dac9c033ec941af8c399fb1f3c2c6ba"
+      },
+      "profile": {
+        "id": "aimo-architectural-hybrid/massing-l-podium-tower",
+        "version": 1,
+        "hash": "sha256:1c53b20af951aa71cc1ff341762468012359a5ffebbc9dc59b8c74aea5138328"
+      },
+      "tolerances": {
+        "editTarget": 0.01,
+        "protectedP95": 0.002,
+        "surfaceP95": 0.01
+      }
+    },
+    {
+      "id": "massing-stacked-offset",
+      "version": 1,
+      "category": "massing",
+      "modality": "photo",
+      "prompt": "Three stacked, alternately offset boxes as seen in a street photograph.",
+      "scale": {
+        "assumption": "normalized",
+        "unit": "m",
+        "note": "No dimension in the image; errors reported relative to the reference diagonal."
+      },
+      "source": {
+        "kind": "synthetic-generator",
+        "generator": "@aimo/hybrid-modeling/benchmarks@1",
+        "license": "LicenseRef-AiMo-Repository",
+        "realPhoto": false,
+        "thirdPartyContent": false,
+        "note": "Geometry and reference drawings are generated deterministically; no external image or model is used."
+      },
+      "parameters": {
+        "offset": {
+          "value": 4,
+          "min": 0,
+          "max": 8,
+          "unit": "m"
+        }
+      },
+      "edit": {
+        "parameter": "offset",
+        "to": 6,
+        "description": "Increase the cantilever of the middle box only."
+      },
+      "expectedTopology": {
+        "base": "closed-solid",
+        "middle": "closed-solid",
+        "top": "closed-solid"
+      },
+      "relations": [
+        {
+          "a": "base",
+          "b": "middle",
+          "kind": "intended-union"
+        },
+        {
+          "a": "middle",
+          "b": "top",
+          "kind": "intended-union"
+        }
+      ],
+      "protectedAnchors": [
+        "base-corner",
+        "top-corner"
+      ],
+      "editProbe": "middle-cantilever",
+      "openings": [],
+      "geometry": {
+        "hash": "sha256:f18c8752e46ca2e0ce2a82137c95700284842094ccec58a3d4ef8f4babbda4c2",
+        "triangles": 36,
+        "diagonal": 32.310988843
+      },
+      "reference": {
+        "kind": "synthetic-photo",
+        "hash": "sha256:c45d302e92dd187db0c4c971d87a07266ada14089588d1b56d55ffb2f7189519"
+      },
+      "profile": {
+        "id": "aimo-architectural-hybrid/massing-stacked-offset",
+        "version": 1,
+        "hash": "sha256:1193a4e2ae275d27d155a6a968f1e7004bcf502c98978420caa3b1399b9fe39f"
+      },
+      "tolerances": {
+        "editTarget": 0.01,
+        "protectedP95": 0.002,
+        "surfaceP95": 0.01
+      }
+    },
+    {
+      "id": "roof-saddle-entrance",
+      "version": 1,
+      "category": "curved-roof",
+      "modality": "sketch",
+      "prompt": "A hand-drawn saddle roof on four point supports with a raised entrance bay.",
+      "scale": {
+        "assumption": "measured",
+        "unit": "m",
+        "note": "Span and depth annotated on the sketch; rise read from the elevation."
+      },
+      "source": {
+        "kind": "synthetic-generator",
+        "generator": "@aimo/hybrid-modeling/benchmarks@1",
+        "license": "LicenseRef-AiMo-Repository",
+        "realPhoto": false,
+        "thirdPartyContent": false,
+        "note": "Geometry and reference drawings are generated deterministically; no external image or model is used."
+      },
+      "parameters": {
+        "rise": {
+          "value": 3,
+          "min": 0.5,
+          "max": 8,
+          "unit": "m"
+        }
+      },
+      "edit": {
+        "parameter": "rise",
+        "to": 4.2,
+        "description": "Raise the roof crown; the four supports stay."
+      },
+      "expectedTopology": {
+        "roof": "open-shell"
+      },
+      "relations": [],
+      "protectedAnchors": [
+        "support-0",
+        "support-1",
+        "support-2",
+        "support-3"
+      ],
+      "editProbe": "crown",
+      "openings": [],
+      "geometry": {
+        "hash": "sha256:1bcf2fa840c4be7148942f54bc098de69ef9e5dd6b3a7f168d9665c8fb424ce3",
+        "triangles": 288,
+        "diagonal": 30.149626863
+      },
+      "reference": {
+        "kind": "synthetic-sketch",
+        "hash": "sha256:62e04d3fb9f5139c7ccca1290c44e0b7c243864fae652fd0ad396636ebe4e158"
+      },
+      "profile": {
+        "id": "aimo-architectural-hybrid/roof-saddle-entrance",
+        "version": 1,
+        "hash": "sha256:30b1536990ae192deaaef0737a5f85476cd0422b5da61415733afe11756e0243"
+      },
+      "tolerances": {
+        "editTarget": 0.01,
+        "protectedP95": 0.002,
+        "surfaceP95": 0.01
+      }
+    },
+    {
+      "id": "roof-barrel-vault",
+      "version": 1,
+      "category": "curved-roof",
+      "modality": "known-3d",
+      "prompt": "A barrel-vaulted market hall roof from a supplied survey mesh.",
+      "scale": {
+        "assumption": "measured",
+        "unit": "m",
+        "note": "Survey mesh supplied in metres."
+      },
+      "source": {
+        "kind": "synthetic-generator",
+        "generator": "@aimo/hybrid-modeling/benchmarks@1",
+        "license": "LicenseRef-AiMo-Repository",
+        "realPhoto": false,
+        "thirdPartyContent": false,
+        "note": "Geometry and reference drawings are generated deterministically; no external image or model is used."
+      },
+      "parameters": {
+        "rise": {
+          "value": 5,
+          "min": 2,
+          "max": 9,
+          "unit": "m"
+        }
+      },
+      "edit": {
+        "parameter": "rise",
+        "to": 6.5,
+        "description": "Raise the vault crown keeping springing lines."
+      },
+      "expectedTopology": {
+        "vault": "open-shell"
+      },
+      "relations": [],
+      "protectedAnchors": [
+        "spring-a",
+        "spring-b"
+      ],
+      "editProbe": "crown",
+      "openings": [],
+      "geometry": {
+        "hash": "sha256:28376d2293af806218c6c712cf053a2f56d3c766faebdc770434d9b5f1579705",
+        "triangles": 384,
+        "diagonal": 34.365680555
+      },
+      "reference": {
+        "kind": "known-3d",
+        "hash": "sha256:28376d2293af806218c6c712cf053a2f56d3c766faebdc770434d9b5f1579705"
+      },
+      "profile": {
+        "id": "aimo-architectural-hybrid/roof-barrel-vault",
+        "version": 1,
+        "hash": "sha256:99df74c3335d4936aec2ddf7e0aad723396dad4c26451308b964ddef2baef98d"
+      },
+      "tolerances": {
+        "editTarget": 0.01,
+        "protectedP95": 0.002,
+        "surfaceP95": 0.01
+      }
+    },
+    {
+      "id": "envelope-twisted-perforated",
+      "version": 1,
+      "category": "perforated-twisted-envelope",
+      "modality": "known-3d",
+      "prompt": "A perforated ribbon envelope that twists along its length.",
+      "scale": {
+        "assumption": "measured",
+        "unit": "m",
+        "note": "Reference ribbon supplied in metres."
+      },
+      "source": {
+        "kind": "synthetic-generator",
+        "generator": "@aimo/hybrid-modeling/benchmarks@1",
+        "license": "LicenseRef-AiMo-Repository",
+        "realPhoto": false,
+        "thirdPartyContent": false,
+        "note": "Geometry and reference drawings are generated deterministically; no external image or model is used."
+      },
+      "parameters": {
+        "twist": {
+          "value": 0.6,
+          "min": 0,
+          "max": 1.2,
+          "unit": "rad"
+        }
+      },
+      "edit": {
+        "parameter": "twist",
+        "to": 0.9,
+        "description": "Increase the end twist; the fixed end stays."
+      },
+      "expectedTopology": {
+        "ribbon": "open-shell"
+      },
+      "relations": [],
+      "protectedAnchors": [
+        "fixed-end-a",
+        "fixed-end-b"
+      ],
+      "editProbe": "twisted-end",
+      "openings": [],
+      "geometry": {
+        "hash": "sha256:fa5916660ef7ea3316a7bd5a7ba0073850d5fc4f5fd667cbe2e3addb2206a10f",
+        "triangles": 120,
+        "diagonal": 37.454298965
+      },
+      "reference": {
+        "kind": "known-3d",
+        "hash": "sha256:fa5916660ef7ea3316a7bd5a7ba0073850d5fc4f5fd667cbe2e3addb2206a10f"
+      },
+      "profile": {
+        "id": "aimo-architectural-hybrid/envelope-twisted-perforated",
+        "version": 1,
+        "hash": "sha256:8d0e5bf7ef6f5546d337f5460a5a878a6d88e36fa50aceeecea1537abb547240"
+      },
+      "tolerances": {
+        "editTarget": 0.01,
+        "protectedP95": 0.002,
+        "surfaceP95": 0.01
+      }
+    },
+    {
+      "id": "envelope-crossing-ribbons",
+      "version": 1,
+      "category": "perforated-twisted-envelope",
+      "modality": "photo",
+      "prompt": "Two sculptural ribbons that intentionally pass through each other.",
+      "scale": {
+        "assumption": "normalized",
+        "unit": "m",
+        "note": "Photograph without scale reference."
+      },
+      "source": {
+        "kind": "synthetic-generator",
+        "generator": "@aimo/hybrid-modeling/benchmarks@1",
+        "license": "LicenseRef-AiMo-Repository",
+        "realPhoto": false,
+        "thirdPartyContent": false,
+        "note": "Geometry and reference drawings are generated deterministically; no external image or model is used."
+      },
+      "parameters": {
+        "width": {
+          "value": 3,
+          "min": 1.5,
+          "max": 5,
+          "unit": "m"
+        }
+      },
+      "edit": {
+        "parameter": "width",
+        "to": 4,
+        "description": "Widen both ribbons; the crossing remains intentional."
+      },
+      "expectedTopology": {
+        "ribbon-a": "open-shell",
+        "ribbon-b": "open-shell"
+      },
+      "relations": [
+        {
+          "a": "ribbon-a",
+          "b": "ribbon-b",
+          "kind": "intentional-interpenetration"
+        }
+      ],
+      "protectedAnchors": [
+        "a-start",
+        "b-start"
+      ],
+      "editProbe": "a-edge",
+      "openings": [],
+      "geometry": {
+        "hash": "sha256:72fe6bf52cab916d68b87b104b81bb42ee0ac95b25ca7bc81bbbbcc0b5b174ab",
+        "triangles": 80,
+        "diagonal": 30
+      },
+      "reference": {
+        "kind": "synthetic-photo",
+        "hash": "sha256:69be5779785f38a8e39ced8fc1abc9302d74ce48860f5c827b40494b23acc328"
+      },
+      "profile": {
+        "id": "aimo-architectural-hybrid/envelope-crossing-ribbons",
+        "version": 1,
+        "hash": "sha256:468b06735663ed30c884678f77ebd2e7e31b63781c16fe92d602cd16cbb4e780"
+      },
+      "tolerances": {
+        "editTarget": 0.01,
+        "protectedP95": 0.002,
+        "surfaceP95": 0.01
+      }
+    },
+    {
+      "id": "facade-punched-windows",
+      "version": 1,
+      "category": "repeated-facade",
+      "modality": "text",
+      "prompt": "A four-bay, three-storey facade with punched windows of equal width.",
+      "scale": {
+        "assumption": "measured",
+        "unit": "m",
+        "note": "Bay width and storey height stated in the brief."
+      },
+      "source": {
+        "kind": "synthetic-generator",
+        "generator": "@aimo/hybrid-modeling/benchmarks@1",
+        "license": "LicenseRef-AiMo-Repository",
+        "realPhoto": false,
+        "thirdPartyContent": false,
+        "note": "Geometry and reference drawings are generated deterministically; no external image or model is used."
+      },
+      "parameters": {
+        "windowWidth": {
+          "value": 2.4,
+          "min": 1,
+          "max": 4,
+          "unit": "m"
+        }
+      },
+      "edit": {
+        "parameter": "windowWidth",
+        "to": 3,
+        "description": "Widen every window; storey lines and wall edges stay."
+      },
+      "expectedTopology": {
+        "facade": "open-shell"
+      },
+      "relations": [],
+      "protectedAnchors": [
+        "corner-bottom",
+        "corner-top"
+      ],
+      "editProbe": "window-jamb",
+      "openings": [
+        "window-0",
+        "window-1",
+        "window-2",
+        "window-3"
+      ],
+      "geometry": {
+        "hash": "sha256:655422e132f0ce86f9e69979f41b1f0e40e4ee2de2641a61e409c96e1128fcce",
+        "triangles": 192,
+        "diagonal": 23.323807579
+      },
+      "reference": {
+        "kind": "text",
+        "hash": "sha256:3686d3f143a1b5b396354127acd73ad79f280f5c4390843421db3bf79c52bc72"
+      },
+      "profile": {
+        "id": "aimo-architectural-hybrid/facade-punched-windows",
+        "version": 1,
+        "hash": "sha256:1194243e6a6bcce10c8a0f8d212d3f6928032b161cc4b6e8ffca3138ee920834"
+      },
+      "tolerances": {
+        "editTarget": 0.01,
+        "protectedP95": 0.002,
+        "surfaceP95": 0.01
+      }
+    },
+    {
+      "id": "facade-repeated-fins",
+      "version": 1,
+      "category": "repeated-facade",
+      "modality": "sketch",
+      "prompt": "A sketched wall with evenly spaced vertical fins.",
+      "scale": {
+        "assumption": "normalized",
+        "unit": "m",
+        "note": "Sketch proportions only."
+      },
+      "source": {
+        "kind": "synthetic-generator",
+        "generator": "@aimo/hybrid-modeling/benchmarks@1",
+        "license": "LicenseRef-AiMo-Repository",
+        "realPhoto": false,
+        "thirdPartyContent": false,
+        "note": "Geometry and reference drawings are generated deterministically; no external image or model is used."
+      },
+      "parameters": {
+        "spacing": {
+          "value": 3,
+          "min": 2,
+          "max": 5,
+          "unit": "m"
+        }
+      },
+      "edit": {
+        "parameter": "spacing",
+        "to": 3.6,
+        "description": "Increase fin spacing; the wall and the first fin stay."
+      },
+      "expectedTopology": {
+        "wall": "open-shell",
+        "fin-0": "closed-solid",
+        "fin-1": "closed-solid",
+        "fin-2": "closed-solid",
+        "fin-3": "closed-solid",
+        "fin-4": "closed-solid"
+      },
+      "relations": [
+        {
+          "a": "wall",
+          "b": "fin-0",
+          "kind": "intended-union"
+        },
+        {
+          "a": "wall",
+          "b": "fin-1",
+          "kind": "intended-union"
+        },
+        {
+          "a": "wall",
+          "b": "fin-2",
+          "kind": "intended-union"
+        },
+        {
+          "a": "wall",
+          "b": "fin-3",
+          "kind": "intended-union"
+        },
+        {
+          "a": "wall",
+          "b": "fin-4",
+          "kind": "intended-union"
+        }
+      ],
+      "protectedAnchors": [
+        "wall-corner",
+        "first-fin"
+      ],
+      "editProbe": "last-fin",
+      "openings": [],
+      "geometry": {
+        "hash": "sha256:46e057845c84456f728a996f87bdf6e92bf9b8e5160010685649a0ab57db048f",
+        "triangles": 92,
+        "diagonal": 25.317977802
+      },
+      "reference": {
+        "kind": "synthetic-sketch",
+        "hash": "sha256:af4583554c37fc4a7df5cb423fdcc31a36c78234e1c8dafe05745bdfaf9483b0"
+      },
+      "profile": {
+        "id": "aimo-architectural-hybrid/facade-repeated-fins",
+        "version": 1,
+        "hash": "sha256:eae2180079366b0ab19aac14118974dfea957e58eba2be687b55ca8bff3c6ce1"
+      },
+      "tolerances": {
+        "editTarget": 0.01,
+        "protectedP95": 0.002,
+        "surfaceP95": 0.01
+      }
+    },
+    {
+      "id": "landscape-hill",
+      "version": 1,
+      "category": "landscape-terrain",
+      "modality": "photo",
+      "prompt": "A landscaped mound photographed from a nearby path.",
+      "scale": {
+        "assumption": "normalized",
+        "unit": "m",
+        "note": "Photograph; the path width is the only rough cue."
+      },
+      "source": {
+        "kind": "synthetic-generator",
+        "generator": "@aimo/hybrid-modeling/benchmarks@1",
+        "license": "LicenseRef-AiMo-Repository",
+        "realPhoto": false,
+        "thirdPartyContent": false,
+        "note": "Geometry and reference drawings are generated deterministically; no external image or model is used."
+      },
+      "parameters": {
+        "peak": {
+          "value": 6,
+          "min": 2,
+          "max": 12,
+          "unit": "m"
+        }
+      },
+      "edit": {
+        "parameter": "peak",
+        "to": 8,
+        "description": "Raise the summit; the site boundary stays."
+      },
+      "expectedTopology": {
+        "terrain": "open-shell"
+      },
+      "relations": [],
+      "protectedAnchors": [
+        "boundary-0",
+        "boundary-1"
+      ],
+      "editProbe": "summit",
+      "openings": [],
+      "geometry": {
+        "hash": "sha256:312493e5ad2e9b7aba04bc318f1a4aad4a76199ee4464f8f7f7f39e447ea40f7",
+        "triangles": 512,
+        "diagonal": 85.064679695
+      },
+      "reference": {
+        "kind": "synthetic-photo",
+        "hash": "sha256:42570fe029e0f91ac16d8acc8fa134c4060a3cf209cc6ffb4ae5a2f5af5b6ddc"
+      },
+      "profile": {
+        "id": "aimo-architectural-hybrid/landscape-hill",
+        "version": 1,
+        "hash": "sha256:e942cb183b471f6be5992484afe3136e737e9d4cb5116016668e679d910fcb03"
+      },
+      "tolerances": {
+        "editTarget": 0.01,
+        "protectedP95": 0.002,
+        "surfaceP95": 0.01
+      }
+    },
+    {
+      "id": "landscape-terraces",
+      "version": 1,
+      "category": "landscape-terrain",
+      "modality": "text",
+      "prompt": "Five garden terraces stepping down a slope.",
+      "scale": {
+        "assumption": "measured",
+        "unit": "m",
+        "note": "Terrace depth and riser height from the brief."
+      },
+      "source": {
+        "kind": "synthetic-generator",
+        "generator": "@aimo/hybrid-modeling/benchmarks@1",
+        "license": "LicenseRef-AiMo-Repository",
+        "realPhoto": false,
+        "thirdPartyContent": false,
+        "note": "Geometry and reference drawings are generated deterministically; no external image or model is used."
+      },
+      "parameters": {
+        "riser": {
+          "value": 0.9,
+          "min": 0.3,
+          "max": 1.8,
+          "unit": "m"
+        }
+      },
+      "edit": {
+        "parameter": "riser",
+        "to": 1.2,
+        "description": "Increase every riser; the lowest terrace footprint stays."
+      },
+      "expectedTopology": {
+        "terrace-0": "closed-solid",
+        "terrace-1": "closed-solid",
+        "terrace-2": "closed-solid",
+        "terrace-3": "closed-solid",
+        "terrace-4": "closed-solid"
+      },
+      "relations": [
+        {
+          "a": "terrace-0",
+          "b": "terrace-1",
+          "kind": "intended-union"
+        },
+        {
+          "a": "terrace-1",
+          "b": "terrace-2",
+          "kind": "intended-union"
+        },
+        {
+          "a": "terrace-2",
+          "b": "terrace-3",
+          "kind": "intended-union"
+        },
+        {
+          "a": "terrace-3",
+          "b": "terrace-4",
+          "kind": "intended-union"
+        }
+      ],
+      "protectedAnchors": [
+        "footprint-0",
+        "footprint-1"
+      ],
+      "editProbe": "top-terrace",
+      "openings": [],
+      "geometry": {
+        "hash": "sha256:7d3c3f02af7b5d9d7c34371fac38fbaf929d109a244ee56a7edcb8b4aafd1543",
+        "triangles": 60,
+        "diagonal": 28.640006983
+      },
+      "reference": {
+        "kind": "text",
+        "hash": "sha256:b8efdbf5198928ba9eb2f0e78b68f70d614042b5c799ffaf5273443011564c5d"
+      },
+      "profile": {
+        "id": "aimo-architectural-hybrid/landscape-terraces",
+        "version": 1,
+        "hash": "sha256:a226fec44dd82cd012d3120a6e6ffc361e5124c25ab66da37a73be465594a4c9"
+      },
+      "tolerances": {
+        "editTarget": 0.01,
+        "protectedP95": 0.002,
+        "surfaceP95": 0.01
+      }
+    },
+    {
+      "id": "interior-room-doorway",
+      "version": 1,
+      "category": "interior-structure",
+      "modality": "sketch",
+      "prompt": "A sketched room interior with a single doorway in the front wall.",
+      "scale": {
+        "assumption": "measured",
+        "unit": "m",
+        "note": "Door height 2.1 m used as the scale reference."
+      },
+      "source": {
+        "kind": "synthetic-generator",
+        "generator": "@aimo/hybrid-modeling/benchmarks@1",
+        "license": "LicenseRef-AiMo-Repository",
+        "realPhoto": false,
+        "thirdPartyContent": false,
+        "note": "Geometry and reference drawings are generated deterministically; no external image or model is used."
+      },
+      "parameters": {
+        "doorWidth": {
+          "value": 1.2,
+          "min": 0.8,
+          "max": 2.4,
+          "unit": "m"
+        }
+      },
+      "edit": {
+        "parameter": "doorWidth",
+        "to": 1.8,
+        "description": "Widen the doorway; the room corners stay."
+      },
+      "expectedTopology": {
+        "front-wall": "open-shell",
+        "back-wall": "open-shell",
+        "floor": "open-shell"
+      },
+      "relations": [
+        {
+          "a": "front-wall",
+          "b": "floor",
+          "kind": "intended-union"
+        },
+        {
+          "a": "back-wall",
+          "b": "floor",
+          "kind": "intended-union"
+        }
+      ],
+      "protectedAnchors": [
+        "room-corner-a",
+        "room-corner-b"
+      ],
+      "editProbe": "door-jamb",
+      "openings": [
+        "doorway"
+      ],
+      "geometry": {
+        "hash": "sha256:433e74d6184f1bab479b4d27271cdcbe686986a0bb9f3618a384d2a27eeaa263",
+        "triangles": 40,
+        "diagonal": 8.366600265
+      },
+      "reference": {
+        "kind": "synthetic-sketch",
+        "hash": "sha256:5ea5d8ed0674a1b103dac736d72e05cb41da7975bd77a824629d8acdc2f27651"
+      },
+      "profile": {
+        "id": "aimo-architectural-hybrid/interior-room-doorway",
+        "version": 1,
+        "hash": "sha256:4eee1072db982f9c045966188d4dff6811c0c53b3e8c50cf2d7310f9b4e36372"
+      },
+      "tolerances": {
+        "editTarget": 0.01,
+        "protectedP95": 0.002,
+        "surfaceP95": 0.01
+      }
+    },
+    {
+      "id": "structure-pavilion-canopy",
+      "version": 1,
+      "category": "interior-structure",
+      "modality": "known-3d",
+      "prompt": "A pavilion canopy resting on four columns, from a supplied model.",
+      "scale": {
+        "assumption": "measured",
+        "unit": "m",
+        "note": "Model supplied in metres."
+      },
+      "source": {
+        "kind": "synthetic-generator",
+        "generator": "@aimo/hybrid-modeling/benchmarks@1",
+        "license": "LicenseRef-AiMo-Repository",
+        "realPhoto": false,
+        "thirdPartyContent": false,
+        "note": "Geometry and reference drawings are generated deterministically; no external image or model is used."
+      },
+      "parameters": {
+        "height": {
+          "value": 4,
+          "min": 3,
+          "max": 7,
+          "unit": "m"
+        }
+      },
+      "edit": {
+        "parameter": "height",
+        "to": 5,
+        "description": "Raise the canopy; column bases stay."
+      },
+      "expectedTopology": {
+        "column-0": "closed-solid",
+        "column-1": "closed-solid",
+        "column-2": "closed-solid",
+        "column-3": "closed-solid",
+        "canopy": "open-shell"
+      },
+      "relations": [
+        {
+          "a": "canopy",
+          "b": "column-0",
+          "kind": "intended-union"
+        },
+        {
+          "a": "canopy",
+          "b": "column-1",
+          "kind": "intended-union"
+        },
+        {
+          "a": "canopy",
+          "b": "column-2",
+          "kind": "intended-union"
+        },
+        {
+          "a": "canopy",
+          "b": "column-3",
+          "kind": "intended-union"
+        }
+      ],
+      "protectedAnchors": [
+        "base-0",
+        "base-1",
+        "base-2",
+        "base-3"
+      ],
+      "editProbe": "canopy-centre",
+      "openings": [],
+      "geometry": {
+        "hash": "sha256:c72dd9313b93c5da6e41d2e24ae98e8b8062e589cdd263640cc09c80e64062a9",
+        "triangles": 88,
+        "diagonal": 16.124515497
+      },
+      "reference": {
+        "kind": "known-3d",
+        "hash": "sha256:c72dd9313b93c5da6e41d2e24ae98e8b8062e589cdd263640cc09c80e64062a9"
+      },
+      "profile": {
+        "id": "aimo-architectural-hybrid/structure-pavilion-canopy",
+        "version": 1,
+        "hash": "sha256:f08f0eacaf9730aa49fcdd685d12736996f6ead5d474f877e85e133ec426fd6f"
+      },
+      "tolerances": {
+        "editTarget": 0.01,
+        "protectedP95": 0.002,
+        "surfaceP95": 0.01
+      }
+    }
+  ],
+  "hash": "sha256:1be98cace3afd6642953799ef2e968876644ac31bd1d1cece13b56ee95b586ff"
+}

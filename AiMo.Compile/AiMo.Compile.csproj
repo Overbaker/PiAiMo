@@ -1,0 +1,68 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>AiMo.Compile</RootNamespace>
+    <AssemblyName>AiMo.Compile</AssemblyName>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- PathManager / ComponentDisplayLabelHelper 已随 AiMoBridge 的删除并入本工程引用的契约层。 -->
+    <ProjectReference Include="..\AiMo.Common\AiMo.Common.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      `CodeIOUtils` / `ScriptAttributes` 直接用 `System.Drawing.Bitmap`,本工程却一直没有声明这条依赖 ——
+      它是经 `AiMoBridge` **传递**拿到的,而 AiMoBridge 里那条包引用服务的接口早已不在该工程。
+      2026-08-30 删除 AiMoBridge 时当场 CS1069 暴露,遂在此显式声明。
+
+      ⛔ **不要升到 8.x**。版本号看着任意,实际被一条跨工程的性质钉死:
+      离线读 .gh 的路径要在 Linux 上可用,而 `System.Drawing.EnableUnixSupport` 开关
+      **只有 6.x 认**(.NET 7+ 策略性移除,见 AiMo.GhArchive.csproj)。NuGet 取最高版本,
+      所以本工程只要写 8.x,`AiMo.GhArchive` 钉 6.0.0 的努力就会在**每一个同时引用两者的宿主**
+      (AiMo.Router / AiMo.Router.Tests)里被静默抵消 —— `gh_read_gh_file` 于是在 Linux 上当场炸 GDI+,
+      而 AiMo.GhArchive.Tests(不引用本工程)全程绿灯,谁都看不出问题在哪。
+      这段约束原写在 AiMoBridge.csproj 里,随该工程删除迁来。
+    -->
+    <PackageReference Include="System.Drawing.Common" Version="6.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 对齐 AiMo.Editor 经 RoslynPad.Editor.Windows 4.12.1 传递锁定的 Roslyn 4.12.0；
+         同进程内编辑器与编译器必须共享同一 Microsoft.CodeAnalysis.* 程序集版本。 -->
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.12.0" />
+    <!-- XmlDocumentationProvider(编辑器签名帮助)在 Workspaces 里;引用集是全仓唯一来源,
+         不为此再分叉出第二套实现。 -->
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="4.12.0" />
+    <!--
+      共享输出目录的版本对齐(2026-07-28 真机故障)。
+
+      AiMo.Editor 与 AiMo.Router **共用 `AiMoOutput\lib\` 作输出目录**。
+      (2026-08-07 更正:原文写"三者",第三个 `AiMoWindows` CLI 工程已随 skill-run 开关一并删除;
+       ⚠ 这里不能写那个开关的双横线前缀 —— XML 注释不允许出现两个连续的减号,
+       写了会让 ProjectDependencyGuardTests 的两条守卫在加载 csproj 时就抛 XmlException 而常红;
+       AiMo.Router 也已改用 $(MSBuildThisFileDirectory) 定位,但落点仍是同一个 lib\ ,
+       故下面这条版本对齐约束**依然成立**。)
+      本工程沿 Roslyn 4.12.0 只解析到 System.Composition 8.0.0,而 AiMo.Editor 经
+      RoslynPad.Editor.Windows 4.12.1 要 9.0.1;两边都把这几个 dll 复制进同一个 lib\,后写者赢。
+      更阴的是 MSBuild 按各工程自己的增量缓存判断"输出已最新",看不见别人换掉了同名文件 ——
+      于是降级会在增量构建里随机复发,全量重建又"修好"了。编辑器的死法是 InitializeEditor 抛
+      「Could not load file or assembly 'System.Composition.TypedParts, Version=9.0.0.1'」:
+      CoreCLR 在应用目录找到**低于**请求版本的程序集时,报的正是文件找不到。
+
+      冲突面**恰好**是这两组:拿三份 deps.json 交叉比对过,RoslynPad 抬高的其余包
+      (System.Reflection.Metadata / System.Collections.Immutable / System.Text.Json)都在
+      net8.0 共享框架内,本工程不会把它们复制出来,因此覆盖不到编辑器。这两组则是 out-of-band 包,
+      会真正落盘。**版本必须与 RoslynPad.Editor.Windows 传递要求的一致**,
+      由 ProjectDependencyGuardTests 的两条共享输出目录守卫看住(声明一条、磁盘一条)。
+    -->
+    <PackageReference Include="System.Composition" Version="9.0.1" />
+    <PackageReference Include="System.IO.Pipelines" Version="9.0.1" />
+  </ItemGroup>
+
+</Project>

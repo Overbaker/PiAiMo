@@ -1,0 +1,19 @@
+# Cloud Durable canvas planner
+
+Merge `models.canvas-planner.example.json` into the existing cloud model configuration only after qualification and deployment validation. It requires the already configured OpenRouter DeepSeek Flash1017 metadata from `models.openrouter-workers.example.json` and the cloud owner's existing credentials. It does not replace the general parent model or create any local LLM loop.
+
+Production checkpoint (2026-10-21 17:07:05.715444Z): release `993b310bbf8cf439f83a165f94492fe15f1d1a9e` at `/opt/aimo/releases/20261021T170541Z-canvasrouting-993b310b` enables DeepSeek Flash1017 low only for the explicit right-click typed canvas arrangement command. Ordinary chat makes zero planner calls. Mixed, ambiguous, unsupported or failed scoped commands fail without mutation or fallback to ordinary generation; the original instruction remains available for a separate user-initiated continuation. The role remains optional in configuration.
+
+The optional `canvasPlanner` role is DeepSeek Flash1017 at low thinking, selected from the recorded synthetic qualification cohort. This is a bounded canvas-layout route, not general Rhino generation or a universal quality guarantee. Full task/runtime/worker10× acceptance remains separate.
+
+Authenticated canvas admission records its exact area. The task waits for authoritative run-area binding, freezes a snapshot, records a bounded model response and usage, checks the same snapshot inside the existing canvas-edit transaction, and completes through the existing delivery service. Mixed, ambiguous or unsupported scoped requests fail within the scoped command without escalating to ordinary generation. Unknown write outcomes are not replayed or silently rerouted. Ask mode still produces a proposal.
+
+Model responses are journalled as `aimo.canvas_model.data.model[]`, included in the owning account's recorded token/cost statistics. Jobs retain references rather than duplicate raw responses. Active-task indexing avoids scanning completed history for every new request. No credential is stored in browser or Connector configuration.
+
+Keep task definitions installed for recovery even when new admission is disabled by removing the optional role. Back up the model configuration and configuration-bound extension gate records before rollout. Validate the changed configuration against the existing release gates; do not bypass them. General parent, worker defaults, quotas, Rhino serialization and quality checks remain independently configured.
+
+Enabled in the current production checkpoint: model timeout is bounded by `min(15000ms, original admission deadline remaining)`; retries and recovery do not reset that deadline. Optional `canvasPlanner.providerRouting: { "sort": "latency" }` is applied only to canvas requests by this implementation and carried into the frozen canvas configuration identity. Omitting it retains existing provider policy. Configuration changes invalidate the pending plan rather than silently changing its route. This does not alter parent or worker routing.
+
+The immutable R4 canvas cohort reports median paired speedup 10.415×, pooled speedup 9.512× and move-only speedup about 4.48×. These bounded canvas results do not establish the full generation, individual-worker or complete-DAG 10× target.
+
+The prior `2adfe2a2` scoped-command release is historical. The current release enables latency routing while preserving all other model-role defaults. Cutover backup: `/opt/aimo/backups/20261021T170642Z-before-993b310b`. Public verification passed: health ok, all 10 configured roles match candidate resolutions, `/` and `/app.js` match release bytes, anonymous usage returns 401, both SQLite quick checks pass and the service is active. No priority error logs were recorded after cutover. These checks did not make additional model calls.

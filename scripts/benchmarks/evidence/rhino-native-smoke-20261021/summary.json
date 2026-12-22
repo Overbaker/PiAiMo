@@ -1,0 +1,1436 @@
+{
+  "schemaVersion": 1,
+  "scope": "deterministic real Rhino typed-tool functional smoke",
+  "modelGenerationComparison": false,
+  "fullGenerationGoalAccepted": false,
+  "task46Complete": false,
+  "geometry": {
+    "schemaVersion": 1,
+    "reader": {
+      "name": "rhino3dm",
+      "version": "8.17.0",
+      "pythonVersion": "3.11.17",
+      "scriptSha256": "70f76292d135f134b9904b1bdc1a49fe39a93c298962759dcea82de4535581e5"
+    },
+    "file": {
+      "sha256": "4e4f19899fb483759aff512185950b3f458c98d7cffb7846912b16341f229be9",
+      "bytes": 123513,
+      "archiveVersion": 80
+    },
+    "units": "Meters",
+    "absoluteTolerance": 0.001,
+    "objectCount": 4,
+    "layers": [
+      {
+        "index": 0,
+        "id": "212960d6-ad46-439d-8516-772ce85fde03",
+        "name": "Default",
+        "fullPath": "Default",
+        "parentId": "00000000-0000-0000-0000-000000000000",
+        "visible": true,
+        "locked": false
+      },
+      {
+        "index": 1,
+        "id": "8e04c4aa-0bcb-4331-9ac1-79ed7bacc9f1",
+        "name": "Layer 01",
+        "fullPath": "Layer 01",
+        "parentId": "00000000-0000-0000-0000-000000000000",
+        "visible": true,
+        "locked": false
+      },
+      {
+        "index": 2,
+        "id": "430ce6c7-13d8-40d9-ae38-08e0e7d0f1df",
+        "name": "Layer 02",
+        "fullPath": "Layer 02",
+        "parentId": "00000000-0000-0000-0000-000000000000",
+        "visible": true,
+        "locked": false
+      },
+      {
+        "index": 3,
+        "id": "1d1e5147-f5b7-4fa1-82ea-3ece64f5994c",
+        "name": "Layer 03",
+        "fullPath": "Layer 03",
+        "parentId": "00000000-0000-0000-0000-000000000000",
+        "visible": true,
+        "locked": false
+      },
+      {
+        "index": 4,
+        "id": "a72c920b-e501-4427-9795-63353fb9e64e",
+        "name": "Layer 04",
+        "fullPath": "Layer 04",
+        "parentId": "00000000-0000-0000-0000-000000000000",
+        "visible": true,
+        "locked": false
+      },
+      {
+        "index": 5,
+        "id": "80b6e821-b84d-44d8-bcc2-bb67b9690843",
+        "name": "Layer 05",
+        "fullPath": "Layer 05",
+        "parentId": "00000000-0000-0000-0000-000000000000",
+        "visible": true,
+        "locked": false
+      }
+    ],
+    "objects": [
+      {
+        "id": "0a1c6276-c26e-4841-ac06-65ae43ff5e21",
+        "name": "south",
+        "geometryType": "Brep",
+        "mode": "Normal",
+        "visible": true,
+        "hidden": false,
+        "layerIndex": 0,
+        "layerId": "212960d6-ad46-439d-8516-772ce85fde03",
+        "effectiveLayerVisible": true,
+        "instanceDefinitionObject": false,
+        "attributesValid": true,
+        "geometryValid": true,
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            36.0,
+            6.0,
+            12.0
+          ]
+        },
+        "brep": {
+          "isValid": true,
+          "isSolid": true,
+          "isManifold": true,
+          "boxProof": {
+            "proven": true,
+            "epsilon": 1e-07,
+            "method": "native vertices, linear edges, duplicated planar face boundaries",
+            "vertexCount": 8,
+            "edgeCount": 12,
+            "faceCount": 6,
+            "reason": null,
+            "vertices": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                36.0,
+                0.0,
+                0.0
+              ],
+              [
+                36.0,
+                6.0,
+                0.0
+              ],
+              [
+                0.0,
+                6.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                12.0
+              ],
+              [
+                36.0,
+                0.0,
+                12.0
+              ],
+              [
+                36.0,
+                6.0,
+                12.0
+              ],
+              [
+                0.0,
+                6.0,
+                12.0
+              ]
+            ],
+            "edges": [
+              [
+                0,
+                4
+              ],
+              [
+                4,
+                6
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                5,
+                7
+              ],
+              [
+                3,
+                7
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                6,
+                7
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "faces": [
+              {
+                "axis": 1,
+                "coordinate": 0.0,
+                "corners": [
+                  0,
+                  1,
+                  4,
+                  5
+                ],
+                "linearBoundaryEdges": [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    4,
+                    5
+                  ]
+                ]
+              },
+              {
+                "axis": 0,
+                "coordinate": 36.0,
+                "corners": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "linearBoundaryEdges": [
+                  [
+                    4,
+                    6
+                  ],
+                  [
+                    5,
+                    7
+                  ],
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    6,
+                    7
+                  ]
+                ]
+              },
+              {
+                "axis": 1,
+                "coordinate": 6.0,
+                "corners": [
+                  2,
+                  3,
+                  6,
+                  7
+                ],
+                "linearBoundaryEdges": [
+                  [
+                    2,
+                    6
+                  ],
+                  [
+                    3,
+                    7
+                  ],
+                  [
+                    6,
+                    7
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "axis": 0,
+                "coordinate": 0.0,
+                "corners": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "linearBoundaryEdges": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "axis": 2,
+                "coordinate": 0.0,
+                "corners": [
+                  0,
+                  2,
+                  4,
+                  6
+                ],
+                "linearBoundaryEdges": [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    4,
+                    6
+                  ],
+                  [
+                    2,
+                    6
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ]
+              },
+              {
+                "axis": 2,
+                "coordinate": 12.0,
+                "corners": [
+                  1,
+                  3,
+                  5,
+                  7
+                ],
+                "linearBoundaryEdges": [
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    5,
+                    7
+                  ],
+                  [
+                    3,
+                    7
+                  ],
+                  [
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max": [
+              36.0,
+              6.0,
+              12.0
+            ],
+            "dimensions": [
+              36.0,
+              6.0,
+              12.0
+            ],
+            "connectedComponents": 1,
+            "componentMethod": "complete connected eight-corner twelve-edge box graph"
+          }
+        },
+        "area": 1440.0,
+        "volume": 2592.0,
+        "massPropertiesSource": "derived from independently proven native axis-aligned box vertices; not a mass-properties API"
+      },
+      {
+        "id": "32a51da8-9dec-40d6-9183-5dc7185190f7",
+        "name": "north",
+        "geometryType": "Brep",
+        "mode": "Normal",
+        "visible": true,
+        "hidden": false,
+        "layerIndex": 0,
+        "layerId": "212960d6-ad46-439d-8516-772ce85fde03",
+        "effectiveLayerVisible": true,
+        "instanceDefinitionObject": false,
+        "attributesValid": true,
+        "geometryValid": true,
+        "bounds": {
+          "min": [
+            0.0,
+            22.0,
+            0.0
+          ],
+          "max": [
+            36.0,
+            28.0,
+            12.0
+          ]
+        },
+        "brep": {
+          "isValid": true,
+          "isSolid": true,
+          "isManifold": true,
+          "boxProof": {
+            "proven": true,
+            "epsilon": 1e-07,
+            "method": "native vertices, linear edges, duplicated planar face boundaries",
+            "vertexCount": 8,
+            "edgeCount": 12,
+            "faceCount": 6,
+            "reason": null,
+            "vertices": [
+              [
+                0.0,
+                22.0,
+                0.0
+              ],
+              [
+                36.0,
+                22.0,
+                0.0
+              ],
+              [
+                36.0,
+                28.0,
+                0.0
+              ],
+              [
+                0.0,
+                28.0,
+                0.0
+              ],
+              [
+                0.0,
+                22.0,
+                12.0
+              ],
+              [
+                36.0,
+                22.0,
+                12.0
+              ],
+              [
+                36.0,
+                28.0,
+                12.0
+              ],
+              [
+                0.0,
+                28.0,
+                12.0
+              ]
+            ],
+            "edges": [
+              [
+                0,
+                4
+              ],
+              [
+                4,
+                6
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                5,
+                7
+              ],
+              [
+                3,
+                7
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                6,
+                7
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "faces": [
+              {
+                "axis": 1,
+                "coordinate": 22.0,
+                "corners": [
+                  0,
+                  1,
+                  4,
+                  5
+                ],
+                "linearBoundaryEdges": [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    4,
+                    5
+                  ]
+                ]
+              },
+              {
+                "axis": 0,
+                "coordinate": 36.0,
+                "corners": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "linearBoundaryEdges": [
+                  [
+                    4,
+                    6
+                  ],
+                  [
+                    5,
+                    7
+                  ],
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    6,
+                    7
+                  ]
+                ]
+              },
+              {
+                "axis": 1,
+                "coordinate": 28.0,
+                "corners": [
+                  2,
+                  3,
+                  6,
+                  7
+                ],
+                "linearBoundaryEdges": [
+                  [
+                    2,
+                    6
+                  ],
+                  [
+                    3,
+                    7
+                  ],
+                  [
+                    6,
+                    7
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "axis": 0,
+                "coordinate": 0.0,
+                "corners": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "linearBoundaryEdges": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "axis": 2,
+                "coordinate": 0.0,
+                "corners": [
+                  0,
+                  2,
+                  4,
+                  6
+                ],
+                "linearBoundaryEdges": [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    4,
+                    6
+                  ],
+                  [
+                    2,
+                    6
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ]
+              },
+              {
+                "axis": 2,
+                "coordinate": 12.0,
+                "corners": [
+                  1,
+                  3,
+                  5,
+                  7
+                ],
+                "linearBoundaryEdges": [
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    5,
+                    7
+                  ],
+                  [
+                    3,
+                    7
+                  ],
+                  [
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "min": [
+              0.0,
+              22.0,
+              0.0
+            ],
+            "max": [
+              36.0,
+              28.0,
+              12.0
+            ],
+            "dimensions": [
+              36.0,
+              6.0,
+              12.0
+            ],
+            "connectedComponents": 1,
+            "componentMethod": "complete connected eight-corner twelve-edge box graph"
+          }
+        },
+        "area": 1440.0,
+        "volume": 2592.0,
+        "massPropertiesSource": "derived from independently proven native axis-aligned box vertices; not a mass-properties API"
+      },
+      {
+        "id": "579680f4-96c1-459d-a6f3-0413eb2f430b",
+        "name": "west",
+        "geometryType": "Brep",
+        "mode": "Normal",
+        "visible": true,
+        "hidden": false,
+        "layerIndex": 0,
+        "layerId": "212960d6-ad46-439d-8516-772ce85fde03",
+        "effectiveLayerVisible": true,
+        "instanceDefinitionObject": false,
+        "attributesValid": true,
+        "geometryValid": true,
+        "bounds": {
+          "min": [
+            0.0,
+            6.0,
+            0.0
+          ],
+          "max": [
+            6.0,
+            22.0,
+            12.0
+          ]
+        },
+        "brep": {
+          "isValid": true,
+          "isSolid": true,
+          "isManifold": true,
+          "boxProof": {
+            "proven": true,
+            "epsilon": 1e-07,
+            "method": "native vertices, linear edges, duplicated planar face boundaries",
+            "vertexCount": 8,
+            "edgeCount": 12,
+            "faceCount": 6,
+            "reason": null,
+            "vertices": [
+              [
+                0.0,
+                6.0,
+                0.0
+              ],
+              [
+                6.0,
+                6.0,
+                0.0
+              ],
+              [
+                6.0,
+                22.0,
+                0.0
+              ],
+              [
+                0.0,
+                22.0,
+                0.0
+              ],
+              [
+                0.0,
+                6.0,
+                12.0
+              ],
+              [
+                6.0,
+                6.0,
+                12.0
+              ],
+              [
+                6.0,
+                22.0,
+                12.0
+              ],
+              [
+                0.0,
+                22.0,
+                12.0
+              ]
+            ],
+            "edges": [
+              [
+                0,
+                4
+              ],
+              [
+                4,
+                6
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                5,
+                7
+              ],
+              [
+                3,
+                7
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                6,
+                7
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "faces": [
+              {
+                "axis": 1,
+                "coordinate": 6.0,
+                "corners": [
+                  0,
+                  1,
+                  4,
+                  5
+                ],
+                "linearBoundaryEdges": [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    4,
+                    5
+                  ]
+                ]
+              },
+              {
+                "axis": 0,
+                "coordinate": 6.0,
+                "corners": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "linearBoundaryEdges": [
+                  [
+                    4,
+                    6
+                  ],
+                  [
+                    5,
+                    7
+                  ],
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    6,
+                    7
+                  ]
+                ]
+              },
+              {
+                "axis": 1,
+                "coordinate": 22.0,
+                "corners": [
+                  2,
+                  3,
+                  6,
+                  7
+                ],
+                "linearBoundaryEdges": [
+                  [
+                    2,
+                    6
+                  ],
+                  [
+                    3,
+                    7
+                  ],
+                  [
+                    6,
+                    7
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "axis": 0,
+                "coordinate": 0.0,
+                "corners": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "linearBoundaryEdges": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "axis": 2,
+                "coordinate": 0.0,
+                "corners": [
+                  0,
+                  2,
+                  4,
+                  6
+                ],
+                "linearBoundaryEdges": [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    4,
+                    6
+                  ],
+                  [
+                    2,
+                    6
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ]
+              },
+              {
+                "axis": 2,
+                "coordinate": 12.0,
+                "corners": [
+                  1,
+                  3,
+                  5,
+                  7
+                ],
+                "linearBoundaryEdges": [
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    5,
+                    7
+                  ],
+                  [
+                    3,
+                    7
+                  ],
+                  [
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "min": [
+              0.0,
+              6.0,
+              0.0
+            ],
+            "max": [
+              6.0,
+              22.0,
+              12.0
+            ],
+            "dimensions": [
+              6.0,
+              16.0,
+              12.0
+            ],
+            "connectedComponents": 1,
+            "componentMethod": "complete connected eight-corner twelve-edge box graph"
+          }
+        },
+        "area": 720.0,
+        "volume": 1152.0,
+        "massPropertiesSource": "derived from independently proven native axis-aligned box vertices; not a mass-properties API"
+      },
+      {
+        "id": "b00f7358-54f9-4b4c-a423-67f7a78ea0f1",
+        "name": "east",
+        "geometryType": "Brep",
+        "mode": "Normal",
+        "visible": true,
+        "hidden": false,
+        "layerIndex": 0,
+        "layerId": "212960d6-ad46-439d-8516-772ce85fde03",
+        "effectiveLayerVisible": true,
+        "instanceDefinitionObject": false,
+        "attributesValid": true,
+        "geometryValid": true,
+        "bounds": {
+          "min": [
+            30.0,
+            6.0,
+            0.0
+          ],
+          "max": [
+            36.0,
+            22.0,
+            12.0
+          ]
+        },
+        "brep": {
+          "isValid": true,
+          "isSolid": true,
+          "isManifold": true,
+          "boxProof": {
+            "proven": true,
+            "epsilon": 1e-07,
+            "method": "native vertices, linear edges, duplicated planar face boundaries",
+            "vertexCount": 8,
+            "edgeCount": 12,
+            "faceCount": 6,
+            "reason": null,
+            "vertices": [
+              [
+                30.0,
+                6.0,
+                0.0
+              ],
+              [
+                36.0,
+                6.0,
+                0.0
+              ],
+              [
+                36.0,
+                22.0,
+                0.0
+              ],
+              [
+                30.0,
+                22.0,
+                0.0
+              ],
+              [
+                30.0,
+                6.0,
+                12.0
+              ],
+              [
+                36.0,
+                6.0,
+                12.0
+              ],
+              [
+                36.0,
+                22.0,
+                12.0
+              ],
+              [
+                30.0,
+                22.0,
+                12.0
+              ]
+            ],
+            "edges": [
+              [
+                0,
+                4
+              ],
+              [
+                4,
+                6
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                5,
+                7
+              ],
+              [
+                3,
+                7
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                6,
+                7
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "faces": [
+              {
+                "axis": 1,
+                "coordinate": 6.0,
+                "corners": [
+                  0,
+                  1,
+                  4,
+                  5
+                ],
+                "linearBoundaryEdges": [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    4,
+                    5
+                  ]
+                ]
+              },
+              {
+                "axis": 0,
+                "coordinate": 36.0,
+                "corners": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "linearBoundaryEdges": [
+                  [
+                    4,
+                    6
+                  ],
+                  [
+                    5,
+                    7
+                  ],
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    6,
+                    7
+                  ]
+                ]
+              },
+              {
+                "axis": 1,
+                "coordinate": 22.0,
+                "corners": [
+                  2,
+                  3,
+                  6,
+                  7
+                ],
+                "linearBoundaryEdges": [
+                  [
+                    2,
+                    6
+                  ],
+                  [
+                    3,
+                    7
+                  ],
+                  [
+                    6,
+                    7
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "axis": 0,
+                "coordinate": 30.0,
+                "corners": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "linearBoundaryEdges": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "axis": 2,
+                "coordinate": 0.0,
+                "corners": [
+                  0,
+                  2,
+                  4,
+                  6
+                ],
+                "linearBoundaryEdges": [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    4,
+                    6
+                  ],
+                  [
+                    2,
+                    6
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ]
+              },
+              {
+                "axis": 2,
+                "coordinate": 12.0,
+                "corners": [
+                  1,
+                  3,
+                  5,
+                  7
+                ],
+                "linearBoundaryEdges": [
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    5,
+                    7
+                  ],
+                  [
+                    3,
+                    7
+                  ],
+                  [
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "min": [
+              30.0,
+              6.0,
+              0.0
+            ],
+            "max": [
+              36.0,
+              22.0,
+              12.0
+            ],
+            "dimensions": [
+              6.0,
+              16.0,
+              12.0
+            ],
+            "connectedComponents": 1,
+            "componentMethod": "complete connected eight-corner twelve-edge box graph"
+          }
+        },
+        "area": 720.0,
+        "volume": 1152.0,
+        "massPropertiesSource": "derived from independently proven native axis-aligned box vertices; not a mass-properties API"
+      }
+    ],
+    "boundedGeometryEligible": true,
+    "failures": [],
+    "expectedInventoryChecked": false,
+    "extraObjectStatus": "unknown until separate complete frozen-manifest comparison",
+    "nativeAcceptanceEstablished": false,
+    "fullE2eAccepted": false
+  },
+  "completeInventoryComparison": {
+    "completeInventoryChecked": true,
+    "passed": true,
+    "failures": [],
+    "nativeAcceptanceEstablished": false,
+    "fullE2eAccepted": false,
+    "expectedSource": "frozen courtyard task + authoritative create receipt IDs",
+    "frozenFixtureSha256": "c33b8d2ce7d1f199ab71eea2a4508d4f20328f2931c1c51b6ef99842382ecf5f",
+    "fileSha256": "4e4f19899fb483759aff512185950b3f458c98d7cffb7846912b16341f229be9",
+    "actualNativeToolSmoke": true,
+    "modelGenerationComparison": false,
+    "pairedSpeedupMeasured": false
+  },
+  "previews": [
+    {
+      "view": "perspective",
+      "width": 1280,
+      "height": 720,
+      "sha256": "a7e3dc8dd266b66a5020148e47e26c561c1678717278eab52a0828848b93436a"
+    },
+    {
+      "view": "top",
+      "width": 1280,
+      "height": 720,
+      "sha256": "b5ed19751d25a35f47c42883b717c0dc55aad76a7d54ec29aaad44f773f7b100"
+    }
+  ],
+  "postflight": {
+    "originalProcessPresent": true,
+    "originalObjectCount": 14,
+    "originalModified": false,
+    "isolatedProcessPresent": true,
+    "isolatedGeneration": 2,
+    "isolatedModified": false,
+    "nativeSavedAndRetained": true,
+    "twoPreviewsVerified": true
+  },
+  "bridgeRestoration": {
+    "dispatcherSha": "066763C776F773A785074EF4F4BF436907DAA19DEB986F67C95985DD79D06406",
+    "runnerSha": "A97B5C105B7E699BFB3B999CC16214EDB79AABE60083496F32FF9B33F0ADB8E4",
+    "restoredUtc": "2026-10-21T18:30:55.6269233Z",
+    "taskState": "Ready",
+    "coordinatorLeaseExists": false
+  },
+  "retainedSetupFailures": 4,
+  "setupSuccessfulRequest": "85fbe6ed-8507-4ce1-bf49-87230bc7c873",
+  "privateEvidenceManifestSha256": "8069e14a3453fad21aff82f9d8673cd0812f9680c1ca2af30d459d7897192854",
+  "verification": {
+    "nodeTests": 124,
+    "independentReaderTests": 14,
+    "realWindowsNamespaceProbes": 2,
+    "matchedNativeModelTrials": 0
+  },
+  "nativePluginBuildSource": "not frozen for this functional pilot; required before model comparison",
+  "limitations": [
+    "No editable generator rerun or negative-constraint machine trial yet.",
+    "No matched Astra/candidate Rhino generation or full product admission/delivery trial.",
+    "Views inspected by coordinator; no blind comparative design-quality result."
+  ],
+  "recordedUtc": "2026-10-21T18:33:01.795911+00:00"
+}

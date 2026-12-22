@@ -1,0 +1,7 @@
+{
+  "projects": [],
+  "model": { "provider": "antigravity", "id": "gemini-3.8-flash" },
+  "mode": "shadow",
+  "directory": "/var/lib/aimo-experience",
+  "concurrency": 4
+}

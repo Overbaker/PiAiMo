@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net48;net8.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <!--
+      **根命名空间刻意保持 AiMo.Common.Canvas**：拆工程与改命名空间是两件事，
+      合在一起做会让「拆分是否改变了公开面」无从判断。命名空间对齐留到 M5 统一处理。
+    -->
+    <RootNamespace>AiMo.Common.Canvas</RootNamespace>
+    <AssemblyName>AiMo.Canvas</AssemblyName>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <!-- net48 参考程序集：让多目标构建不必挑平台。带 RhinoCommon 的工程仍只能在 Windows 上验。 -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      画布图谱是**纯算法与 DTO**，只用到契约里的传输层常量（载荷预算）。
+      不引 Newtonsoft、不引 RhinoCommon/Grasshopper —— 它要同时服务活文档与离线归档两条采集源，
+      任何宿主依赖都会把「在没装 Rhino 的机器上索引一整个目录」这件事打掉。
+    -->
+    <ProjectReference Include="..\AiMo.Common\AiMo.Common.csproj" />
+  </ItemGroup>
+
+</Project>
